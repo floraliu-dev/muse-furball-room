@@ -43,7 +43,8 @@ Then open the local URL Vite prints (usually <http://localhost:5173/>).
 ```sh
 npm run build     # production build into dist/
 npm run preview   # serve the production build locally
-npm run build:single   # one self-contained HTML file in dist-single/
+npm run check     # walk every route and report blocked ways or walking through furniture
+npm run build:single   # check, then one self-contained HTML file in dist-single/
 ```
 
 ## Controls
@@ -84,13 +85,15 @@ it is **not** live weather.
 | `src/window-view.js` | The Taipei skyline outside the window, drawn on a canvas for day and night. |
 | `src/character.js` | The doll: GLB loading and texture handling, procedural skeleton and skin weights, props (book, spoon, blanket, steam). |
 | `src/fur.js` | Shell-textured long-fur layers that share the doll's skeleton. |
-| `src/navigation.js` | Walkable graph, obstacle-aware direct routes (no detours, rounded corners), turning. |
+| `src/collision.js` | Measures the furniture meshes and keeps a floor map of the distance to the nearest one. |
+| `src/navigation.js` | A* routes on that map: through the middle of gaps, pulled straight, corners rounded and checked again. Moves activities along with their seats. |
 | `src/actions.js` | Activity definitions, poses, walk/pose state machine, getting into and out of bed, activity locking. |
 | `src/ui.js` | Buttons, close-up/panorama camera moves, tap-to-go furniture picking. |
 | `src/audio.js` | WebAudio music and sound effects, matched to the current activity (see below). |
 | `src/loop.js` | Main animation loop: poses, walking, blanket simulation, camera follow, pan clamping, debug API (`window.__room`). |
 | `public/assets/maoqiu-3d.glb` | The doll model (see “Swap the doll”). |
 | `package.json` / `package-lock.json` | Dependencies, pinned: `three` 0.186.0 (runtime), `vite` 6.4.6 (dev). |
+| `scripts/check.mjs` | Checks activities and every walking route in Node.js, no browser needed (`headless-room.mjs` builds the room for it). |
 | `scripts/build-single.mjs` | Packs code, styles, images and the doll into one HTML file, for a Muse Space or for opening without a server. |
 | `vite.config.js` | Vite config; relative base so the build can be served from any path. |
 | `THIRD-PARTY-LICENSES.md` | Licence texts for `three` and `vite` (including Vite's bundled build dependencies). |
@@ -151,11 +154,9 @@ changes:
    new pose only needs its end state.
 2. **Activity** — add an entry to `ACT` in `src/actions.js`: node
    name, standing/sitting position, heading, pose, label.
-3. **Route** — add the approach node and any obstacle rectangles in
-   `src/navigation.js` (`NODES` / `ENTRY` / `OBSTACLES`). Routes are
-   straight lines unless blocked; check the debug API
-   `window.__room.routes()` — every activity-to-activity path should
-   stay under ~1.4× the straight-line distance.
+3. **Route** — add the open-floor spot she walks to in `ENTRY` in
+   `src/actions.js`. Furniture is detected by itself. Run
+   `npm run check` to confirm she can get there.
 4. **Button** — add a button with `data-act="yourActivity"` in
    `index.html`.
 5. **Routine (optional)** — add the activity to the schedule in

@@ -415,7 +415,8 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
   runner.rotation.x=-Math.PI/2;runner.rotation.z=0.62;
   runner.scale.set(1.85,0.85,1);runner.position.set(-2.3,0.032,0.8);
   runner.receiveShadow=true;ctx.room.add(runner);
-  ctx.cyl(ctx.room,0.4,0.44,0.17,ctx.M.sage,3.35,0.09,2.9,28);
+  /* kept out of the way: between sofa and bench it blocked the walk to the armchair */
+  ctx.cyl(ctx.room,0.4,0.44,0.17,ctx.M.sage,4.1,0.09,-2.95,28);
   ctx.cyl(ctx.room,0.36,0.4,0.15,ctx.std(0xe8c9a8,1),-4.15,0.08,3.72,28);
 })();
 
@@ -436,6 +437,7 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
      right side angled toward the room, sized so Mao fits between the
      arms: seat top y=0.58, inner width 1.0 */
   var chair=new ctx.THREE.Group();chair.position.set(4.62,0,0.52);chair.rotation.y=-0.28;
+  ctx.readChair=chair;
   chair.userData.act='read';ctx.room.add(chair);
   ctx.box(chair,1.5,0.4,1.05,ctx.M.boucle,0,0.3,0,0,0.1);
   ctx.box(chair,1.5,0.9,0.32,ctx.M.boucle,0,0.82,-0.42,0,0.12);

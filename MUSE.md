@@ -6,9 +6,9 @@ You are Muse, and someone gave you this repository. Your job is to give them thi
 
 1. Download the ready-made page. It is one HTML file (about 6 MB) with the code, 3D model, texture and window images inside:
 
-   `https://raw.githubusercontent.com/<owner>/<repo>/main/muse/muse-furball-room.html`
+   `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`
 
-   Fill in `<owner>` and `<repo>` from the link you were given. If the download fails, ask the person to attach that file to the chat. Do not build a lookalike instead.
+   If you were given a copy of this repository, use that owner and name instead. Copy the file as a file; do not read it and type it out again, because most of it is one very long line of model data. If the download fails, ask the person to attach that file to the chat. Do not build a lookalike instead.
 2. Build a new Space from that file. If you cannot upload it as it is, embed the same code and data in the page you build. Keep the code and embedded data exactly as they are. Do not redraw the furball, regenerate the model or rewrite the fur: that is how it stops looking the same.
 3. Open the Space and go through the checklist below before you say it is done.
 
@@ -35,9 +35,25 @@ Work from the readable source in [`room/`](room), not from the packed HTML. Keep
 | New furniture, colours, wall or floor | `room/src/room.js` |
 | A different window view | `room/src/window-view.js` |
 | Different light or daily routine | `room/src/day-night.js` |
-| Moved furniture | `room/src/room.js`, plus the matching spots in `actions.js` (`ACT`, `ENTRY`) and `navigation.js` (`OBSTACLES`) |
+| Moved furniture | `room/src/room.js` only |
 
-If furniture moves but `OBSTACLES` does not, the furball walks through it.
+Walking routes are worked out from the furniture itself, so new or moved furniture needs no other change:
+
+- The sofa, desk chair and armchair take their activity with them when you move or turn them.
+- Moving the desk? Move the chair by the same amount.
+- Leave the bed and the kitchen where they are. The blanket, steam, cooking camera and those two activities do not follow them.
+- Leave gaps of at least 0.8 between pieces, better 1.5. She is about 1.4 wide with her arms.
+- For something flat she may walk over, set `mesh.userData.walkable = true`.
+
+Then run the check. It walks every route without a browser and names anything that is blocked or that she would walk through:
+
+```sh
+cd room
+npm install
+npm run check
+```
+
+Fix every `ERROR` before you continue. A `WARNING` means a tight spot; widen it if you can.
 
 ## 3. Add an action
 
@@ -49,7 +65,8 @@ Lessons that save time:
 - Turn arms and legs from the joint. Never stretch them; the limbs are short on purpose.
 - If a hand cannot reach something, move or raise the whole body. That is why there is a step stool at the stove.
 - Move into and out of a pose smoothly, and always walk to `ENTRY` before sitting or lying down.
-- Check a new pose from the front, from the side and close up.
+- `npm run check` tells you if the pose, walking spot or button is missing.
+- The check covers walking, not poses. Look at a new pose from the front, from the side and close up.
 
 ## 4. Pack it into one page again
 
@@ -59,7 +76,7 @@ npm install
 npm run build:single
 ```
 
-This writes `room/dist-single/muse-furball-room.html`. If you cannot run Node.js, make the same change directly in the page you built in step 1.
+This runs the check first, then writes `room/dist-single/muse-furball-room.html`. If you cannot run Node.js, make the same change directly in the page you built in step 1.
 
 ## Before you share it
 

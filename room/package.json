@@ -12,7 +12,8 @@
     "build": "vite build",
     "dev": "vite",
     "preview": "vite preview",
-    "build:single": "node scripts/build-single.mjs"
+    "build:single": "node scripts/check.mjs && node scripts/build-single.mjs",
+    "check": "node scripts/check.mjs"
   },
   "type": "module",
   "version": "1.0.0"

@@ -18,7 +18,8 @@
 //   window-view.js the drawn day and night skyline outside the window
 //   character.js  the doll: skeleton, skin weights, props, blanket, GLB load
 //   fur.js        shell-fur material (20 skinned shells)
-//   navigation.js walkway graph, obstacles, A* pathfinding
+//   collision.js  measures the furniture, so routes always match the room
+//   navigation.js A* routes that keep clear of the furniture
 //   actions.js    poses, activity definitions, activity state machine
 //   ui.js         camera focus/pan gestures, buttons, furniture tapping
 //   audio.js      WebAudio-generated music + sound effects (no audio files)
@@ -43,7 +44,7 @@ import {
   installCharacterCore, installCharacterProps, installCharacterLoad,
 } from './character.js';
 import { installFur } from './fur.js';
-import { installNavigation } from './navigation.js';
+import { installNavigation, installSafeSpots } from './navigation.js';
 import { installActions } from './actions.js';
 import { installUi } from './ui.js';
 import { installAudio } from './audio.js';
@@ -80,6 +81,7 @@ installCharacterLoad(ctx);
 installParticles(ctx);
 installNavigation(ctx);
 installActions(ctx);
+installSafeSpots(ctx);
 installUi(ctx);
 installSchedule(ctx);
 installAudio(ctx);

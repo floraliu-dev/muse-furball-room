@@ -1,190 +1,268 @@
 // navigation.js -- part of Muse Furball Room (English template).
 // Each install* function receives the shared context object (ctx)
 // created in main.js; cross-module state lives on ctx so the modules
-// can be read and edited independently. Installers run in the order
-// main.js calls them, which matches the original single-file page.
+// can be read and edited independently.
 
-// Walkway graph, obstacle map and A* pathfinding with line-of-sight smoothing.
+// Finds walking routes that keep the doll out of the furniture.
+//
+// 1. collision.js measures the furniture, so moving, adding or removing
+//    something in room.js needs no change here.
+// 2. A* searches a 10 cm grid. Squeezing past furniture costs extra, so she
+//    goes through the middle of a gap and takes the roomier way round when
+//    it is not much longer.
+// 3. The route is pulled straight, then its corners are rounded, and every
+//    step is checked against the furniture again.
+import { buildCollision } from './collision.js';
+
 export function installNavigation(ctx) {
-/* ============ activities, wide walkway graph, poses ============ */
-/* walkway nodes keep ~0.55 clearance from furniture (body radius ~0.47):
-   cookA clear of dining table, tvA/readA clear of coffee table (moved
-   west), deskA clear of chair armrest, no cw-mid shortcut past sofa corner */
-ctx.NODES={
-  home:[-1.55,1.55],cw:[-2.35,0.3],cn:[-2.35,-1.7],deskA:[-3.85,-0.82],
-  bedA:[-2.0,-1.85],cookA:[-3.35,2.3],cook:[-3.36,2.62],
-  mid:[0.0,2.3],tvA:[0.95,2.05],readA:[2.8,2.0]
+/* invisible keep-out areas, if you ever need one: {x1,z1,x2,z2} or {x,z,r} */
+ctx.EXTRA_OBSTACLES=[];
+/* BODY_R: her torso, never enters furniture. COMFORT_R: torso plus arms and
+   fur; kept clear wherever the room is wide enough. Change both when you
+   swap in a doll of another size. */
+ctx.BODY_R=0.38;ctx.COMFORT_R=0.74;
+ctx.collision=buildCollision(ctx,ctx.EXTRA_OBSTACLES);
+/* call this after moving furniture while the page is running */
+ctx.rebuildNavigation=function rebuildNavigation(){
+  ctx.collision=buildCollision(ctx,ctx.EXTRA_OBSTACLES);
+  buildGrid();
 };
-ctx.EDGES=[['home','cw'],['home','mid'],['home','cookA'],['cw','cn'],['cw','deskA'],
-  ['cn','bedA'],['cn','deskA'],['cookA','cook'],['mid','tvA'],['tvA','readA']];
-ctx.ADJ={};Object.keys(ctx.NODES).forEach(function(k){ctx.ADJ[k]=[];});
-ctx.EDGES.forEach(function(e){
-  var d=Math.hypot(ctx.NODES[e[0]][0]-ctx.NODES[e[1]][0],ctx.NODES[e[0]][1]-ctx.NODES[e[1]][1]);
-  ctx.ADJ[e[0]].push([e[1],d]);ctx.ADJ[e[1]].push([e[0],d]);
-});
-ctx.route=function route(from,to){
-  if(from===to)return [from];
-  var dist={},prev={},seen={},cur;
-  Object.keys(ctx.NODES).forEach(function(k){dist[k]=Infinity;});
-  dist[from]=0;
-  while(true){
-    cur=null;var best=Infinity;
-    for(var k in dist)if(!seen[k]&&dist[k]<best){best=dist[k];cur=k;}
-    if(!cur||cur===to)break;
-    seen[cur]=true;
-    ctx.ADJ[cur].forEach(function(e){
-      var nd=dist[cur]+e[1];
-      if(nd<dist[e[0]]){dist[e[0]]=nd;prev[e[0]]=cur;}
-    });
-  }
-  var path=[to];
-  while(path[0]!==from){if(!prev[path[0]])return [from,to];path.unshift(prev[path[0]]);}
-  return path;
-};
-
-/* Grid A* over the room: furniture AABBs/circles inflated by Mao's body
-   radius, 8-direction moves without corner cutting, then line-of-sight
-   string-pulling so she walks the natural straight line whenever clear. */
-ctx.OBSTACLES=[
-  {x1:-5.8,z1:-3.3,x2:-4.45,z2:-0.7},   /* desk */
-  {x1:-4.32,z1:-2.58,x2:-3.32,z2:-1.52},/* desk chair */
-  {x1:-4.52,z1:-4.12,x2:-2.58,z2:-3.52},/* bookshelf */
-  {x1:-1.3,z1:-3.94,x2:0.6,z2:-0.66},   /* bed */
-  {x1:0.76,z1:-3.98,x2:1.54,z2:-3.36},  /* nightstand */
-  {x1:1.86,z1:-4.1,x2:5.5,z2:-3.55},    /* back cabinet */
-  {x1:-5.82,z1:0.62,x2:-4.54,z2:4.08},  /* kitchen counter */
-  {x1:-4.54,z1:2.27,x2:-3.84,z2:3.17},  /* cooking step stool */
-  {x:-1.75,z:3.4,r:0.62},               /* dining table (shifted east) */
-  {x1:-3.03,z1:3.2,x2:-2.43,z2:3.8},    /* dining chair W */
-  {x1:-1.07,z1:3.2,x2:-0.47,z2:3.8},    /* dining chair E */
-  {x1:-0.08,z1:0.3,x2:3.18,z2:1.6},     /* sofa */
-  {x:1.65,z:3.02,r:0.42},               /* coffee table */
-  {x1:0.12,z1:3.36,x2:2.98,z2:3.98},    /* TV cabinet */
-  {x:-0.52,z:0.72,r:0.32},              /* side table */
-  {x:-3.45,z:3.72,r:0.3},               /* basket (front-left corner) */
-  {x1:3.85,z1:-0.35,x2:5.45,z2:1.4},   /* reading chair */
-  {x:3.78,z:-0.28,r:0.32},              /* armchair side table */
-  {x1:3.36,z1:3.32,x2:5.34,z2:3.92},    /* bench */
-  {x:4.8,z:2.3,r:0.56},                 /* pouf */
-  {x:5.15,z:-1.2,r:0.42},               /* floor lamp */
-  {x:-3.3,z:-2.95,r:0.34}               /* book stack */
-];
-/* body-core radius for pathfinding. 0.52 sealed every gap around the
-   sofa/coffee table/reading chair, so A* failed and the fallback route
-   walked her west to the rug edge and back (a visible detour). 0.38 is
-   her torso core; rugs are not obstacles and the round coffee table
-   only blocks its own disc plus this clearance. Measured: tv->read
-   8.31 (ratio 2.40, turn 205deg, fallback) -> 3.26 (1.02, 39deg). */
-ctx.BODY_R=0.38;
 ctx.pointBlocked=function pointBlocked(x,z,pad){
-  var r=ctx.BODY_R+(pad||0);
-  if(x<-5.42||x>5.42||z<-3.72||z>3.72)return true;
-  for(var i=0;i<ctx.OBSTACLES.length;i++){
-    var o=ctx.OBSTACLES[i];
-    if(o.r!==undefined){
-      if(Math.hypot(x-o.x,z-o.z)<o.r+r)return true;
-    }else if(x>o.x1-r&&x<o.x2+r&&z>o.z1-r&&z<o.z2+r)return true;
-  }
-  return false;
+  return ctx.collision.distanceAt(x,z)<ctx.BODY_R+(pad||0);
 };
+/* free space around her torso; negative means it touches furniture */
 ctx.clearanceAt=function clearanceAt(x,z){
-  var best=9;
-  for(var i=0;i<ctx.OBSTACLES.length;i++){
-    var o=ctx.OBSTACLES[i],d;
-    if(o.r!==undefined)d=Math.hypot(x-o.x,z-o.z)-o.r;
-    else{
-      var dx=Math.max(o.x1-x,0,x-o.x2),dz=Math.max(o.z1-z,0,z-o.z2);
-      d=(dx||dz)?Math.hypot(dx,dz):-Math.min(x-o.x1,o.x2-x,z-o.z1,o.z2-z);
-    }
-    if(d<best)best=d;
-  }
-  return best-ctx.BODY_R;
+  return ctx.collision.distanceAt(x,z)-ctx.BODY_R;
 };
-ctx.losClear=function losClear(a,b){
-  var d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(2,Math.ceil(d/0.09));
-  for(var i=1;i<n;i++){
-    var t=i/n;
-    if(ctx.pointBlocked(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,0.035))return false;
+/* smallest distance to furniture along a straight line */
+function tightest(a,b){
+  var d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/0.05)),m=Infinity;
+  for(var i=0;i<=n;i++)
+    m=Math.min(m,ctx.collision.distanceAt(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n));
+  return m;
+}
+function length(pts){
+  var l=0;
+  for(var i=1;i<pts.length;i++)l+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  return l;
+}
+/* the narrowest gap allowed right now, see findPath */
+var limit=ctx.BODY_R;
+/* cost of walking one unit here: 1 in the open, more when squeezed */
+function squeeze(d){
+  var k=Math.max(0,(ctx.COMFORT_R-d)/(ctx.COMFORT_R-ctx.BODY_R));
+  return 1+2.5*k*k;
+}
+function lineCost(a,b){
+  var d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/0.05)),s=0;
+  for(var i=0;i<n;i++){
+    var t=(i+0.5)/n,c=ctx.collision.distanceAt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t);
+    if(c<limit)return Infinity;
+    s+=squeeze(c);
   }
-  return true;
-};
-ctx.GRID={cell:0.15,x0:-5.4,z0:-3.72,nx:73,nz:50,blocked:null};
-(function(){
-  ctx.GRID.blocked=new Uint8Array(ctx.GRID.nx*ctx.GRID.nz);
-  for(var iz=0;iz<ctx.GRID.nz;iz++)for(var ix=0;ix<ctx.GRID.nx;ix++)
-    ctx.GRID.blocked[iz*ctx.GRID.nx+ix]=ctx.pointBlocked(
-      ctx.GRID.x0+(ix+0.5)*ctx.GRID.cell,ctx.GRID.z0+(iz+0.5)*ctx.GRID.cell,0.02)?1:0;
-})();
-ctx.findPath=function findPath(from,to){
-  if(ctx.losClear(from,to))return [from,to];
-  var cell=ctx.GRID.cell,x0=ctx.GRID.x0,z0=ctx.GRID.z0,nx=ctx.GRID.nx,nz=ctx.GRID.nz;
-  function idx(ix,iz){return iz*nx+ix;}
-  function center(ix,iz){return [x0+(ix+0.5)*cell,z0+(iz+0.5)*cell];}
-  function cellFree(ix,iz){
-    return ix>=0&&iz>=0&&ix<nx&&iz<nz&&!ctx.GRID.blocked[iz*nx+ix];
-  }
-  function nearest(p){
-    var sx=Math.max(0,Math.min(nx-1,Math.floor((p[0]-x0)/cell)));
-    var sz=Math.max(0,Math.min(nz-1,Math.floor((p[1]-z0)/cell)));
-    if(cellFree(sx,sz))return [sx,sz];
-    var seen={},queue=[[sx,sz]];seen[sz*nx+sx]=1;
-    while(queue.length){
-      var cur=queue.shift();
-      var dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-      for(var di=0;di<8;di++){
-        var ix=cur[0]+dirs[di][0],iz=cur[1]+dirs[di][1];
-        if(ix<0||iz<0||ix>=nx||iz>=nz||seen[iz*nx+ix])continue;
-        if(cellFree(ix,iz))return [ix,iz];
-        seen[iz*nx+ix]=1;queue.push([ix,iz]);
-      }
-    }
-    return null;
-  }
-  var s=nearest(from),g=nearest(to);
-  if(!s||!g)return [from,[-1.55,1.55],[0.0,2.35],to];
-  var open=[s],came={},gs={},fs={},closed={};
-  gs[idx(s[0],s[1])]=0;
-  function heur(ix,iz){return Math.hypot(ix-g[0],iz-g[1])*cell;}
-  fs[idx(s[0],s[1])]=heur(s[0],s[1]);
-  var dirs=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
-  var found=false,guard=0;
-  while(open.length&&guard++<6000){
-    var bi=0;
-    for(var i=1;i<open.length;i++)
-      if((fs[idx(open[i][0],open[i][1])]||1e9)<(fs[idx(open[bi][0],open[bi][1])]||1e9))bi=i;
-    var cur=open.splice(bi,1)[0],ci=idx(cur[0],cur[1]);
-    if(cur[0]===g[0]&&cur[1]===g[1]){found=true;break;}
-    if(closed[ci])continue;closed[ci]=true;
-    for(var di=0;di<dirs.length;di++){
-      var ix=cur[0]+dirs[di][0],iz=cur[1]+dirs[di][1];
-      if(ix<0||iz<0||ix>=nx||iz>=nz)continue;
-      if(!cellFree(ix,iz))continue;
-      if(dirs[di][2]>1){ /* no corner cutting */
-        if(!cellFree(cur[0]+dirs[di][0],cur[1])||
-           !cellFree(cur[0],cur[1]+dirs[di][1]))continue;
-      }
-      var ni=idx(ix,iz),ng=(gs[ci]||0)+dirs[di][2]*cell;
-      if(ng<(gs[ni]===undefined?1e9:gs[ni])){
-        gs[ni]=ng;fs[ni]=ng+heur(ix,iz);came[ni]=cur;open.push([ix,iz]);
-      }
-    }
-  }
-  if(!found)return [from,[-1.55,1.55],[0.0,2.35],to];
-  var cells=[g],k=idx(g[0],g[1]);
-  while(came[k]){cells.unshift(came[k]);k=idx(came[k][0],came[k][1]);}
-  var pts=[from];
-  cells.forEach(function(c){pts.push(center(c[0],c[1]));});
-  pts.push(to);
-  /* string pulling: keep only waypoints that bend the line */
-  var smooth=[pts[0]],anchor=0;
-  for(var j=2;j<pts.length;j++){
-    if(!ctx.losClear(pts[anchor],pts[j])){smooth.push(pts[j-1]);anchor=j-1;}
-  }
-  smooth.push(pts[pts.length-1]);
-  return smooth.filter(function(pt,i){
-    return i===0||i===smooth.length-1||
-      Math.hypot(pt[0]-smooth[i-1][0],pt[1]-smooth[i-1][1])>0.06;});
-};
-
+  return s/n*d;
 }
 
+var CELL=0.1,X0=-ctx.RW/2,Z0=-ctx.RD/2;
+var NX=Math.round(ctx.RW/CELL),NZ=Math.round(ctx.RD/CELL),free,cost,room;
+function center(i){return [X0+(i%NX+0.5)*CELL,Z0+(Math.floor(i/NX)+0.5)*CELL];}
+function buildGrid(){
+  free=new Uint8Array(NX*NZ);cost=new Float32Array(NX*NZ);room=new Float32Array(NX*NZ);
+  for(var i=0;i<NX*NZ;i++){
+    var c=center(i),d=ctx.collision.distanceAt(c[0],c[1]);
+    room[i]=d;free[i]=d>=ctx.BODY_R+0.01?1:0;cost[i]=squeeze(d);
+  }
+}
+buildGrid();
+/* closest open cell to a point */
+function nearestCell(p){
+  var best=-1,bd=Infinity;
+  for(var i=0;i<NX*NZ;i++)if(free[i]){
+    var c=center(i),d=Math.hypot(c[0]-p[0],c[1]-p[1]);
+    if(d<bd){bd=d;best=i;}
+  }
+  return best;
+}
+/* the point itself when she fits there, otherwise the closest spot she fits */
+ctx.nearestFree=function nearestFree(p){
+  if(!ctx.pointBlocked(p[0],p[1]))return [p[0],p[1]];
+  var i=nearestCell(p);
+  return i<0?null:center(i);
+};
+var DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+function open(i){return room[i]>=limit+0.01;}
+function search(s,g){
+  var gs=new Float32Array(NX*NZ).fill(Infinity),from=new Int32Array(NX*NZ).fill(-1);
+  var done=new Uint8Array(NX*NZ),heap=[],goal=center(g);
+  function push(i,f){ /* binary heap of [cell, estimated total] */
+    var k=heap.push([i,f])-1;
+    while(k>0){
+      var u=(k-1)>>1;if(heap[u][1]<=heap[k][1])break;
+      var t=heap[u];heap[u]=heap[k];heap[k]=t;k=u;
+    }
+  }
+  function pop(){
+    var r=heap[0],e=heap.pop(),k=0;
+    if(heap.length){
+      heap[0]=e;
+      for(;;){
+        var l=2*k+1,m=k;
+        if(l<heap.length&&heap[l][1]<heap[m][1])m=l;
+        if(l+1<heap.length&&heap[l+1][1]<heap[m][1])m=l+1;
+        if(m===k)break;
+        var t=heap[m];heap[m]=heap[k];heap[k]=t;k=m;
+      }
+    }
+    return r[0];
+  }
+  gs[s]=0;push(s,0);
+  while(heap.length){
+    var cur=pop();
+    if(cur===g){
+      var out=[];
+      for(var c=g;c>=0;c=from[c])out.unshift(center(c));
+      return out;
+    }
+    if(done[cur])continue;done[cur]=1;
+    var cx=cur%NX,cz=Math.floor(cur/NX);
+    for(var k=0;k<8;k++){
+      var dx=DIRS[k][0],dz=DIRS[k][1],ix=cx+dx,iz=cz+dz;
+      if(ix<0||iz<0||ix>=NX||iz>=NZ)continue;
+      var ni=iz*NX+ix;
+      if(!open(ni)||done[ni])continue;
+      if(dx&&dz&&(!open(cz*NX+ix)||!open(iz*NX+cx)))continue; /* no corner cutting */
+      var ng=gs[cur]+(dx&&dz?Math.SQRT2:1)*CELL*(cost[cur]+cost[ni])/2;
+      if(ng<gs[ni]){
+        gs[ni]=ng;from[ni]=cur;
+        var p=center(ni);push(ni,ng+Math.hypot(p[0]-goal[0],p[1]-goal[1]));
+      }
+    }
+  }
+  return null;
+}
+/* cheapest chain of straight lines through the grid route */
+function pullStraight(pts){
+  var n=pts.length,best=new Array(n).fill(Infinity),prev=new Array(n).fill(0);
+  best[0]=0;
+  for(var j=1;j<n;j++)for(var i=j-1;i>=0;i--){
+    if(best[i]===Infinity)continue;
+    /* always allow the grid step itself, so the chain cannot break */
+    var c=lineCost(pts[i],pts[j]);
+    if(c===Infinity&&i===j-1)c=50*Math.hypot(pts[j][0]-pts[i][0],pts[j][1]-pts[i][1]);
+    c+=best[i]+0.02; /* tiny price per corner keeps the route calm */
+    if(c<best[j]){best[j]=c;prev[j]=i;}
+  }
+  var out=[];
+  for(var k=n-1;k>0;k=prev[k])out.unshift(pts[k]);
+  out.unshift(pts[0]);
+  return out;
+}
+/* round one corner as wide as the furniture allows */
+function roundCorners(pts){
+  if(pts.length<3)return pts;
+  var out=[pts[0]];
+  for(var i=1;i<pts.length-1;i++){
+    var a=pts[i-1],b=pts[i],c=pts[i+1];
+    var la=Math.hypot(a[0]-b[0],a[1]-b[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]);
+    var keep=Math.min(tightest(a,b),tightest(b,c),ctx.COMFORT_R)-0.03;
+    var arc=[b];
+    for(var r=Math.min(0.7,la*0.48,lc*0.48);r>0.05;r*=0.7){
+      var p=[b[0]+(a[0]-b[0])*r/la,b[1]+(a[1]-b[1])*r/la];
+      var q=[b[0]+(c[0]-b[0])*r/lc,b[1]+(c[1]-b[1])*r/lc],curve=[],ok=true;
+      for(var k=0;k<=6;k++){
+        var t=k/6,u=1-t;
+        curve.push([u*u*p[0]+2*u*t*b[0]+t*t*q[0],u*u*p[1]+2*u*t*b[1]+t*t*q[1]]);
+        if(ctx.collision.distanceAt(curve[k][0],curve[k][1])<Math.max(keep,limit))ok=false;
+      }
+      if(ok){arc=curve;break;}
+    }
+    out=out.concat(arc);
+  }
+  out.push(pts[pts.length-1]);
+  return out.filter(function(p,i){
+    return !i||Math.hypot(p[0]-out[i-1][0],p[1]-out[i-1][1])>0.02;});
+}
+/* Even spacing. The walk follows a smooth curve through these points, and a
+   long gap next to short ones would make that curve swing into furniture. */
+function evenSteps(pts){
+  if(pts.length<3)return pts;
+  var out=[pts[0]];
+  for(var i=1;i<pts.length;i++){
+    var a=pts[i-1],b=pts[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.15);
+    for(var k=1;k<=n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);
+  }
+  return out;
+}
+/* Route from one floor point to another, as a list of [x,z]. If a point is
+   inside furniture she starts or stops at the closest spot where she fits.
+   If every way is too narrow she takes the widest one and ctx.routeTight is
+   true; with no way at all, ctx.routeBlocked is true. */
+ctx.routeBlocked=false;ctx.routeTight=false;
+ctx.findPath=function findPath(from,to){
+  ctx.routeBlocked=ctx.routeTight=false;
+  var a=ctx.nearestFree(from)||from,b=ctx.nearestFree(to)||to,pts;
+  if(tightest(a,b)>=ctx.COMFORT_R)pts=[a,b];
+  else{
+    var s=nearestCell(a),g=nearestCell(b),cells=null;
+    for(limit=ctx.BODY_R;s>=0&&g>=0&&!cells&&limit>0.04;limit-=0.05){
+      cells=search(s,g);
+      if(cells){
+        ctx.routeTight=limit<ctx.BODY_R;
+        pts=roundCorners(pullStraight([a].concat(cells,[b])));
+      }
+    }
+    limit=ctx.BODY_R;
+    if(!cells){ctx.routeBlocked=true;return [from,to];}
+  }
+  if(Math.hypot(a[0]-from[0],a[1]-from[1])>0.02)pts.unshift([from[0],from[1]]);
+  return pts.length>1?evenSteps(pts):[from,b];
+};
+ctx.pathLength=length;
+}
+
+// Runs after the activities are defined. Moves each activity along with its
+// furniture and makes sure every place she walks to is open floor.
+export function installSafeSpots(ctx) {
+/* where each seat stood when ACT and ENTRY were measured. Move or turn the
+   seat in room.js and the matching activity follows by itself. */
+[['tv',ctx.sofaGroup,1.55,0.95,0],['read',ctx.readChair,4.62,0.52,-0.28],
+ ['work',ctx.chairGroup,-3.85,-2.05,0]].forEach(function(s){
+  var name=s[0],seat=s[1];
+  if(!seat||!ctx.ACT[name])return;
+  var turn=seat.rotation.y-s[4],co=Math.cos(turn),si=Math.sin(turn);
+  function follow(p){
+    var x=p[0]-s[2],z=p[1]-s[3];
+    return [seat.position.x+x*co+z*si,seat.position.z-x*si+z*co];
+  }
+  if(!turn&&seat.position.x===s[2]&&seat.position.z===s[3])return;
+  ctx.ACT[name].pos=follow(ctx.ACT[name].pos);
+  ctx.ACT[name].heading+=turn;
+  ctx.ENTRY[name]=follow(ctx.ENTRY[name]);
+});
+ctx.navWarnings=[];
+[['bed',ctx.bedGroup],['kitchen',ctx.kitchenGroup]].forEach(function(g){
+  if(g[1].position.lengthSq()>0||g[1].rotation.y)
+    ctx.navWarnings.push('The '+g[0]+' was moved, but its blanket, steam, camera and activity spot do not follow.');
+});
+Object.keys(ctx.ENTRY).forEach(function(name){
+  var p=ctx.ENTRY[name],q=ctx.nearestFree(p);
+  if(!q){ctx.navWarnings.push('No open floor left for '+name+'.');return;}
+  var d=Math.hypot(p[0]-q[0],p[1]-q[1]);
+  if(d>0.6)ctx.navWarnings.push('Furniture blocks the way to '+name+'; she now stops '+d.toFixed(1)+' away.');
+  ctx.ENTRY[name]=q;
+});
+Object.keys(ctx.ENTRY).forEach(function(name){
+  ctx.findPath(ctx.ENTRY.home,ctx.ENTRY[name]);
+  if(ctx.routeBlocked)ctx.navWarnings.push('There is no way to walk to '+name+'.');
+  else if(ctx.routeTight)ctx.navWarnings.push('The way to '+name+' is narrower than she is. Leave a gap of at least '+(ctx.BODY_R*2).toFixed(1)+'.');
+});
+/* stroll only to spots with room to turn around, and that she can reach */
+ctx.WANDER=ctx.WANDER.filter(function(p){
+  if(ctx.collision.distanceAt(p[0],p[1])<0.5)return false;
+  ctx.findPath(ctx.ENTRY.home,p);
+  return !ctx.routeBlocked&&!ctx.routeTight;
+});
+/* "home" has no furniture, so she stands exactly where she can fit */
+ctx.ACT.home.pos=ctx.ENTRY.home.slice();
+ctx.navWarnings.forEach(function(w){console.warn('[room] '+w);});
+}
