@@ -3,7 +3,7 @@
 A tiny isometric 3D room where a fluffy doll lives its own daily life:
 watching TV, working at a laptop, cooking noodles, sleeping under a
 blanket, and reading on a small sofa. It follows a daily routine
-on its own (Taipei time by default); the buttons (**Watch TV / Work / Cook / Sleep / Read**) just
+on its own (your local time by default); the buttons (**Watch TV / Work / Cook / Sleep / Read**) just
 nudge it. Built with [three.js](https://threejs.org/) and
 [Vite](https://vitejs.dev/). Everything runs locally in the browser —
 no accounts, no tracking, no network calls beyond loading the page's
@@ -69,7 +69,7 @@ npm run build:single   # check, then one self-contained HTML file in dist-single
 - Tap furniture in the room to send the doll there, too.
 
 The clock drives the day/night lighting and the doll's routine. It runs on
-Taipei time unless another `timezone` is set. The weather is a fixed setting,
+the viewer's own time unless another `timezone` is set. The weather is a fixed setting,
 **not** live weather.
 
 ## Project layout
@@ -86,6 +86,7 @@ Taipei time unless another `timezone` is set. The weather is a fixed setting,
 | `src/day-night.js` | Day/night lighting rig, local clock, phase calculation, daily routine schedule. |
 | `src/room.js` | Room shell, window with day/night views, curtains, string lights, plants, and all furniture (desk, kitchen, bed, sofas, TV…) built from three.js geometry. |
 | `src/window-view.js` | The view outside the window, drawn on a canvas for day and night. |
+| `src/places.js` | City name and view to start from when no place is set, by time zone. |
 | `src/landmarks.js` | Landmark shapes for that view. |
 | `src/character.js` | The doll: GLB loading and texture handling, procedural skeleton and skin weights, props (book, spoon, blanket, steam). |
 | `src/fur.js` | Shell-textured long-fur layers that share the doll's skeleton. |

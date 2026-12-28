@@ -16,17 +16,13 @@
 把這段話傳給你的 Muse：
 
 ```text
-請讀這個 GitHub 專案裡的 MUSE.md，幫我做一間一樣的毛球小房間：
+請照這個 GitHub 專案的 MUSE.md，幫我做一間毛球小房間，所在地和風格依你對我的了解來決定：
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse 會先把房間做成一個新的 Space，再依它對你的了解提出一種風格，你同意後才會改。打開後點一下畫面，音樂就會開始。
+Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
 
-想直接說明風格，就把這段一起傳過去：
-
-```text
-做好之後，依你對我的了解，幫我提出一個適合我的房間風格，我確認後再改。
-```
+Muse 可能會先問你要不要使用這個專案的檔案。這是正常的安全確認，請先看過這個專案再決定。
 
 每個人的房間都可以不一樣：
 
@@ -118,17 +114,13 @@ A long-haired furball that lives in its own 3D room, where it walks, cooks, read
 Send this to your Muse:
 
 ```text
-Read MUSE.md in this GitHub repository and make me the same furball room:
+Follow MUSE.md in this GitHub repository and make me a furball room. Choose the place and style from what you know about me:
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse first builds the room as a new Space, then suggests a look based on what it knows about you and changes it only when you agree. Open it and tap once to start the music.
+Muse builds the room as a new Space, picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
 
-To ask for that yourself, add:
-
-```text
-When it works, suggest a style that suits me from what you know about me, and change it once I agree.
-```
+Muse may first ask whether to use the files from this project. That is a normal safety question: have a look at the project, then decide.
 
 Every room can be different:
 

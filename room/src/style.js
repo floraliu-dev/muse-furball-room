@@ -15,10 +15,12 @@
 //     "props":  ["guitar","telescope"]
 //   }
 //
-// Everything is optional. Whatever is missing or not understood keeps the
-// original look and is listed in window.__room.style().warnings.
+// Everything is optional. Without a timezone the room uses the viewer's own,
+// and without a place or window it picks ones that go with it (places.js).
+// Whatever else is missing or not understood keeps the original look and is listed in window.__room.style().warnings.
 
 import { LANDMARKS } from './landmarks.js';
+import { deviceZone, placeFor } from './places.js';
 
 export const COLOR_KEYS = ['wall', 'floor', 'wood', 'fabric', 'accent', 'rug', 'background'];
 export const WINDOWS = ['taipei', 'city', 'town', 'sea', 'forest', 'mountains', 'desert', 'fields'];
@@ -27,7 +29,7 @@ const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weat
 export const MAX_PROPS = 3;
 
 export function readStyle(text, propNames) {
-  const out = { name: '', place: 'Taipei', timezone: 'Asia/Taipei', colors: {}, window: 'taipei',
+  const out = { name: '', place: '', timezone: deviceZone(), colors: {}, window: '',
     landmark: '', weather: '', props: [], warnings: [] };
   let raw = {};
   try {
@@ -35,16 +37,14 @@ export function readStyle(text, propNames) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('not a settings object');
   } catch (e) {
     out.warnings.push(`The style block is not valid JSON (${e.message}). Using the original look.`);
-    return out;
+    raw = {};
   }
   for (const k of Object.keys(raw)) {
     if (!KEYS.includes(k)) out.warnings.push(`Unknown setting "${k}".`);
   }
   if (typeof raw.name === 'string') out.name = raw.name.trim().slice(0, 60);
   if (typeof raw.place === 'string' && raw.place.trim()) out.place = raw.place.trim().slice(0, 24);
-  if (raw.timezone === 'auto') { // whatever the visitor's own device uses
-    out.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Taipei';
-  } else if (raw.timezone) {
+  if (raw.timezone && raw.timezone !== 'auto') {
     try {
       Intl.DateTimeFormat('en-US', { timeZone: raw.timezone });
       out.timezone = raw.timezone;
@@ -52,10 +52,11 @@ export function readStyle(text, propNames) {
       out.warnings.push(`Unknown timezone "${raw.timezone}". Use a name like "Europe/Lisbon", or "auto".`);
     }
   }
-  if (raw.place && out.place !== 'Taipei' && !raw.timezone) out.warnings.push('"place" is set without "timezone", so the clock still runs on Taipei time.');
+  if (out.place === 'auto') out.place = '';
+  if (out.place && !raw.timezone) out.warnings.push('"place" is set without "timezone", so the clock runs on the viewer\'s own time.');
   if (raw.landmark) {
     if (!Object.hasOwn(LANDMARKS, raw.landmark)) out.warnings.push(`Unknown landmark "${raw.landmark}". Use: ${Object.keys(LANDMARKS).join(', ')}.`);
-    else if ((raw.window || 'taipei') === 'taipei') out.warnings.push('"landmark" needs another window than "taipei", for example "city".');
+    else if (raw.window === 'taipei') out.warnings.push('"landmark" needs another window than "taipei", for example "city".');
     else out.landmark = raw.landmark;
   }
   if (raw.weather) {
@@ -67,7 +68,7 @@ export function readStyle(text, propNames) {
     else if (!/^#[0-9a-f]{6}$/i.test(v)) out.warnings.push(`Colour ${k} must look like "#a1b2c3".`);
     else out.colors[k] = v;
   }
-  if (raw.window !== undefined) {
+  if (raw.window && raw.window !== 'auto') {
     if (WINDOWS.includes(raw.window)) out.window = raw.window;
     else out.warnings.push(`Unknown window "${raw.window}". Use: ${WINDOWS.join(', ')}.`);
   }
@@ -76,6 +77,13 @@ export function readStyle(text, propNames) {
     else if (out.props.includes(p)) out.warnings.push(`Prop "${p}" is listed twice.`);
     else if (out.props.length >= MAX_PROPS) out.warnings.push(`Only ${MAX_PROPS} props fit; "${p}" was left out.`);
     else out.props.push(p);
+  }
+  // fill in what was not set, from the time zone
+  const guess = placeFor(out.timezone);
+  if (!out.place) out.place = guess.place;
+  if (!out.window) {
+    out.window = guess.window === 'taipei' && (out.landmark || out.place !== guess.place) ? 'city' : guess.window;
+    if (!out.landmark && out.place === guess.place) out.landmark = guess.landmark;
   }
   return out;
 }

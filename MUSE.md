@@ -1,18 +1,18 @@
-# Instructions for Muse
+# Making this room with Muse
 
-You are Muse, and someone gave you this repository. Your job is to give them this furball in its room, working, and then help them make the room their own. Reply in the language they use.
+This guide is for people who want the furball room in their own Muse, and for the Muse that helps them. It describes what is in this repository and how the room is meant to be set up. Nothing here needs passwords, accounts or personal files.
 
-## 1. Make the same furball and room
+**What gets used:** one web page, [`muse/muse-furball-room.html`](muse/muse-furball-room.html) (5.5 MB). It is self-contained: the code, 3D model and pictures are inside, it runs only in the browser, and it loads nothing from other sites. The readable source is in [`room/`](room).
 
-1. Download the ready-made page. It is one HTML file (about 6 MB) with the code, 3D model, texture and window images inside:
+**What is not needed:** installing packages or running scripts. That is only for changing the source code (sections 3 to 5).
 
-   `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`
+Muse may ask before it uses files from the internet. That is a sensible question: look at the repository first, then decide.
 
-   If you were given a copy of this repository, use that owner and name instead. Copy the file as a file; do not read it and type it out again, because most of it is one very long line of model data. If the download fails, ask the person to attach that file to the chat. Do not build a lookalike instead.
-2. Build a new Space from that file. If you cannot upload it as it is, embed the same code and data in the page you build. Keep the code and embedded data exactly as they are. Do not redraw the furball, regenerate the model or rewrite the fur: that is how it stops looking the same.
-3. Open the Space and go through the checklist below before you say it is done.
+## 1. The room
 
-Keep everything embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
+1. The page is at `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`. For a copy of this repository, use that owner and name. If the download does not work, the person can attach the file to the chat.
+2. The room becomes a new Space made from that file, copied as a file. Most of it is one very long line of model data, so typing it out again, redrawing the furball or rebuilding the model changes how it looks.
+3. Everything stays embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
 
 ### Checklist
 
@@ -21,23 +21,31 @@ Keep everything embedded in the page. In a Space, relative file paths and `blob:
 - [ ] **Say hello** makes it hop.
 - [ ] While asleep, both eyes are closed and the blanket covers the body.
 - [ ] While cooking, it stands on the step stool and the ladle goes over the rim of the pot.
-- [ ] The window shows a drawn Taipei skyline, light by day and lit up at night (before you change the style).
-- [ ] The clock shows the right time for the place.
+- [ ] The clock shows the right place and time, and the window is light by day and lit up at night.
 - [ ] Music starts after the first tap. Browsers block sound before that.
 
-Compare with the GIFs in [`docs/actions/`](docs/actions). Your own preview may use software rendering, which makes the fur look rough, so ask the person to check it in their browser.
+The GIFs in [`docs/actions/`](docs/actions) show how it should look. Muse's own preview may use software rendering, which makes the fur look rough, so check it in a normal browser too.
 
-## 2. Make it theirs
+## 2. Make it personal
 
-Do this once the room works, unless they only wanted the original. The look and the place are a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball.
+No two rooms should come out the same. The look and the place are a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball. It can be filled in while the Space is being made, so the first room is already a personal one.
 
-1. Think of what you already know: hobbies, favourite places, colours, the mood they like, and the city or country they live in. No two rooms should come out the same, so use the details that are special to this person. If you know nothing useful, ask one question: "Which city should the room be in, and what should it feel like?"
-2. Suggest **one** look in two or three sentences and say what it is based on, for example "You live in Lisbon and play guitar, so: Lisbon time, the sea and a bridge outside, pale blue walls and a guitar by the window." Name the place in the suggestion so they can correct it. Wait for a yes, or adjust it.
-3. Replace only the JSON between the `room-style` tags, then open the Space and check it.
+- **Place and time:** use the city, region or country the person has mentioned in earlier conversations. There is no need to ask. If nothing is known, leave `place`, `timezone` and `window` on `auto`: the room then follows the clock of the device it is opened on and picks a matching city name and view.
+- **Style:** use hobbies, favourite places, colours and moods they have mentioned. If nothing is known, leave the style as it is.
 
-Use a city, region or country for the place, never an address or neighbourhood. If they plan to share the Space, ask whether the city may be shown; a country or a made-up place name works too. Do not guess where they live.
+### How it goes for the person
 
-Use only harmless tastes. Do not use health, money, relationships, work secrets, beliefs or anything else private, even if you know it. Spaces can be shared, so do not put their name or other personal details in the page unless they ask.
+1. **A short start.** One line in their language, such as "I'll make a room that is yours alone, based on our earlier conversations." Then the making starts, with no list of questions first.
+2. **The room**, with place, time and style already filled in.
+3. **The story behind it.** When it is ready, a few warm sentences on the person Muse has come to know through their conversations, and what that became in the room:
+   - what they seem to enjoy or care about, and the choice it led to ("You keep coming back to the sea, so it is outside your window")
+   - where the place and time came from
+   - anything that is only a default because nothing was known
+4. **An open question.** "What would you like to change?"
+
+The story sticks to things they really said. It is about interests and taste, not a judgement of their character, and a guess is called a guess. If there are no earlier conversations to go on, Muse says so, shows the default room and asks what it should feel like.
+
+Keep private things out. The place is a city or larger, never an address or neighbourhood. Health, money, relationships, work secrets and beliefs are not style ideas, neither in the room nor in the story, and names do not belong in the page. A Space is private until it is shared, so before sharing, mention that the page shows the city.
 
 ```json
 {
@@ -59,17 +67,17 @@ Use only harmless tastes. Do not use health, money, relationships, work secrets,
 | Setting | Choices |
 |---|---|
 | `name` | Page title, optional |
-| `place` | Name shown next to the clock, up to 24 characters |
-| `timezone` | A name such as `Europe/Lisbon`, or `auto` for the viewer's own device. It drives the clock, daylight and daily routine. Always set it together with `place`. |
+| `place` | Name shown next to the clock, up to 24 characters, or `auto` |
+| `timezone` | A name such as `Europe/Lisbon`, or `auto` for the viewer's own device. It drives the clock, daylight and daily routine. Set it together with `place`. |
 | `colors` | Any of `wall`, `floor`, `wood`, `fabric`, `accent`, `rug`, `background`, written as `#rrggbb`. `accent` colours the blanket and cushions, `background` is everything around the room. |
-| `window` | `taipei`, `city`, `town`, `sea`, `forest`, `mountains`, `desert`, `fields`. `city` and `town` draw a different skyline for every `place`. |
+| `window` | `auto`, `taipei`, `city`, `town`, `sea`, `forest`, `mountains`, `desert`, `fields`. `city` and `town` draw a different skyline for every `place`. |
 | `landmark` | One of `irontower`, `clocktower`, `pagoda`, `dome`, `minarets`, `bridge`, `castle`, `windmill`, `pyramids`, `wheel`, `skyscraper`. Works with every window except `taipei`. Pick one that fits the place, or leave it out. |
 | `weather` | `sunny`, `cloudy`, `rain`, `snow`. It stays as set; the page does not look up live weather. |
 | `props` | Up to three of `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` |
 
-Leave out whatever should stay as it is. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, run `window.__room.style().warnings` in the page: it says what was not understood.
+Leave out whatever should stay as it is. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, look at `window.__room.style().warnings` in the page's console: it says what was not understood.
 
-If they want something that is not listed, use the next section.
+For something that is not listed, use the next section.
 
 ## 3. Change the room itself
 
@@ -125,4 +133,4 @@ This runs the check first, then writes `room/dist-single/muse-furball-room.html`
 
 ## Before you share it
 
-Read [Rights](README.md#rights). Ask the person before you publish or share anything.
+Read [Rights](README.md#rights). Publishing or sharing is always the person's own decision.
