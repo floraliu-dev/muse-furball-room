@@ -5,6 +5,7 @@
 // main.js calls them, which matches the original single-file page.
 
 import { drawWindowView } from './window-view.js';
+import { installProps } from './props.js';
 
 // Room shell, window with day/night views, curtains, string lights, plants.
 export function installRoomShell(ctx) {
@@ -35,7 +36,7 @@ ctx.box(ctx.leftWallGroup,0.05,0.14,ctx.RD,ctx.M.white,-5.77,0.07,0).castShadow=
 /* window view + frame: day and night Taipei views, drawn in
    window-view.js. The two planes crossfade with the time of day. */
 ctx.windowTex=function windowTex(night){
-  return ctx.canvasTex(1100,724,function(g,w,h){drawWindowView(g,w,h,night);});
+  return ctx.canvasTex(1100,724,function(g,w,h){drawWindowView(g,w,h,night,ctx.style.window);});
 };
 ctx.winDayMat=new ctx.THREE.MeshBasicMaterial({map:ctx.windowTex(false)});
 ctx.winDay=new ctx.THREE.Mesh(new ctx.THREE.PlaneGeometry(3.5,2.3),ctx.winDayMat);
@@ -90,7 +91,7 @@ ctx.plant=function plant(parent,x,y,z,s,potColor){
   ctx.sph(g,0.17*s,ctx.M.green,0,0.44*s,0,1,0.9,1);
   ctx.sph(g,0.13*s,ctx.M.greenDark,0.11*s,0.36*s,0.05*s);
   ctx.sph(g,0.12*s,ctx.M.green,-0.11*s,0.38*s,-0.04*s);
-  ctx.sph(g,0.1*s,ctx.M.sage,0.02*s,0.56*s,-0.03*s);
+  ctx.sph(g,0.1*s,ctx.M.leaf,0.02*s,0.56*s,-0.03*s);
   return g;
 };
 ctx.hangingPlant=function hangingPlant(x,y,z,parent){
@@ -199,7 +200,7 @@ ctx.soup=ctx.cyl(ctx.potGroup,0.235,0.235,0.02,ctx.std(0xf2d492,0.35),0,0.235,0,
 ctx.soup.castShadow=false;
 for(ctx.gi=0;ctx.gi<9;ctx.gi++){
   ctx.ga=ctx.gi*2.4,ctx.gr2=0.06+(ctx.gi%3)*0.055;
-  ctx.sph(ctx.potGroup,0.045,ctx.gi%2?ctx.M.green:ctx.M.sage,Math.cos(ctx.ga)*ctx.gr2,0.25,Math.sin(ctx.ga)*ctx.gr2,1,0.45,1);
+  ctx.sph(ctx.potGroup,0.045,ctx.gi%2?ctx.M.green:ctx.M.leaf,Math.cos(ctx.ga)*ctx.gr2,0.25,Math.sin(ctx.ga)*ctx.gr2,1,0.45,1);
 }
 [-0.3,0.3].forEach(function(x){
   var hdl=new ctx.THREE.Mesh(new ctx.THREE.TorusGeometry(0.07,0.018,10,20),ctx.M.darkMetal);
@@ -214,7 +215,7 @@ for(ctx.gi=0;ctx.gi<9;ctx.gi++){
   ctx.sph(ctx.kitchenGroup,0.085,ctx.M.green,-4.82,1.03,2.05,1,0.4,1);
   ctx.box(ctx.kitchenGroup,0.55,0.035,0.72,ctx.M.wood,-5.05,0.97,3.32,0.12,0.01);
   for(var i=0;i<7;i++){
-    var stalk=ctx.cyl(ctx.kitchenGroup,0.016,0.02,0.42,i%2?ctx.M.green:ctx.M.sage,
+    var stalk=ctx.cyl(ctx.kitchenGroup,0.016,0.02,0.42,i%2?ctx.M.green:ctx.M.leaf,
       -5.12+(i%3)*0.07,1.01,3.2+((i/3)|0)*0.13);
     stalk.rotation.z=Math.PI/2;stalk.rotation.y=0.25;
   }
@@ -333,7 +334,7 @@ ctx.box(ctx.sofaGroup,0.66,0.14,1.05,ctx.M.knit,1.48,0.62,0.22,0.1,0.05);
 ctx.box(ctx.sofaGroup,0.66,0.55,0.12,ctx.M.knit,1.48,0.36,0.68,0.1,0.05);
 
 ctx.rug=new ctx.THREE.Mesh(new ctx.THREE.CircleGeometry(1,48),
-  new ctx.THREE.MeshStandardMaterial({map:ctx.rugTex,roughness:1}));
+  ctx.M.rug);
 ctx.rug.rotation.x=-Math.PI/2;ctx.rug.scale.set(3.55,1.8,1);
 ctx.rug.position.set(1.55,0.035,2.3);ctx.rug.receiveShadow=true;ctx.room.add(ctx.rug);
 
@@ -411,7 +412,7 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
 /* runner rug + floor cushions for density */
 (function(){
   var runner=new ctx.THREE.Mesh(new ctx.THREE.CircleGeometry(1,44),
-    new ctx.THREE.MeshStandardMaterial({map:ctx.rugTex,roughness:1}));
+    ctx.M.rug);
   runner.rotation.x=-Math.PI/2;runner.rotation.z=0.62;
   runner.scale.set(1.85,0.85,1);runner.position.set(-2.3,0.032,0.8);
   runner.receiveShadow=true;ctx.room.add(runner);
@@ -501,7 +502,7 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
   dineChair(-0.77,3.5,-Math.PI/2-0.2);
   /* kitchen runner rug in front of counter */
   var kRug=new ctx.THREE.Mesh(new ctx.THREE.CircleGeometry(1,40),
-    new ctx.THREE.MeshStandardMaterial({map:ctx.rugTex,roughness:1}));
+    ctx.M.rug);
   kRug.rotation.x=-Math.PI/2;kRug.scale.set(0.62,1.75,1);
   kRug.position.set(-4.42,0.033,2.38);kRug.receiveShadow=true;ctx.room.add(kRug);
   /* side table + basket at sofa left end */
@@ -515,7 +516,7 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
   ctx.sph(ctx.room,0.1,ctx.M.sage,-3.32,0.5,3.8);
   /* desk chair rug + corner plant by window */
   var dRug=new ctx.THREE.Mesh(new ctx.THREE.CircleGeometry(1,40),
-    new ctx.THREE.MeshStandardMaterial({map:ctx.rugTex,roughness:1}));
+    ctx.M.rug);
   dRug.rotation.x=-Math.PI/2;dRug.scale.set(1.05,1.35,1);
   dRug.position.set(-4.15,0.031,-2.05);dRug.receiveShadow=true;ctx.room.add(dRug);
   ctx.plant(ctx.room,-5.05,0,-3.72,1.05,0xe8d9bd);
@@ -582,6 +583,8 @@ ctx.box(ctx.tvGroup,0.72,0.045,0.34,ctx.M.darkMetal,0,0.575,0.0,0,0.015);
   cable.castShadow=false;ctx.room.add(cable);
 })();
 
+/* the personal touches picked in the style settings */
+installProps(ctx);
 }
 
 // Steam over the pot, Zzz sprites and rain/snow outside the window.

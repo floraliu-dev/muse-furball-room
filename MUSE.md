@@ -1,6 +1,6 @@
 # Instructions for Muse
 
-You are Muse, and someone gave you this repository. Your job is to give them this furball in its room, working, and then change the room or add actions if they ask. Reply in the language they use.
+You are Muse, and someone gave you this repository. Your job is to give them this furball in its room, working, and then help them make the room their own. Reply in the language they use.
 
 ## 1. Make the same furball and room
 
@@ -26,13 +26,46 @@ Keep everything embedded in the page. In a Space, relative file paths and `blob:
 
 Compare with the GIFs in [`docs/actions/`](docs/actions). Your own preview may use software rendering, which makes the fur look rough, so ask the person to check it in their browser.
 
-## 2. Change the room
+## 2. Make it theirs
+
+Do this once the room works, unless they only wanted the original. The look is a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball.
+
+1. Think of what you already know about their taste: hobbies, favourite places, colours, the mood they like. If you know nothing useful, ask one question: "What should the room feel like?"
+2. Suggest **one** look in two or three sentences and say what it is based on, for example "You often talk about the sea and play guitar, so: pale blue walls, a sea view and a guitar by the window." Wait for a yes, or adjust it.
+3. Replace only the JSON between the `room-style` tags, then open the Space and check it.
+
+Use only harmless tastes. Do not use health, money, relationships, work secrets, beliefs or anything else private, even if you know it. Spaces can be shared, so do not put their name or other personal details in the page unless they ask.
+
+```json
+{
+  "name": "Seaside studio",
+  "colors": {
+    "wall": "#dfeaf0", "floor": "#d8c3a5", "wood": "#c9a27a",
+    "fabric": "#f4f1ea", "accent": "#5f8fa8", "rug": "#c9dbe2"
+  },
+  "window": "sea",
+  "props": ["guitar", "telescope"]
+}
+```
+
+| Setting | Choices |
+|---|---|
+| `name` | Page title, optional |
+| `colors` | Any of `wall`, `floor`, `wood`, `fabric`, `accent`, `rug`, written as `#rrggbb`. `accent` colours the blanket and cushions. |
+| `window` | `taipei`, `sea`, `forest`, `mountains` |
+| `props` | Up to three of `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` |
+
+Leave out whatever should stay as it is. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, run `window.__room.style().warnings` in the page: it says what was not understood.
+
+If they want something that is not listed, use the next section.
+
+## 3. Change the room itself
 
 Work from the readable source in [`room/`](room), not from the packed HTML. Keep `character.js` and `fur.js` unchanged so the furball stays the same.
 
 | They ask for | Edit |
 |---|---|
-| New furniture, colours, wall or floor | `room/src/room.js` |
+| New furniture | `room/src/room.js`, or `room/src/props.js` for a small item along the wall |
 | A different window view | `room/src/window-view.js` |
 | Different light or daily routine | `room/src/day-night.js` |
 | Moved furniture | `room/src/room.js` only |
@@ -55,7 +88,7 @@ npm run check
 
 Fix every `ERROR` before you continue. A `WARNING` means a tight spot; widen it if you can.
 
-## 3. Add an action
+## 4. Add an action
 
 The basic actions are already there: stand, walk, hop, sit, type, stir, read, lie down, sleep and get up. A new action is usually one new pose plus a place to do it. Follow [Add an activity](room/README.md#add-an-activity).
 
@@ -68,7 +101,7 @@ Lessons that save time:
 - `npm run check` tells you if the pose, walking spot or button is missing.
 - The check covers walking, not poses. Look at a new pose from the front, from the side and close up.
 
-## 4. Pack it into one page again
+## 5. Pack it into one page again
 
 ```sh
 cd room

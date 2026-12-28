@@ -14,7 +14,7 @@ const element = () => ({
   classList: { add: noop, remove: noop, toggle: noop }, querySelectorAll: () => [],
 });
 
-export async function buildRoom(src = '../src/') {
+export async function buildRoom(styleText = '{}', src = '../src/') {
   globalThis.document = { createElement: element, getElementById: element,
     querySelectorAll: () => [], addEventListener: noop, body: element() };
   const load = (f) => import(new URL(src + f, import.meta.url));
@@ -22,6 +22,8 @@ export async function buildRoom(src = '../src/') {
     THREE: { ...THREE, RoundedBoxGeometry }, scene: new THREE.Scene(), container: element(),
     AudioEngine: { unlock: noop }, reduced: false,
   };
+  const { PROPS } = await load('props.js');
+  ctx.style = (await load('style.js')).readStyle(styleText, Object.keys(PROPS));
   (await load('helpers.js')).installHelpers(ctx);
   const room = await load('room.js');
   room.installRoomShell(ctx);

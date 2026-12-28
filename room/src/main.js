@@ -14,6 +14,8 @@
 //   renderer.js   renderer, orthographic camera, OrbitControls, resize
 //   helpers.js    canvas textures, materials, geometry helpers
 //   day-night.js  lighting rig, Taipei clock, day phases, schedule
+//   style.js      the room's look: colours, window view, props
+//   props.js      small personal things along the walls
 //   room.js       room shell, furniture, particles
 //   window-view.js the drawn day and night skyline outside the window
 //   character.js  the doll: skeleton, skin weights, props, blanket, GLB load
@@ -35,6 +37,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import './style.css';
+
+import { readStyle } from './style.js';
+import { PROPS } from './props.js';
 
 import { installRenderer, installResize } from './renderer.js';
 import { installHelpers } from './helpers.js';
@@ -67,6 +72,12 @@ window.addEventListener('error', (e) => {
   ctx.errBox.textContent = 'Something went wrong loading the room: ' +
     (e.message || 'unknown error');
 });
+
+// The look of the room: settings in <script id="room-style"> in index.html.
+const styleBlock = document.getElementById('room-style');
+ctx.style = readStyle(styleBlock && styleBlock.textContent, Object.keys(PROPS));
+ctx.style.warnings.forEach((w) => console.warn(`[style] ${w}`));
+if (ctx.style.name) document.title = ctx.style.name;
 
 // Installer order matches the original single-file page exactly.
 installRenderer(ctx);

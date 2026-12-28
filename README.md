@@ -20,7 +20,15 @@
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse 會把房間做成一個新的 Space。打開後點一下畫面，音樂就會開始。接著用平常說話的方式請它改：
+Muse 會先把房間做成一個新的 Space，再依它對你的了解提出一種風格，你同意後才會改。打開後點一下畫面，音樂就會開始。
+
+想直接說明風格，就把這段一起傳過去：
+
+```text
+做好之後，依你對我的了解，幫我提出一個適合我的房間風格，我確認後再改。
+```
+
+配色、窗景（台北、海、森林、雪山）和小物（吉他、畫架、望遠鏡、地球儀、水族箱、貓跳台、相機、黑膠唱機）都能換。也可以用平常說話的方式請它改：
 
 - 「把房間換成有壁爐的小書房。」
 - 「窗外改成海景。」
@@ -107,7 +115,15 @@ Read MUSE.md in this GitHub repository and make me the same furball room:
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse builds the room as a new Space. Open it and tap once to start the music. Then ask for changes in your own words:
+Muse first builds the room as a new Space, then suggests a look based on what it knows about you and changes it only when you agree. Open it and tap once to start the music.
+
+To ask for that yourself, add:
+
+```text
+When it works, suggest a style that suits me from what you know about me, and change it once I agree.
+```
+
+Colours, the window view (Taipei, sea, forest, mountains) and small things (guitar, easel, telescope, globe, aquarium, cat tree, camera, record player) can all change. You can also ask in your own words:
 
 - "Change the room to a small library with a fireplace."
 - "Make the window look out on the sea."

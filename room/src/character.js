@@ -207,7 +207,7 @@ ctx.buildEyelids=function buildEyelids(){
 ctx.BLANKET_THICK=0.05,ctx.blanketInfo=null,ctx.blanketFoldCur=null;
 ctx.buildBlanket=function buildBlanket(){
   ctx.blanketGroup=new ctx.THREE.Group();
-  var sageKnit=new ctx.THREE.MeshStandardMaterial({map:ctx.knitTex,color:0xa9bf9b,
+  var sageKnit=new ctx.THREE.MeshStandardMaterial({map:ctx.knitTex,color:ctx.M.blanket.color,
     roughness:1,side:ctx.THREE.DoubleSide});
   ctx.blanketGroup.userData.mat=sageKnit;
   var NX=40,NZ=40;

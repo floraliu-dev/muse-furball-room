@@ -4,6 +4,8 @@
 // can be read and edited independently. Installers run in the order
 // main.js calls them, which matches the original single-file page.
 
+import { applyColors } from './style.js';
+
 // Canvas textures, materials and small geometry helpers shared by the room.
 export function installHelpers(ctx) {
 /* ============ helpers ============ */
@@ -113,11 +115,14 @@ ctx.M={
   white:ctx.std(0xfffaf0,0.9),cream:ctx.std(0xf8ecd6,0.95),
   boucle:new ctx.THREE.MeshStandardMaterial({map:ctx.boucleTex,roughness:1}),
   knit:new ctx.THREE.MeshStandardMaterial({map:ctx.knitTex,roughness:1}),
-  sage:ctx.std(0xa9bf9b,0.95),green:ctx.std(0x5f9e57,0.9),greenDark:ctx.std(0x3f7d43,0.9),
+  sage:ctx.std(0xa9bf9b,0.95),leaf:ctx.std(0xa9bf9b,0.95),blanket:ctx.std(0xa9bf9b,1),
+  rug:new ctx.THREE.MeshStandardMaterial({map:ctx.rugTex,roughness:1}),
+  green:ctx.std(0x5f9e57,0.9),greenDark:ctx.std(0x3f7d43,0.9),
   metal:ctx.std(0xc9ced4,0.32,{metalness:0.78}),darkMetal:ctx.std(0x3c4148,0.45,{metalness:0.5}),
   black:ctx.std(0x23262b,0.55),ceramic:ctx.std(0xffffff,0.32),
   counter:ctx.std(0xf3e3c8,0.5)
 };
+applyColors(ctx);
 
 }
 

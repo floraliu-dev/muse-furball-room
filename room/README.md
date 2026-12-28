@@ -79,6 +79,8 @@ it is **not** live weather.
 | --- | --- |
 | `index.html` | Page shell: canvas mount, clock chip, activity buttons, sound/volume/view controls, now-playing line. |
 | `src/main.js` | Entry point. Imports three.js from npm, builds the shared `ctx` object, runs every `install*` module in order. |
+| `src/style.js` | The look of the room, read from the `room-style` JSON in `index.html`: colours, window view, props. Choices are listed in [`MUSE.md`](../MUSE.md#2-make-it-theirs). |
+| `src/props.js` | Small personal things for the free spots along the walls. |
 | `src/style.css` | All page and control styling. |
 | `src/renderer.js` | Renderer, orthographic camera, OrbitControls (rotate / pinch-zoom / pan, zoomed-drag panning), resize handling, quality scaling. |
 | `src/helpers.js` | Canvas textures, materials and small geometry helpers (`box`, `add`, …) shared by the room. |

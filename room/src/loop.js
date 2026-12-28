@@ -402,6 +402,8 @@ try{
 requestAnimationFrame(ctx.frame);
 
 window.__room={
+  style:function(){return ctx.style;},
+  warnings:function(){return ctx.navWarnings;},
   activity:function(){return ctx.targetAct||ctx.activity;},
   mode:function(){return ctx.mode;},
   pos:function(){return {x:ctx.mao.position.x,z:ctx.mao.position.z,heading:ctx.heading};},

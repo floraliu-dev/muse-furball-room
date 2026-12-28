@@ -6,12 +6,13 @@ import { buildRoom, dollPoints } from './headless-room.mjs';
 
 const quiet = console.warn;
 console.warn = () => {}; // room warnings are listed below instead
-const ctx = await buildRoom();
+const html = await readFile(process.argv[2] || new URL('../index.html', import.meta.url), 'utf8');
+const styleText = (html.match(/<script id="room-style"[^>]*>([\s\S]*?)<\/script>/) || [])[1];
+const ctx = await buildRoom(styleText);
 console.warn = quiet;
 
 const { Vector3, CatmullRomCurve3, LineCurve3 } = ctx.THREE;
-const errors = [], warnings = [...ctx.navWarnings];
-const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const errors = [...ctx.style.warnings.map((w) => `style: ${w}`)], warnings = [...ctx.navWarnings];
 const doll = (await dollPoints(ctx.MAO_S)).filter((p) => p[1] > 0.07);
 
 for (const [name, act] of Object.entries(ctx.ACT)) {

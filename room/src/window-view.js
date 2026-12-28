@@ -1,6 +1,7 @@
 // window-view.js -- part of Muse Furball Room.
-// The view outside the window: a stylised Taipei skyline with Taipei 101,
-// drawn on a canvas. No photos. To change the view, edit the drawing here
+// The view outside the window: a stylised Taipei skyline with Taipei 101, or
+// the sea, a forest or mountains, picked in the style settings (style.js).
+// Drawn on a canvas. No photos. To change the view, edit the drawing here
 // or return any other canvas drawing from drawWindowView().
 
 // Small repeatable random generator, so day and night show the same city.
@@ -150,9 +151,85 @@ function drawTrees(g, w, h, c, rnd) {
   }
 }
 
-export function drawWindowView(g, w, h, night) {
+// Sea: water down to a sandy shore, a boat, an island and light on the waves.
+function drawSea(g, w, h, night) {
+  const line = h * 0.52;
+  g.fillStyle = night ? '#16264f' : '#9dbccb';
+  g.beginPath(); g.ellipse(w * 0.8, line, w * 0.16, h * 0.09, 0, Math.PI, 0); g.fill();
+  const sea = g.createLinearGradient(0, line, 0, h);
+  (night ? ['#1d3a74', '#0c1d47'] : ['#4f9fc4', '#8fd3d6']).forEach((c, i) => sea.addColorStop(i, c));
+  g.fillStyle = sea; g.fillRect(0, line, w, h - line);
+  const rnd = seeded(31);
+  for (let i = 0; i < 150; i++) {
+    const y = line + 6 + rnd() * rnd() * (h * 0.36), near = (y - line) / (h - line);
+    const x = night ? w * 0.2 + (rnd() - 0.5) * (60 + near * 420) : rnd() * w;
+    g.globalAlpha = 0.25 + rnd() * 0.5;
+    g.fillStyle = night ? '#ffeebb' : '#ffffff';
+    g.fillRect(x, y, 14 + near * 60, 1.5 + near * 3);
+  }
+  g.globalAlpha = 1;
+  const bx = w * 0.5, by = h * 0.62;
+  g.fillStyle = night ? '#dfe4f2' : '#ffffff';
+  g.beginPath(); g.moveTo(bx, by - 96); g.lineTo(bx + 52, by - 14); g.lineTo(bx, by - 14); g.fill();
+  g.beginPath(); g.moveTo(bx - 6, by - 80); g.lineTo(bx - 40, by - 14); g.lineTo(bx - 6, by - 14); g.fill();
+  g.fillStyle = night ? '#6b4a3a' : '#b5694a';
+  g.beginPath(); g.moveTo(bx - 52, by - 8); g.lineTo(bx + 60, by - 8); g.lineTo(bx + 40, by + 12); g.lineTo(bx - 36, by + 12); g.fill();
+  if (night) { g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(bx + 46, by - 14, 5, 0, 7); g.fill(); }
+  g.fillStyle = night ? '#3a3a52' : '#f1dfb8';
+  g.beginPath(); g.moveTo(0, h);
+  for (let x = 0; x <= w; x += 12) g.lineTo(x, h * 0.92 + Math.sin(x * 0.008) * 14);
+  g.lineTo(w, h); g.fill();
+}
+
+// Layers of ridges; with trees they make a forest, with snow, mountains.
+function drawRidges(g, w, h, night, kind) {
+  const forest = kind === 'forest', rnd = seeded(17);
+  const cols = forest
+    ? (night ? ['#1b2f55', '#15284a', '#0f2038', '#0a1728'] : ['#a9c9bd', '#7fae93', '#5a9271', '#3f7755'])
+    : (night ? ['#5a6ca6', '#43548c', '#1b2b52', '#101c38'] : ['#b7c7dc', '#8fa6c4', '#7f9f8c', '#5f8a68']);
+  cols.forEach((col, k) => {
+    const base = h * (0.42 + k * 0.15);
+    if (!forest && k < 2) {
+      let x = -60;
+      while (x < w + 60) {
+        const half = 130 + rnd() * 110, top = base - (150 - k * 50) * (0.7 + rnd() * 0.6), px = x + half;
+        g.fillStyle = col;
+        g.beginPath(); g.moveTo(x - 30, h); g.lineTo(px, top); g.lineTo(px + half + 30, h); g.fill();
+        g.fillStyle = night ? '#a9b6dc' : '#ffffff';
+        const s = 0.16, d = h - top;
+        g.beginPath(); g.moveTo(px, top); g.lineTo(px + (half + 30) * s, top + d * s);
+        g.lineTo(px + 6, top + d * s * 0.75); g.lineTo(px - (half + 30) * s, top + d * s); g.fill();
+        x += half * 1.3;
+      }
+      return;
+    }
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(0, h);
+    for (let x = 0; x <= w; x += 10) g.lineTo(x, base + Math.sin(x * 0.007 + k * 1.7) * 22);
+    g.lineTo(w, h); g.fill();
+    const tall = 46 + k * 34;
+    for (let x = -10; x < w + 20; x += tall * (forest ? 0.42 : 0.8)) {
+      const t = tall * (0.75 + rnd() * 0.5), y = base + Math.sin(x * 0.007 + k * 1.7) * 22 + 8;
+      for (let i = 0; i < 3; i++) {
+        const r = t * (0.16 + i * 0.07), ty = y - t + i * t * 0.27;
+        g.beginPath(); g.moveTo(x, ty); g.lineTo(x + r, ty + t * 0.42); g.lineTo(x - r, ty + t * 0.42); g.fill();
+      }
+    }
+  });
+  if (night && forest) {
+    for (let i = 0; i < 26; i++) {
+      g.globalAlpha = 0.5 + rnd() * 0.5; g.fillStyle = '#ffe58f';
+      g.beginPath(); g.arc(rnd() * w, h * (0.6 + rnd() * 0.36), 2.4, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+}
+
+export function drawWindowView(g, w, h, night, scene) {
   const c = night ? NIGHT : DAY;
   drawSky(g, w, h, c, night, seeded(7));
+  if (scene === 'sea') { drawSea(g, w, h, night); return; }
+  if (scene === 'forest' || scene === 'mountains') { drawRidges(g, w, h, night, scene); return; }
   drawHills(g, w, h, c);
   const city = seeded(101);
   drawBlocks(g, w, h, c, night, city, 0);
