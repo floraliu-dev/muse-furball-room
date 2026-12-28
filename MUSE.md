@@ -6,7 +6,19 @@ This guide is for people who want the furball room in their own Muse, and for th
 
 **What is not needed:** installing packages or running scripts. That is only for changing the source code (sections 3 to 5).
 
-Muse may ask before it uses files from the internet. That is a sensible question: look at the repository first, then decide.
+**In plain words:** it is a web page with a small 3D room in it. It opens in the browser like any other page. It does not read the person's files, sign in anywhere or send anything out.
+
+### When someone shares only the link
+
+A link on its own does not say what the person wants, so one friendly question is enough, in their language and without technical terms:
+
+> Would you like me to make a room like this that is yours alone, based on our conversations?
+>
+> **Yes, make my room** · **Not now**
+
+In Traditional Chinese: 「要我照這個風格，打造一間屬於你的房間嗎？」 **好，幫我打造** · **先不要**
+
+This question is only about what the person wants. If Muse has a safety question of its own, that one still belongs to the person and should be shown as it is.
 
 ## 1. The room
 
@@ -35,7 +47,7 @@ No two rooms should come out the same. The look and the place are a small JSON b
 
 ### How it goes for the person
 
-1. **A short start.** One line in their language, such as "I'll make a room that is yours alone, based on our earlier conversations." Then the making starts, with no list of questions first.
+1. **A short start.** One line in their language, such as "I'll make a room that is yours alone, based on our earlier conversations." Then the making starts, with no list of questions about place or style.
 2. **The room**, with place, time and style already filled in.
 3. **The story behind it.** When it is ready, a few warm sentences on the person Muse has come to know through their conversations, and what that became in the room:
    - what they seem to enjoy or care about, and the choice it led to ("You keep coming back to the sea, so it is outside your window")

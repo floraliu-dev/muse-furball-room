@@ -22,7 +22,7 @@ https://github.com/floraliu-dev/muse-furball-room
 
 Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
 
-Muse 可能會先問你要不要使用這個專案的檔案。這是正常的安全確認，請先看過這個專案再決定。
+只貼連結也可以，Muse 會先問你要不要打造房間。它也可能提醒你檔案來自網路，這是正常的安全確認。這個房間是一個在瀏覽器裡打開的網頁，不會讀你的檔案，也不會要你登入。
 
 每個人的房間都可以不一樣：
 
@@ -120,7 +120,7 @@ https://github.com/floraliu-dev/muse-furball-room
 
 Muse builds the room as a new Space, picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
 
-Muse may first ask whether to use the files from this project. That is a normal safety question: have a look at the project, then decide.
+The link alone works too: Muse asks whether to make you a room. It may also point out that the files come from the internet, which is a normal safety question. The room is a web page that opens in your browser. It does not read your files or ask you to sign in.
 
 Every room can be different:
 
