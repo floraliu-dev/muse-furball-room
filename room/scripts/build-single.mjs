@@ -12,7 +12,9 @@ const out = process.argv[2] || `${root}dist-single/muse-furball-room.html`;
 
 const { output } = await build({
   root, base: './', logLevel: 'warn',
-  build: { write: false, assetsInlineLimit: 1e8, chunkSizeWarningLimit: 1e5 },
+  build: { write: false, assetsInlineLimit: 1e8, chunkSizeWarningLimit: 1e5, cssCodeSplit: false,
+    // plain script, because a Muse Space does not run type="module"
+    rollupOptions: { output: { format: 'iife' } } },
 });
 const js = output.find((f) => f.type === 'chunk').code;
 const css = output.find((f) => f.fileName.endsWith('.css')).source;
@@ -26,7 +28,7 @@ const swap = (find, put) => {
 swap('</head>', `<style>${css}</style>\n</head>`);
 swap('<script type="module" src="/src/main.js"></script>',
   `<script id="doll-glb" type="text/plain">${doll}</script>\n` +
-  `<script type="module">${js.replaceAll('</script', '<\\/script')}</script>`);
+  `<script>${js.replaceAll('</script', '<\\/script')}</script>`);
 
 await mkdir(new URL('.', `file:///${out.replaceAll('\\', '/')}`), { recursive: true });
 await writeFile(out, html);
