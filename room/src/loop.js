@@ -24,7 +24,7 @@ setTimeout(function(){
 
 /* ============ animation loop ============ */
 ctx.start=performance.now(),ctx.prev=performance.now();
-ctx.initPhase=ctx.phaseOf(ctx.taipeiNow().h);
+ctx.initPhase=ctx.phaseOverride||ctx.phaseOf(ctx.taipeiNow().h,ctx.taipeiNow().m);
 ctx.cur={sun:ctx.initPhase.sun,hemi:ctx.initPhase.hemi,fill:ctx.initPhase.fill,
   lamp:ctx.lampOn()?Math.max(ctx.initPhase.lamp,0.8):0.04,bulb:ctx.initPhase.bulb,tv:0,lap:0,p:0,
   night:ctx.initPhase.night};
@@ -264,7 +264,7 @@ ctx.frame=function frame(now){
   /* --- lighting phase + weather (recomputed once a second) --- */
   if(now-ctx.lastPhaseAt>1000||ctx.phaseOverride!==ctx.lastPhaseOverride){
     ctx.lastPhaseAt=now;ctx.lastPhaseOverride=ctx.phaseOverride;
-    ctx.cachedPhase=ctx.phaseOverride||ctx.phaseOf(ctx.taipeiNow().h);
+    ctx.cachedPhase=ctx.phaseOverride||ctx.phaseOf(ctx.taipeiNow().h,ctx.taipeiNow().m);
     ctx.cachedLamp=ctx.lampOn();
   }
   var ph2=ctx.cachedPhase;

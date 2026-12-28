@@ -308,7 +308,7 @@ ctx.box(ctx.bedGroup,0.95,0.2,0.58,ctx.M.white,-0.35,0.72,-3.42,0,0.09).rotation
 
 /* ============ sofa + rug + coffee table ============ */
 ctx.sofaGroup=new ctx.THREE.Group();ctx.sofaGroup.position.set(1.55,0,0.95);
-ctx.sofaGroup.userData.act='read';ctx.room.add(ctx.sofaGroup);
+ctx.sofaGroup.userData.act='tv';ctx.room.add(ctx.sofaGroup);
 ctx.box(ctx.sofaGroup,3.2,0.42,1.25,ctx.M.boucle,0,0.3,0,0,0.1);
 ctx.box(ctx.sofaGroup,3.2,0.78,0.34,ctx.M.boucle,0,0.78,-0.46,0,0.12);
 ctx.box(ctx.sofaGroup,0.36,0.62,1.25,ctx.M.boucle,-1.44,0.58,0,0,0.12);

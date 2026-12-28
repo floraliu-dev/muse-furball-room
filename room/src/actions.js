@@ -91,6 +91,9 @@ ctx.markButtons=function markButtons(){
     btns[i].classList.toggle('active',btns[i].getAttribute('data-act')===cur);
 
   document.body.setAttribute('data-activity',cur);
+  var ab=document.getElementById('btnAuto');
+  if(ab){ab.classList.toggle('on',!!ctx.autoMode);
+    ab.setAttribute('aria-pressed',ctx.autoMode?'true':'false');}
 };
 ctx.ease=function ease(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;};
 ctx.normAng=function normAng(a){
@@ -119,7 +122,6 @@ ctx.applyArrive=function applyArrive(name,quiet){
       fps:ctx.routeStart.frames?Math.round(ctx.routeStart.frames/secs):null,
       qualityTier:(typeof ctx.qualityTier==='number')?ctx.qualityTier:null});
     if(ctx.routeLog.length>40)ctx.routeLog.shift();
-    ctx.container.setAttribute('aria-label','Muse Furball Room route log '+JSON.stringify(ctx.routeLog));
     ctx.routeStart=null;
   }
   ctx.activity=name;ctx.targetAct=null;ctx.mode='idle';ctx.curNode=ctx.ACT[name].node;
@@ -259,6 +261,20 @@ for(ctx.bi=0;ctx.bi<ctx.actBtns.length;ctx.bi++){
     });
   })(ctx.actBtns[ctx.bi]);
 }
+/* back to the autonomous daily routine after a manual pick: clear the
+   lock and, when she is settled, head to whatever the schedule says
+   now (tickClock keeps following it from there) */
+ctx.resumeAuto=function resumeAuto(){
+  ctx.autoMode=true;ctx.manualAct=null;ctx.pendingAct=null;
+  ctx.markButtons();
+  if(ctx.mode==='idle'){
+    var sched=ctx.scheduledActivity();
+    if(sched!==ctx.activity)ctx.goActivity(sched);
+  }
+};
+document.getElementById('btnAuto').addEventListener('click',function(){
+  ctx.AudioEngine.unlock();ctx.resumeAuto();
+});
 ctx.greet=function greet(){
   ctx.AudioEngine.unlock();
   ctx.greetUntil=performance.now()+1600;

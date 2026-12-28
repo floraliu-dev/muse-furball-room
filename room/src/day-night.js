@@ -75,21 +75,26 @@ ctx.scheduledActivity=function scheduledActivity(){
   var act='sleep';
   for(var i=0;i<plan.length;i++)if(mins>=plan[i][0])act=plan[i][1];
   if(ctx.weather==='rain'&&act==='work'&&n.m>=50)act='read';
-  if(ctx.weather==='sunny'&&act==='read'&&n.h>=8&&n.h<17)act='work';
   return act;
 };
-ctx.phaseOf=function phaseOf(h){
+ctx.phaseOf=function phaseOf(h,m){
+  /* minutes count: 05:30 and 22:30 are real transitions, so callers
+     pass the minute too (a bare fractional hour still works) */
+  var t=h+(m||0)/60;
   /* night: 0=day window view, 1=night view (101 + city lights);
      win is only a gentle tint on the day view, never a darkener */
-  if(h>=7&&h<17)return {name:'Daytime',sun:2.0,hemi:1.18,fill:0.6,win:0xffffff,lamp:0.12,bg:0xfdf8ee,bulb:0.3,night:0};
-  if(h>=17&&h<19)return {name:'Dusk',sun:1.2,hemi:0.95,fill:0.45,win:0xffd9b8,lamp:0.75,bg:0xfbeedd,bulb:0.9,night:0.55};
-  if(h>=19&&h<22.5)return {name:'Evening',sun:0.4,hemi:0.88,fill:0.42,win:0xffffff,lamp:1.0,bg:0xf6ecdd,bulb:1.3,night:1};
-  if(h>=5.5&&h<7)return {name:'Early morning',sun:1.25,hemi:1.0,fill:0.5,win:0xffe4c4,lamp:0.5,bg:0xfdf2e2,bulb:0.7,night:0.3};
+  if(t>=7&&t<17)return {name:'Daytime',sun:2.0,hemi:1.18,fill:0.6,win:0xffffff,lamp:0.12,bg:0xfdf8ee,bulb:0.3,night:0};
+  if(t>=17&&t<19)return {name:'Dusk',sun:1.2,hemi:0.95,fill:0.45,win:0xffd9b8,lamp:0.75,bg:0xfbeedd,bulb:0.9,night:0.55};
+  if(t>=19&&t<22.5)return {name:'Evening',sun:0.4,hemi:0.88,fill:0.42,win:0xffffff,lamp:1.0,bg:0xf6ecdd,bulb:1.3,night:1};
+  if(t>=5.5&&t<7)return {name:'Early morning',sun:1.25,hemi:1.0,fill:0.5,win:0xffe4c4,lamp:0.5,bg:0xfdf2e2,bulb:0.7,night:0.3};
   return {name:'Late night',sun:0.28,hemi:0.92,fill:0.48,win:0xffffff,lamp:1.0,bg:0xf7ecdb,bulb:1.4,night:1};
 };
 ctx.lampOn=function lampOn(){
   if(ctx.lampManual!==null)return ctx.lampManual;
-  return ctx.phaseOf(ctx.taipeiNow().h).lamp>0.3;
+  /* a ?phase= override drives the lamp too, not just the window */
+  if(ctx.phaseOverride)return ctx.phaseOverride.lamp>0.3;
+  var n=ctx.taipeiNow();
+  return ctx.phaseOf(n.h,n.m).lamp>0.3;
 };
 ctx.phaseOverride=null;
 ctx.tickClock=function tickClock(){
@@ -99,9 +104,10 @@ ctx.tickClock=function tickClock(){
     var t=ctx.fmtTaipeiClock.format(new Date());
     ctx.clockEl.textContent='Taipei '+d+' '+t;
   }catch(e){ctx.clockEl.textContent='Taipei';}
+  var nowHM=ctx.taipeiNow();
   ctx.phaseEl.textContent=(window.innerWidth<640&&ctx.weatherSource==='snapshot')
     ?ctx.weatherNames[ctx.weather]+ctx.WEATHER_SNAPSHOT.temp+'°'
-    :ctx.phaseOf(ctx.taipeiNow().h).name+
+    :(ctx.phaseOverride||ctx.phaseOf(nowHM.h,nowHM.m)).name+
       (ctx.weatherSource==='snapshot'?' · '+ctx.weatherNames[ctx.weather]+ctx.WEATHER_SNAPSHOT.temp+'°':'');
   if(ctx.autoMode&&!ctx.manualAct&&ctx.mode==='idle'){
     var sched=ctx.scheduledActivity();

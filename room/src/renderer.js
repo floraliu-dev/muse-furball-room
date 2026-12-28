@@ -65,6 +65,16 @@ ctx.controls.panSpeed=1.1;
 ctx.controls.touches={ONE:ctx.THREE.TOUCH.ROTATE,TWO:ctx.THREE.TOUCH.DOLLY_PAN};
 ctx.controls.mouseButtons={LEFT:ctx.THREE.MOUSE.ROTATE,MIDDLE:ctx.THREE.MOUSE.DOLLY,
   RIGHT:ctx.THREE.MOUSE.PAN};
+/* Arrow keys pan on desktop, but never steal them from form controls:
+   a focused volume slider (or any input/select/textarea) must keep its
+   native arrow-key adjustment. This capture listener on document runs
+   before OrbitControls' window keydown handler and stops the event
+   there only for form controls; everywhere else arrows still pan. */
+document.addEventListener('keydown',function(e){
+  var t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'||t.isContentEditable))
+    e.stopPropagation();
+},true);
 ctx.controls.listenToKeyEvents(window); /* arrow keys pan on desktop */
 ctx.controls.keyPanSpeed=18;
 ctx.controls.minZoom=0.6;ctx.controls.maxZoom=3.6;
