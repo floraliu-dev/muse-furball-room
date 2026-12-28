@@ -4,6 +4,8 @@
 // can be read and edited independently. Installers run in the order
 // main.js calls them, which matches the original single-file page.
 
+import { ROUTINES } from './looks.js';
+
 // Day/night lighting rig and window view (see also installSchedule).
 export function installLights(ctx) {
 /* ============ lights ============
@@ -66,7 +68,9 @@ ctx.localNow=function localNow(){
 ctx.scheduledActivity=function scheduledActivity(){
   /* autonomous daily life by the room's local time (same plan as the original
      room); only runs while the user has not picked an activity */
-  var n=ctx.localNow(),mins=n.h*60+n.m;
+  var n=ctx.localNow();
+  /* early birds run 90 minutes ahead, night owls two hours behind */
+  var mins=(n.h*60+n.m-ROUTINES[ctx.style.routine]+1440)%1440;
   var plan=[[0,'sleep'],[360,'cook'],[420,'read'],[480,'work'],[570,'read'],
     [585,'work'],[720,'cook'],[780,'tv'],[840,'work'],[930,'read'],[945,'work'],
     [1080,'cook'],[1140,'tv'],[1260,'read'],[1320,'tv'],[1350,'read'],[1380,'sleep']];

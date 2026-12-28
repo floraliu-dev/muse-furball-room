@@ -86,6 +86,8 @@ the viewer's own time unless another `timezone` is set. The weather is a fixed s
 | `src/day-night.js` | Day/night lighting rig, local clock, phase calculation, daily routine schedule. |
 | `src/room.js` | Room shell, window with day/night views, curtains, string lights, plants, and all furniture (desk, kitchen, bed, sofas, TV…) built from three.js geometry. |
 | `src/window-view.js` | The view outside the window, drawn on a canvas for day and night. |
+| `src/looks.js` | Fills in what the style leaves out from a seed, so every room differs. |
+| `src/layout.js` | Different ways to arrange the furniture. |
 | `src/places.js` | City name and view to start from when no place is set, by time zone. |
 | `src/landmarks.js` | Landmark shapes for that view. |
 | `src/character.js` | The doll: GLB loading and texture handling, procedural skeleton and skin weights, props (book, spoon, blanket, steam). |

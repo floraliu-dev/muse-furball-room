@@ -6,6 +6,7 @@
 
 import { drawWindowView } from './window-view.js';
 import { installProps } from './props.js';
+import { installLayout } from './layout.js';
 
 // Room shell, window with day/night views, curtains, string lights, plants.
 export function installRoomShell(ctx) {
@@ -110,6 +111,10 @@ ctx.hangingPlant=function hangingPlant(x,y,z,parent){
 
 // All furniture, built from three.js geometry (desk, kitchen, bed, sofa, TV…).
 export function installFurniture(ctx) {
+/* pieces that a layout (layout.js) may move or leave out */
+ctx.parts={};
+ctx.addPart=function addPart(name,o){(ctx.parts[name]=ctx.parts[name]||[]).push(o);return o;};
+ctx.part=function part(name){var g=new ctx.THREE.Group();ctx.room.add(g);return ctx.addPart(name,g);};
 /* ============ desk zone (window side) ============ */
 ctx.deskGroup=new ctx.THREE.Group();ctx.deskGroup.userData.act='work';ctx.room.add(ctx.deskGroup);
 ctx.box(ctx.deskGroup,1.15,0.07,2.5,ctx.M.woodLight,-5.05,0.82,-2.0,0,0.02);
@@ -367,9 +372,10 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
 
 /* right-side reading corner + back-wall decor (fills wide room) */
 (function(){
-  ctx.cyl(ctx.room,0.52,0.56,0.24,ctx.M.knit,4.8,0.12,2.3,32);
-  ctx.cyl(ctx.room,0.46,0.5,0.14,ctx.M.boucle,4.8,0.3,2.3,32);
-  ctx.box(ctx.room,0.4,0.05,0.3,ctx.std(0x9db8c4,0.9),4.75,0.4,2.25,0.4);
+  var pouf=ctx.part('pouf');
+  ctx.cyl(pouf,0.52,0.56,0.24,ctx.M.knit,4.8,0.12,2.3,32);
+  ctx.cyl(pouf,0.46,0.5,0.14,ctx.M.boucle,4.8,0.3,2.3,32);
+  ctx.box(pouf,0.4,0.05,0.3,ctx.std(0x9db8c4,0.9),4.75,0.4,2.25,0.4);
   ctx.cyl(ctx.room,0.3,0.26,0.55,ctx.M.woodLight,5.32,0.28,-0.28,28);
   ctx.plant(ctx.room,5.32,0.56,-0.28,0.95);
   ctx.plant(ctx.room,5.38,0,3.02,1.35,0xe8d9bd);
@@ -397,13 +403,14 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
 
 /* front-right bench + storage basket */
 (function(){
-  ctx.box(ctx.room,1.9,0.12,0.52,ctx.M.woodLight,4.35,0.42,3.62,0,0.03);
-  ctx.box(ctx.room,1.7,0.3,0.42,ctx.M.boucle,4.35,0.58,3.62,0,0.06);
+  var bench=ctx.part('bench');
+  ctx.box(bench,1.9,0.12,0.52,ctx.M.woodLight,4.35,0.42,3.62,0,0.03);
+  ctx.box(bench,1.7,0.3,0.42,ctx.M.boucle,4.35,0.58,3.62,0,0.06);
   [[3.55,3.45],[5.15,3.45],[3.55,3.8],[5.15,3.8]].forEach(function(p){
-    ctx.box(ctx.room,0.07,0.38,0.07,ctx.M.woodDark,p[0],0.19,p[1]);
+    ctx.box(bench,0.07,0.38,0.07,ctx.M.woodDark,p[0],0.19,p[1]);
   });
-  ctx.box(ctx.room,0.44,0.06,0.32,ctx.std(0xa9bf9b,0.9),3.85,0.76,3.62,0.25);
-  ctx.box(ctx.room,0.4,0.05,0.3,ctx.std(0xd9a08a,0.9),3.85,0.815,3.62,-0.1);
+  ctx.box(bench,0.44,0.06,0.32,ctx.std(0xa9bf9b,0.9),3.85,0.76,3.62,0.25);
+  ctx.box(bench,0.4,0.05,0.3,ctx.std(0xd9a08a,0.9),3.85,0.815,3.62,-0.1);
   ctx.cyl(ctx.room,0.3,0.25,0.42,ctx.std(0xd9b98c,0.95),2.62,0.21,-3.1,24);
   ctx.sph(ctx.room,0.26,ctx.M.knit,2.62,0.46,-3.1,1,0.62,1);
   ctx.cyl(ctx.room,0.11,0.11,0.85,ctx.M.sage,5.35,0.44,2.5,20).rotation.z=0.16;
@@ -429,9 +436,9 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
   ctx.contactShadow(-5.1,2.35,1.9,4.0,0.26);
   ctx.contactShadow(-5.0,-2.0,1.9,3.1,0.24);
   ctx.contactShadow(1.55,3.62,3.5,1.25,0.3);
-  ctx.contactShadow(4.62,0.52,1.7,1.7,0.3);
+  ctx.addPart('chairShadow',ctx.contactShadow(4.62,0.52,1.7,1.7,0.3));
   ctx.contactShadow(3.68,-3.8,4.2,1.2,0.28);
-  ctx.contactShadow(-1.75,3.4,2.2,1.7,0.28);
+  ctx.addPart('dining',ctx.contactShadow(-1.75,3.4,2.2,1.7,0.28));
   ctx.contactShadow(-3.55,-3.8,2.5,1.1,0.26);
   ctx.contactShadow(1.65,2.9,1.3,1.3,0.24);
   /* reading armchair (the small side sofa used for reading),
@@ -452,10 +459,11 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
     ctx.cyl(chair,0.04,0.032,0.12,ctx.M.woodDark,p[0],0.06,p[1]);
   });
   /* side table beside armchair with book + mug */
-  ctx.cyl(ctx.room,0.3,0.3,0.045,ctx.M.woodLight,3.78,0.56,-0.28,28);
-  ctx.cyl(ctx.room,0.035,0.05,0.54,ctx.M.woodDark,3.78,0.28,-0.28);
-  ctx.box(ctx.room,0.36,0.05,0.27,ctx.std(0xa9bf9b,0.9),3.72,0.61,-0.3,0.35);
-  ctx.cyl(ctx.room,0.05,0.045,0.1,ctx.M.ceramic,3.92,0.64,-0.16);
+  var sideTable=ctx.part('sideTable');
+  ctx.cyl(sideTable,0.3,0.3,0.045,ctx.M.woodLight,3.78,0.56,-0.28,28);
+  ctx.cyl(sideTable,0.035,0.05,0.54,ctx.M.woodDark,3.78,0.28,-0.28);
+  ctx.box(sideTable,0.36,0.05,0.27,ctx.std(0xa9bf9b,0.9),3.72,0.61,-0.3,0.35);
+  ctx.cyl(sideTable,0.05,0.045,0.1,ctx.M.ceramic,3.92,0.64,-0.16);
   /* long low storage cabinet along back wall (right of nightstand) */
   var cab=new ctx.THREE.Group();cab.position.set(3.68,0,-3.83);ctx.room.add(cab);
   ctx.box(cab,3.55,0.56,0.48,ctx.M.woodLight,0,0.34,0,0,0.02);
@@ -477,7 +485,8 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
   /* round dining table + two chairs, kitchen front; shifted east
      toward the room centre (+0.75,+0.08) so the west chair back
      clears Mao's back by ~0.74 (half her body width) while cooking */
-  var dine=new ctx.THREE.Group();dine.position.set(-1.75,0,3.4);ctx.room.add(dine);
+  var dining=ctx.part('dining');
+  var dine=new ctx.THREE.Group();dine.position.set(-1.75,0,3.4);dining.add(dine);
   ctx.cyl(dine,0.62,0.62,0.055,ctx.M.woodLight,0,0.74,0,36);
   ctx.cyl(dine,0.05,0.07,0.7,ctx.M.woodDark,0,0.37,0);
   ctx.cyl(dine,0.3,0.34,0.045,ctx.M.woodDark,0,0.03,0,28);
@@ -491,7 +500,7 @@ ctx.plant(ctx.tableGroup,0.3,0.47,-0.22,0.7);
   ctx.cyl(dine,0.055,0.05,0.1,ctx.M.ceramic,0.34,0.82,0.22);
   ctx.box(dine,0.4,0.035,0.3,ctx.M.white,0.3,0.79,-0.28,-0.3);
   function dineChair(x,z,ry){
-    var c=new ctx.THREE.Group();c.position.set(x,0,z);c.rotation.y=ry;ctx.room.add(c);
+    var c=new ctx.THREE.Group();c.position.set(x,0,z);c.rotation.y=ry;dining.add(c);
     ctx.box(c,0.52,0.09,0.5,ctx.M.boucle,0,0.46,0,0,0.04);
     ctx.box(c,0.52,0.62,0.1,ctx.M.woodLight,0,0.82,-0.24,0,0.04).rotation.x=-0.08;
     [[-0.21,-0.19],[0.21,-0.19],[-0.21,0.19],[0.21,0.19]].forEach(function(p){
@@ -585,6 +594,7 @@ ctx.box(ctx.tvGroup,0.72,0.045,0.34,ctx.M.darkMetal,0,0.575,0.0,0,0.015);
 
 /* the personal touches picked in the style settings */
 installProps(ctx);
+installLayout(ctx);
 }
 
 // Steam over the pot, Zzz sprites and rain/snow outside the window.

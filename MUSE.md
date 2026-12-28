@@ -30,6 +30,7 @@ This question is only about what the person wants. If Muse has a safety question
 
 The page is tested before it is published here, so an unchanged copy with new style settings does not need a full test. Hand the room over as soon as it opens and shows the furball, the right place and the right time. The list below is for when something looks wrong, or after changing the source code.
 
+- [ ] The `room-style` block has a `seed` and the person's own choices.
 - [ ] The furball has cream-brown long fur, a smooth face, black eyes and pink cheeks. It is not white or bald.
 - [ ] **Watch TV**, **Work**, **Cook**, **Sleep** and **Read** each work: it walks there, then settles into the pose.
 - [ ] **Say hello** makes it hop.
@@ -42,10 +43,11 @@ The GIFs in [`docs/actions/`](docs/actions) show how it should look. Muse's own 
 
 ## 2. Make it personal
 
-No two rooms should come out the same. The look and the place are a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball. It can be filled in while the Space is being made, so the first room is already a personal one.
+No two rooms should come out the same, and a page that was only copied is not finished yet: the person's own choices below are what makes it theirs. The look and the place are a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball. It can be filled in while the Space is being made, so the first room is already a personal one.
 
 - **Place and time:** use the city, region or country the person has mentioned in earlier conversations. There is no need to ask. If nothing is known, leave `place`, `timezone` and `window` on `auto`: the room then follows the clock of the device it is opened on and picks a matching city name and view.
-- **Style:** use hobbies, favourite places, colours and moods they have mentioned. If nothing is known, leave the style as it is.
+- **Style:** use hobbies, favourite places, colours and moods they have mentioned. Use at least three things they really said, spread over colours, window, props, layout and routine.
+- **Seed:** always set `seed` to a random word made up for this room. Whatever is left out is then filled in from it, so the room is one of a kind even when little is known, and it stays the same for every visitor.
 
 ### How it goes for the person
 
@@ -57,7 +59,7 @@ No two rooms should come out the same. The look and the place are a small JSON b
    - anything that is only a default because nothing was known
 4. **An open question.** "What would you like to change?"
 
-The story sticks to things they really said. It is about interests and taste, not a judgement of their character, and a guess is called a guess. If there are no earlier conversations to go on, Muse says so, shows the default room and asks what it should feel like.
+The story sticks to things they really said. It is about interests and taste, not a judgement of their character, and a guess is called a guess. If there are no earlier conversations to go on, Muse says so, shows the room the seed made and asks what it should feel like.
 
 Keep private things out. The place is a city or larger, never an address or neighbourhood. Health, money, relationships, work secrets and beliefs are not style ideas, neither in the room nor in the story, and names do not belong in the page. A Space is private until it is shared, so before sharing, mention that the page shows the city.
 
@@ -74,7 +76,10 @@ Keep private things out. The place is a city or larger, never an address or neig
   "window": "sea",
   "landmark": "bridge",
   "weather": "sunny",
-  "props": ["guitar", "telescope"]
+  "layout": "nook",
+  "routine": "late",
+  "props": ["guitar", "telescope"],
+  "seed": "driftwood-lantern-58"
 }
 ```
 
@@ -87,9 +92,12 @@ Keep private things out. The place is a city or larger, never an address or neig
 | `window` | `auto`, `taipei`, `city`, `town`, `sea`, `forest`, `mountains`, `desert`, `fields`. `city` and `town` draw a different skyline for every `place`. |
 | `landmark` | One of `irontower`, `clocktower`, `pagoda`, `dome`, `minarets`, `bridge`, `castle`, `windmill`, `pyramids`, `wheel`, `skyscraper`. Works with every window except `taipei`. Pick one that fits the place, or leave it out. |
 | `weather` | `sunny`, `cloudy`, `rain`, `snow`. It stays as set; the page does not look up live weather. |
+| `layout` | `classic` (everything), `nook` (armchair by the back wall), `open` (no dining set, more floor), `airy` (nook and open) |
+| `routine` | `early`, `usual`, `late`: when the furball gets up, cooks, works and sleeps |
+| `seed` | Any word. Fills in colours, layout, routine and props that are not set. `original` gives the plain cream room from the pictures. |
 | `props` | Up to three of `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` |
 
-Leave out whatever should stay as it is. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, look at `window.__room.style().warnings` in the page's console: it says what was not understood.
+Leave out whatever has no reason behind it; the seed takes care of it. An empty `props` list (`[]`) means none. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, look at `window.__room.style().warnings` in the page's console: it says what was not understood.
 
 For something that is not listed, use the next section.
 

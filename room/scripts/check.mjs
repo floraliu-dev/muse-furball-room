@@ -54,6 +54,7 @@ for (const [a, from] of Object.entries(spots)) for (const [b, to] of Object.entr
   if (near < 0.2) errors.push(`${a} to ${b}: walks through furniture`);
 }
 
+console.log(`Room: ${ctx.style.place}, ${ctx.style.window}, layout ${ctx.style.layout}, props ${ctx.style.props.join(' ') || 'none'}, seed ${ctx.style.seed}.`);
 console.log(`${routes} routes checked. Closest to furniture: ${closest.toFixed(2)} (her body needs ${ctx.BODY_R}).`);
 console.log(`Arms and fur touching furniture: at most ${(sunkMost * 100).toFixed(0)}% of her, ${sunkRoute}.`);
 warnings.forEach((w) => console.log(`WARNING ${w}`));

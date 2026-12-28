@@ -27,6 +27,7 @@ Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個
 
 - **所在地**：時鐘、白天黑夜和作息都跟著當地時區走。
 - **窗外**：城市、小鎮、海、森林、雪山、沙漠或田野，再加上鐵塔、寶塔、橋、城堡等地標。每個城市的天際線都不同。
+- **獨一無二**：就算 Muse 還不了解你，每間房間的配色、格局、小物和作息也會自動不同。
 - **風格**：牆面、地板、家具、背景的顏色，以及天氣。
 - **小物**：吉他、畫架、望遠鏡、地球儀、水族箱、貓跳台、相機、黑膠唱機。
 
@@ -124,6 +125,7 @@ Every room can be different:
 
 - **Place:** the clock, daylight and daily routine follow the local time zone.
 - **Window:** a city, town, sea, forest, mountains, desert or fields, with a landmark such as an iron tower, pagoda, bridge or castle. Every city gets its own skyline.
+- **One of a kind:** even when Muse does not know you yet, colours, layout, small things and daily rhythm differ from room to room.
 - **Style:** colours of the walls, floor, furniture and background, and the weather.
 - **Small things:** guitar, easel, telescope, globe, aquarium, cat tree, camera, record player.
 

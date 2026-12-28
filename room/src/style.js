@@ -12,25 +12,31 @@
 //     "window":   "sea",
 //     "landmark": "bridge",
 //     "weather":  "sunny",
-//     "props":  ["guitar","telescope"]
+//     "layout":   "nook",
+//     "routine":  "late",
+//     "props":  ["guitar","telescope"],
+//     "seed":   "any word"
 //   }
 //
 // Everything is optional. Without a timezone the room uses the viewer's own,
 // and without a place or window it picks ones that go with it (places.js).
-// Whatever else is missing or not understood keeps the original look and is listed in window.__room.style().warnings.
+// Colours, layout, routine and props that are missing come from the seed
+// (looks.js), so no two rooms look alike. "seed": "original" keeps the
+// original look. A value that is not understood is ignored and is listed in window.__room.style().warnings.
 
 import { LANDMARKS } from './landmarks.js';
 import { deviceZone, placeFor } from './places.js';
+import { LAYOUTS, ROUTINES, lookFor, ownSeed } from './looks.js';
 
 export const COLOR_KEYS = ['wall', 'floor', 'wood', 'fabric', 'accent', 'rug', 'background'];
 export const WINDOWS = ['taipei', 'city', 'town', 'sea', 'forest', 'mountains', 'desert', 'fields'];
 export const WEATHER = ['sunny', 'cloudy', 'rain', 'snow'];
-const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weather', 'props'];
+const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weather', 'layout', 'routine', 'props', 'seed'];
 export const MAX_PROPS = 3;
 
 export function readStyle(text, propNames) {
   const out = { name: '', place: '', timezone: deviceZone(), colors: {}, window: '',
-    landmark: '', weather: '', props: [], warnings: [] };
+    landmark: '', weather: '', layout: '', routine: '', seed: '', props: [], warnings: [] };
   let raw = {};
   try {
     raw = JSON.parse(text || '{}');
@@ -78,7 +84,22 @@ export function readStyle(text, propNames) {
     else if (out.props.length >= MAX_PROPS) out.warnings.push(`Only ${MAX_PROPS} props fit; "${p}" was left out.`);
     else out.props.push(p);
   }
-  // fill in what was not set, from the time zone
+  if (raw.layout && raw.layout !== 'auto') {
+    if (LAYOUTS.includes(raw.layout)) out.layout = raw.layout;
+    else out.warnings.push(`Unknown layout "${raw.layout}". Use: ${LAYOUTS.join(', ')}.`);
+  }
+  if (raw.routine && raw.routine !== 'auto') {
+    if (Object.hasOwn(ROUTINES, raw.routine)) out.routine = raw.routine;
+    else out.warnings.push(`Unknown routine "${raw.routine}". Use: ${Object.keys(ROUTINES).join(', ')}.`);
+  }
+  // fill in what was not set, from the seed
+  out.seed = typeof raw.seed === 'string' && raw.seed.trim() ? raw.seed.trim() : ownSeed();
+  const look = out.seed === 'original' ? { colors: {}, props: [], layout: 'classic', routine: 'usual' } : lookFor(out.seed, propNames);
+  if (!Object.keys(out.colors).length) out.colors = look.colors;
+  if (!Array.isArray(raw.props) || (raw.props.length && !out.props.length)) out.props = look.props;
+  out.layout = out.layout || look.layout;
+  out.routine = out.routine || look.routine;
+  // and from the time zone
   const guess = placeFor(out.timezone);
   if (!out.place) out.place = guess.place;
   if (!out.window) {
