@@ -15,6 +15,9 @@
 //     "layout":   "nook",
 //     "routine":  "late",
 //     "props":  ["guitar","telescope"],
+//     "actions": ["guitar", {"label":"Knit","at":"sofa","move":"knit","hold":"yarn"}],
+//     "labels": {"tv":"Watch films"},
+//     "language": "auto",
 //     "seed":   "any word"
 //   }
 //
@@ -26,17 +29,20 @@
 
 import { LANDMARKS } from './landmarks.js';
 import { deviceZone, placeFor } from './places.js';
+import { LANGUAGES, pickLanguage } from './i18n.js';
+import { MAX_ACTIONS, readActions } from './extras.js';
 import { LAYOUTS, ROUTINES, lookFor, ownSeed } from './looks.js';
 
 export const COLOR_KEYS = ['wall', 'floor', 'wood', 'fabric', 'accent', 'rug', 'background'];
 export const WINDOWS = ['taipei', 'city', 'town', 'sea', 'forest', 'mountains', 'desert', 'fields'];
 export const WEATHER = ['sunny', 'cloudy', 'rain', 'snow'];
-const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weather', 'layout', 'routine', 'props', 'seed'];
+const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weather', 'layout', 'routine', 'props', 'actions', 'labels', 'language', 'seed'];
+const LABELS = ['tv', 'work', 'cook', 'sleep', 'read', 'hello', 'auto', 'view'];
 export const MAX_PROPS = 3;
 
 export function readStyle(text, propNames) {
   const out = { name: '', place: '', timezone: deviceZone(), colors: {}, window: '',
-    landmark: '', weather: '', layout: '', routine: '', seed: '', props: [], warnings: [] };
+    landmark: '', weather: '', layout: '', routine: '', seed: '', props: [], actions: [], labels: {}, language: 'en', warnings: [] };
   let raw = {};
   try {
     raw = JSON.parse(text || '{}');
@@ -99,6 +105,15 @@ export function readStyle(text, propNames) {
   if (!Array.isArray(raw.props) || (raw.props.length && !out.props.length)) out.props = look.props;
   out.layout = out.layout || look.layout;
   out.routine = out.routine || look.routine;
+  if (raw.language && raw.language !== 'auto' && !LANGUAGES.includes(raw.language)) out.warnings.push(`Unknown language "${raw.language}". Use: ${LANGUAGES.join(', ')}.`);
+  out.language = pickLanguage(raw.language);
+  // extra activities: the chosen ones, or those that go with the props
+  if (Array.isArray(raw.actions)) out.actions = readActions(raw.actions, out.props, out.warnings);
+  else out.actions = readActions([...out.props, ...(look.action ? [look.action] : [])].slice(0, MAX_ACTIONS), out.props, out.warnings);
+  for (const [k, v] of Object.entries(raw.labels || {})) {
+    if (!LABELS.includes(k)) out.warnings.push(`Unknown label "${k}". Use: ${LABELS.join(', ')}.`);
+    else if (typeof v === 'string' && v.trim()) out.labels[k] = v.trim().slice(0, 24);
+  }
   // and from the time zone
   const guess = placeFor(out.timezone);
   if (!out.place) out.place = guess.place;

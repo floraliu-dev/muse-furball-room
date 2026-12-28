@@ -7,6 +7,7 @@
 const SPOTS = [ // x, z, turn
   [-5.25, 0.0, Math.PI / 2], [-1.95, -3.68, 0], [3.3, -3.12, 0],
 ];
+const CORNER = [5.0, 0.5, -Math.PI / 2]; // free when the armchair stands by the back wall
 
 export const PROPS = {
   guitar(ctx, g) {
@@ -106,11 +107,15 @@ export const PROPS = {
 };
 
 export function installProps(ctx) {
+  ctx.propSpots = {};
+  ctx.propMaker = (name, g) => PROPS[name](ctx, g);
+  const nook = ['nook', 'airy'].includes(ctx.style.layout);
   ctx.style.props.forEach((name, i) => {
-    const [x, z, turn] = SPOTS[i], g = new ctx.THREE.Group();
+    const [x, z, turn] = i === 2 && nook ? CORNER : SPOTS[i], g = new ctx.THREE.Group();
     PROPS[name](ctx, g);
     g.position.set(x, 0, z); g.rotation.y = turn;
     ctx.room.add(g);
+    ctx.propSpots[name] = { x, z, turn, group: g };
     ctx.contactShadow(x, z, 0.95, 0.95, 0.26);
   });
 }

@@ -59,7 +59,7 @@ No two rooms should come out the same, and a page that was only copied is not fi
    - anything that is only a default because nothing was known
 4. **An open question.** "What would you like to change?"
 
-The story sticks to things they really said. It is about interests and taste, not a judgement of their character, and a guess is called a guess. If there are no earlier conversations to go on, Muse says so, shows the room the seed made and asks what it should feel like.
+The story sticks to things they really said. It is about interests and taste, not a judgement of their character, and a guess is called a guess. If there are no earlier conversations to go on, see [below](#when-muse-does-not-know-the-person-yet).
 
 Keep private things out. The place is a city or larger, never an address or neighbourhood. Health, money, relationships, work secrets and beliefs are not style ideas, neither in the room nor in the story, and names do not belong in the page. A Space is private until it is shared, so before sharing, mention that the page shows the city.
 
@@ -79,6 +79,7 @@ Keep private things out. The place is a city or larger, never an address or neig
   "layout": "nook",
   "routine": "late",
   "props": ["guitar", "telescope"],
+  "actions": ["guitar", "telescope", { "label": "Knit a scarf", "at": "sofa", "arms": "together", "move": "knit", "hold": "yarn" }],
   "seed": "driftwood-lantern-58"
 }
 ```
@@ -94,10 +95,44 @@ Keep private things out. The place is a city or larger, never an address or neig
 | `weather` | `sunny`, `cloudy`, `rain`, `snow`. It stays as set; the page does not look up live weather. |
 | `layout` | `classic` (everything), `nook` (armchair by the back wall), `open` (no dining set, more floor), `airy` (nook and open) |
 | `routine` | `early`, `usual`, `late`: when the furball gets up, cooks, works and sleeps |
-| `seed` | Any word. Fills in colours, layout, routine and props that are not set. `original` gives the plain cream room from the pictures. |
+| `actions` | Up to four extra activities, see below. Left out: the ones that go with the props. |
+| `labels` | Own names for buttons, for example `{"tv": "Film night"}`. Keys: `tv`, `work`, `cook`, `sleep`, `read`, `hello`, `auto`, `view`. |
+| `language` | `auto` (the viewer's), `en`, `zh-Hant`, `zh-Hans`, `ja`, `ko`, `es` |
+| `seed` | Any word. Fills in colours, layout, routine, props and actions that are not set. `original` gives the plain cream room from the pictures. |
 | `props` | Up to three of `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` |
 
 Leave out whatever has no reason behind it; the seed takes care of it. An empty `props` list (`[]`) means none. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, look at `window.__room.style().warnings` in the page's console: it says what was not understood.
+
+### Activities of their own
+
+Everyone gets the five basic activities. Extra ones are where a room really becomes someone's own, so add two to four that match what the person does.
+
+**Ready-made:** `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` (each needs the prop of the same name), `dance`, `stretch`, `meditate`, `sing`, `exercise`, `plants`, `window`, `knit`, `games`, `tea`, `draw`.
+
+**Made up for this person:** describe it in words the page knows, with a `label` in their language:
+
+| Part | Choices |
+|---|---|
+| `label` | Name on the button, up to 24 characters |
+| `at` | `center`, `window`, `plants`, `sofa`, `armchair`, `desk`, or any prop in the room |
+| `arms` | `rest`, `together`, `forward`, `up`, `out`, `onehand`, `sing` |
+| `move` | `still`, `sway`, `dance`, `spin`, `strum`, `paint`, `pour`, `pet`, `peer`, `stretch`, `nod`, `knit`, `wave`, `lift` |
+| `hold` | `guitar`, `yarn`, `gamepad`, `cup`, `flower`, `ball`, `brush`, `microphone`, `dumbbells`, `wateringcan`, `book`, or leave it out |
+| `sit` | `true` to sit on the floor |
+| `use` | Start from a ready-made one and change parts of it |
+
+There are no positions to work out. The page finds a free spot she can reach, turns her the right way and plans the walk for this room's layout. If there is no space, the activity is left out and `window.__room.warnings()` says so. Extra activities also join the daily routine.
+
+### When Muse does not know the person yet
+
+Someone may be brand new, with no earlier conversations. The room should still feel like theirs, without an interview:
+
+1. Leave the style out and set only a made-up `seed`. Place, time, language and view follow their device; colours, layout, props and activities come from the seed. No two rooms are alike.
+2. Say honestly that it is a first guess, for example "We have only just met, so I made you a surprise. This one is yours alone."
+3. Point to the **Make it mine** button under the room. A few taps on likes, colours, view and rhythm rebuild it in the browser. Muse can also ask one light question instead, such as "Three things you love?", and fill in the style from the answer.
+4. As Muse gets to know them, it can offer to update the room.
+
+The button disappears once the style block holds personal choices.
 
 For something that is not listed, use the next section.
 
@@ -132,7 +167,7 @@ Fix every `ERROR` before you continue. A `WARNING` means a tight spot; widen it 
 
 ## 4. Add an action
 
-The basic actions are already there: stand, walk, hop, sit, type, stir, read, lie down, sleep and get up. A new action is usually one new pose plus a place to do it. Follow [Add an activity](room/README.md#add-an-activity).
+The basic actions are already there: stand, walk, hop, sit, type, stir, read, lie down, sleep and get up. A new action is usually one new pose plus a place to do it. First check whether the `actions` setting in section 2 already covers it. Otherwise follow [Add an activity](room/README.md#add-an-activity).
 
 Lessons that save time:
 

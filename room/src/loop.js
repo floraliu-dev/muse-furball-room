@@ -145,7 +145,7 @@ ctx.frame=function frame(now){
     if(jt>=1)ctx.jumpStart=-1;else jump=Math.sin(jt*Math.PI)*0.34;
   }
   ctx.mao.position.y=ctx.poseCur.rootY+jump+settleLiftY;
-  var bookTarget=((ctx.activity==='read'&&ctx.mode==='idle')||
+  var bookTarget=(ctx.holdingBook||(ctx.activity==='read'&&ctx.mode==='idle')||
     (ctx.targetAct==='read'&&ctx.mode==='settleIn'))?1:0;
   ctx.bookK+=(bookTarget-ctx.bookK)*Math.min(1,dt*5);
   if(ctx.bookGroup){
@@ -251,6 +251,7 @@ ctx.frame=function frame(now){
     ctx.bones.legL.position.set(rl[0],rl[1]+liftL,rl[2]);
     ctx.bones.legR.position.set(rr[0],rr[1]+liftR,rr[2]);
   }
+  if(ctx.bones)ctx.animateExtra(dt,t);
   /* blanket recomputed from her current body every frame */
   ctx.updateBlanket(dt);
   /* autonomous wander: idle at home -> toddle to a clear spot, pause,
@@ -404,6 +405,7 @@ requestAnimationFrame(ctx.frame);
 window.__room={
   style:function(){return ctx.style;},
   warnings:function(){return ctx.navWarnings;},
+  actions:function(){return ctx.extraActs.map(function(n){return {name:n,label:ctx.ACT[n].label,pos:ctx.ACT[n].pos};});},
   activity:function(){return ctx.targetAct||ctx.activity;},
   mode:function(){return ctx.mode;},
   pos:function(){return {x:ctx.mao.position.x,z:ctx.mao.position.z,heading:ctx.heading};},

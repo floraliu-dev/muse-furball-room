@@ -432,15 +432,15 @@ ctx.AudioEngine=(function(){
 ctx.soundStartBtn=document.getElementById('btnSoundStart');
 ctx.syncSoundLabels=function syncSoundLabels(){
   var st=ctx.AudioEngine.state();
-  document.getElementById('nowPlaying').textContent='Background music: '+st.track;
+  document.getElementById('nowPlaying').textContent=ctx.t('Background music')+': '+st.track;
   if(ctx.AudioEngine.soundOn()){
-    ctx.soundStartBtn.textContent='Music & sound on';
+    ctx.soundStartBtn.textContent=ctx.t('Music & sound on');
     ctx.soundStartBtn.classList.add('started');
   }else if(st.started){
-    ctx.soundStartBtn.textContent='Music & sound off';
+    ctx.soundStartBtn.textContent=ctx.t('Music & sound off');
     ctx.soundStartBtn.classList.remove('started');
   }else{
-    ctx.soundStartBtn.textContent='Music & sound';
+    ctx.soundStartBtn.textContent=ctx.t('Music & sound');
     ctx.soundStartBtn.classList.remove('started');
   }
 };

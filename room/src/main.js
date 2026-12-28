@@ -23,6 +23,9 @@
 //   collision.js  measures the furniture, so routes always match the room
 //   navigation.js A* routes that keep clear of the furniture
 //   actions.js    poses, activity definitions, activity state machine
+//   i18n.js       interface words in several languages
+//   panel.js      "Make it mine", for people Muse does not know yet
+//   extras.js     activities beyond the basic five
 //   ui.js         camera focus/pan gestures, buttons, furniture tapping
 //   audio.js      WebAudio-generated music + sound effects (no audio files)
 //   loop.js       initial state, animation loop, window.__room debug handle
@@ -40,6 +43,9 @@ import './style.css';
 
 import { readStyle } from './style.js';
 import { PROPS } from './props.js';
+import { installExtras } from './extras.js';
+import { translator, translatePage } from './i18n.js';
+import { personalStyle, installPanel } from './panel.js';
 
 import { installRenderer, installResize } from './renderer.js';
 import { installHelpers } from './helpers.js';
@@ -75,7 +81,10 @@ window.addEventListener('error', (e) => {
 
 // The look of the room: settings in <script id="room-style"> in index.html.
 const styleBlock = document.getElementById('room-style');
-ctx.style = readStyle(styleBlock && styleBlock.textContent, Object.keys(PROPS));
+const mine = personalStyle(styleBlock && styleBlock.textContent);
+ctx.style = readStyle(mine.text, Object.keys(PROPS));
+ctx.t = translator(ctx.style.language);
+translatePage(ctx);
 ctx.style.warnings.forEach((w) => console.warn(`[style] ${w}`));
 if (ctx.style.name) document.title = ctx.style.name;
 if (ctx.style.colors.background) document.body.style.background = ctx.style.colors.background;
@@ -94,8 +103,10 @@ installParticles(ctx);
 installNavigation(ctx);
 installActions(ctx);
 installSafeSpots(ctx);
+installExtras(ctx);
 installUi(ctx);
 installSchedule(ctx);
 installAudio(ctx);
 installResize(ctx);
 installLoop(ctx);
+installPanel(ctx, mine.open);

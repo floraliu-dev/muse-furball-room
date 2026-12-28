@@ -10,6 +10,7 @@ const pen = new Proxy({}, {
   set: () => true,
 });
 const element = () => ({
+  append: noop,
   getContext: () => pen, addEventListener: noop, setAttribute: noop, style: {}, dataset: {},
   classList: { add: noop, remove: noop, toggle: noop }, querySelectorAll: () => [],
 });
@@ -24,6 +25,7 @@ export async function buildRoom(styleText = '{}', src = '../src/') {
   };
   const { PROPS } = await load('props.js');
   ctx.style = (await load('style.js')).readStyle(styleText, Object.keys(PROPS));
+  ctx.t = (x) => x;
   (await load('helpers.js')).installHelpers(ctx);
   const room = await load('room.js');
   room.installRoomShell(ctx);
@@ -34,6 +36,7 @@ export async function buildRoom(styleText = '{}', src = '../src/') {
   nav.installNavigation(ctx);
   (await load('actions.js')).installActions(ctx);
   if (nav.installSafeSpots) nav.installSafeSpots(ctx);
+  (await load('extras.js')).installExtras(ctx);
   return ctx;
 }
 

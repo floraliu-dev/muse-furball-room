@@ -158,7 +158,7 @@ ctx.goActivity=function goActivity(name,instant){
   /* leaving a seat/bed she first hops down to that spot's entry point;
      standing anywhere (home, mid-wander, kitchen) she walks straight
      from where she is -- never a straight-line slide through furniture */
-  var seated=ctx.poseCur.rootY>0.05||Math.abs(ctx.poseCur.bodyRX)>0.3;
+  var seated=Math.abs(ctx.poseCur.rootY)>0.05||Math.abs(ctx.poseCur.bodyRX)>0.3;
   var leaving=(seated&&preemptedTo&&ctx.ENTRY[preemptedTo])?preemptedTo:ctx.activity;
   var beginWalk=function(fromPt){
     ctx.curNode=ctx.ACT[leaving].node;

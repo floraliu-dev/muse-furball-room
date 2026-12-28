@@ -49,7 +49,7 @@ ctx.fmtLocalHM=null,ctx.fmtLocalDate=null,ctx.fmtLocalClock=null;
 try{
   ctx.fmtLocalHM=new Intl.DateTimeFormat('en-US',{timeZone:ctx.style.timezone,
     hour:'numeric',minute:'numeric',hourCycle:'h23'});
-  ctx.fmtLocalDate=new Intl.DateTimeFormat('en-US',{timeZone:ctx.style.timezone,
+  ctx.fmtLocalDate=new Intl.DateTimeFormat(ctx.style.language==='en'?'en-US':ctx.style.language,{timeZone:ctx.style.timezone,
     month:'numeric',day:'numeric',weekday:'short'});
   ctx.fmtLocalClock=new Intl.DateTimeFormat('en-US',{timeZone:ctx.style.timezone,
     hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -74,6 +74,13 @@ ctx.scheduledActivity=function scheduledActivity(){
   var plan=[[0,'sleep'],[360,'cook'],[420,'read'],[480,'work'],[570,'read'],
     [585,'work'],[720,'cook'],[780,'tv'],[840,'work'],[930,'read'],[945,'work'],
     [1080,'cook'],[1140,'tv'],[1260,'read'],[1320,'tv'],[1350,'read'],[1380,'sleep']];
+  /* her own activities take some of the free time */
+  [[630,660,'work'],[960,1020,'work'],[1200,1260,null],[1020,1050,'work']].forEach(function(slot,i){
+    if(!ctx.extraActs[i])return;
+    plan.push([slot[0],ctx.extraActs[i]]);
+    if(slot[2]&&!(i===1&&ctx.extraActs[3]))plan.push([slot[1],slot[2]]);
+  });
+  plan.sort(function(a,b){return a[0]-b[0];});
   var act='sleep';
   for(var i=0;i<plan.length;i++)if(mins>=plan[i][0])act=plan[i][1];
   if(ctx.weather==='rain'&&act==='work'&&n.m>=50)act='read';
@@ -118,8 +125,8 @@ ctx.tickClock=function tickClock(){
     ctx.clockEl.textContent=ctx.style.place+' '+d+t;
   }catch(e){ctx.clockEl.textContent=ctx.style.place;}
   var nowHM=ctx.localNow();
-  ctx.phaseEl.textContent=(ctx.phaseOverride||ctx.phaseOf(nowHM.h,nowHM.m)).name+
-    (ctx.style.weather?' · '+ctx.weatherNames[ctx.weather]:'');
+  ctx.phaseEl.textContent=ctx.t((ctx.phaseOverride||ctx.phaseOf(nowHM.h,nowHM.m)).name)+
+    (ctx.style.weather?' · '+ctx.t(ctx.weatherNames[ctx.weather]):'');
   if(ctx.autoMode&&!ctx.manualAct&&ctx.mode==='idle'){
     var sched=ctx.scheduledActivity();
     if(sched!==ctx.activity)ctx.goActivity(sched);

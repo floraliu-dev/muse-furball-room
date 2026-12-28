@@ -17,6 +17,5 @@ export function installLayout(ctx) {
     p.chairShadow[0].position.set(x, 0.042, z);
     shift(['sideTable'], 2.02 - 3.78, -1.9 + 0.28);
   }
-  if (layout === 'nook') shift(['pouf'], -0.2, -1.6);
   if (layout === 'open' || layout === 'airy') remove('dining', 'bench', 'pouf');
 }

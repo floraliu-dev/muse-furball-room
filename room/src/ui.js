@@ -98,7 +98,7 @@ document.getElementById('btnFocus').addEventListener('click',function(){
     ctx.focusReturnPol=ctx.controls.getPolarAngle();
   }
   ctx.focusMode=!ctx.focusMode;
-  this.textContent=ctx.focusMode?'Back to panorama':'Close-up';
+  this.textContent=ctx.t(ctx.focusMode?'Back to panorama':'Close-up');
   this.classList.toggle('on',ctx.focusMode);
 });
 ctx.weatherNames={sunny:'Sunny',cloudy:'Cloudy',rain:'Rain',snow:'Snow'};
@@ -109,7 +109,7 @@ ctx.syncWeatherBtn();
 document.getElementById('btnView').addEventListener('click',function(){
   ctx.AudioEngine.unlock();ctx.focusMode=false;
   var fb=document.getElementById('btnFocus');
-  fb.textContent='Close-up';fb.classList.remove('on');
+  fb.textContent=ctx.t('Close-up');fb.classList.remove('on');
   ctx.focusReturnAz=ctx.PANO_AZ;ctx.focusReturnPol=ctx.PANO_POL;
   if(ctx.camKey==='pano') /* already panorama: glide to the default angle */
     ctx.startCamTween(ctx.PANO_AZ,ctx.PANO_POL,ctx.CAM_TARGET,null,ctx.fitZoom,1.2);

@@ -55,3 +55,19 @@
     .controls{gap:7px;margin-top:12px}
     .pill{font-size:12.5px;padding:7px 12px}
     }
+  .mine{max-width:640px;margin:14px auto 0;padding:16px 18px;border-radius:20px;background:rgba(255,252,246,.94);
+    border:1.5px solid rgba(232,180,120,.6);box-shadow:0 10px 24px rgba(146,96,48,.14);color:#6b4a33}
+  .mine[hidden]{display:none}
+  .mine fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+  .mine legend{padding:0;margin:0 0 8px;font-size:14.5px;font-weight:700}
+  .choices{display:flex;flex-wrap:wrap;gap:8px}
+  .choices.end{justify-content:flex-end;align-items:center}
+  .choice{font:inherit;font-size:13.5px;font-weight:600;color:#6b4a33;background:#fff;border:1.5px solid rgba(200,160,115,.7);
+    border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+  .choice[aria-pressed=true]{background:#ffd9a8;border-color:#c96f22;box-shadow:inset 0 0 0 1px #c96f22}
+  .choice.swatch{display:flex;padding:3px;gap:0;overflow:hidden}
+  .choice.swatch i{width:20px;height:28px;display:block}
+  .choice.swatch i:first-child{border-radius:14px 0 0 14px}
+  .choice.swatch i:last-child{border-radius:0 14px 14px 0}
+  .ctl:focus-visible,.pill:focus-visible,.choice:focus-visible{outline:3px solid #4a7a9e;outline-offset:2px}
+  .ctl span:last-child{max-width:92px;text-align:center;overflow-wrap:anywhere}

@@ -3,6 +3,8 @@
 // "seed" picks a colour set, a layout, small things and a daily rhythm. The
 // same seed always gives the same room. Settings in the style block win.
 
+import { FREE_ACTIONS } from './extras.js';
+
 const LOOKS = [
   ['#f4e3d7', '#d9b48f', '#c98f62', '#f7efe6', '#c8674b', '#ecd7c3', '#fbf1ea'], // terracotta
   ['#dce8ee', '#dcc7a6', '#cda678', '#f5f2ea', '#4f86a3', '#cfdfe6', '#eef4f6'], // sea glass
@@ -17,6 +19,7 @@ const LOOKS = [
   ['#dfe6d2', '#e3cfa9', '#d2ab74', '#fbf6e8', '#e3a23c', '#e6dfc0', '#f6f7ea'], // orchard
   ['#e9d9c9', '#8f6b52', '#6f4e3a', '#f2e8dc', '#2f6f73', '#d8c3ab', '#f6eee6'], // library
 ];
+export const lookColors = () => LOOKS.map(([wall, floor, wood, fabric, accent, rug, background]) => ({ wall, floor, wood, fabric, accent, rug, background }));
 export const LAYOUTS = ['classic', 'nook', 'open', 'airy'];
 export const ROUTINES = { early: -90, usual: 0, late: 120 };
 
@@ -53,5 +56,5 @@ export function lookFor(seed, propNames) {
   const pool = [...propNames], props = [];
   for (let n = 2 + Math.floor(rnd() * 2); n > 0; n--) props.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
   return { colors: { wall, floor, wood, fabric, accent, rug, background }, props,
-    layout: pick(LAYOUTS), routine: pick(Object.keys(ROUTINES)) };
+    layout: pick(LAYOUTS), routine: pick(Object.keys(ROUTINES)), action: pick(FREE_ACTIONS) };
 }

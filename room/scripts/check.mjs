@@ -18,7 +18,7 @@ const doll = (await dollPoints(ctx.MAO_S)).filter((p) => p[1] > 0.07);
 for (const [name, act] of Object.entries(ctx.ACT)) {
   if (!ctx.POSES[act.pose]) errors.push(`${name}: pose "${act.pose}" is not in POSES (actions.js)`);
   if (!ctx.ENTRY[name]) errors.push(`${name}: no walking spot in ENTRY (actions.js)`);
-  if (name !== 'home' && !html.includes(`data-act="${name}"`)) errors.push(`${name}: no button in index.html`);
+  if (name !== 'home' && !act.extra && !html.includes(`data-act="${name}"`)) errors.push(`${name}: no button in index.html`);
 }
 for (const [, name] of html.matchAll(/data-act="([^"]+)"/g)) {
   if (!ctx.ACT[name]) errors.push(`button "${name}" has no activity in ACT (actions.js)`);
@@ -26,6 +26,16 @@ for (const [, name] of html.matchAll(/data-act="([^"]+)"/g)) {
 for (const [name, pose] of Object.entries(ctx.POSES)) {
   const missing = Object.keys(ctx.POSES.stand).filter((k) => typeof pose[k] !== 'number');
   if (missing.length) errors.push(`pose ${name} is missing ${missing.join(', ')}`);
+}
+
+// how much of her would be inside furniture where she stands for an extra activity
+for (const name of ctx.extraActs) {
+  const act = ctx.ACT[name];
+  if (['sofa', 'armchair', 'desk'].includes(act.extra.at)) continue;
+  const c = Math.cos(act.heading), n = Math.sin(act.heading);
+  const sunk = doll.filter(([x, y, z]) => ctx.collision.topAt(act.pos[0] + x * c + z * n, act.pos[1] - x * n + z * c) > y).length / doll.length;
+  console.log(`${act.label}: at ${act.pos.map((v) => v.toFixed(1)).join(', ')}, ${(sunk * 100).toFixed(0)}% touching furniture.`);
+  if (sunk > 0.2) errors.push(`${act.label}: she stands inside furniture`);
 }
 
 const spots = { ...ctx.ENTRY };

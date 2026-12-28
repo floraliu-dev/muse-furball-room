@@ -29,6 +29,9 @@ Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個
 - **窗外**：城市、小鎮、海、森林、雪山、沙漠或田野，再加上鐵塔、寶塔、橋、城堡等地標。每個城市的天際線都不同。
 - **獨一無二**：就算 Muse 還不了解你，每間房間的配色、格局、小物和作息也會自動不同。
 - **風格**：牆面、地板、家具、背景的顏色，以及天氣。
+- **動作**：除了五個基本動作，還能彈吉他、畫畫、看星星、餵魚、摸貓、跳舞、澆花、織毛線等，也能請 Muse 組出你自己的動作。
+- **語言**：按鈕會跟著你的語言（繁中、簡中、英、日、韓、西）。
+- **剛開始用 Muse 也可以**：按房間下方的「打造成我的」，點幾下就有自己的房間。
 - **小物**：吉他、畫架、望遠鏡、地球儀、水族箱、貓跳台、相機、黑膠唱機。
 
 也可以用平常說話的方式請它改：
@@ -57,7 +60,7 @@ Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個
 
 ### 沒有 Muse 也能玩
 
-下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，用瀏覽器打開就好，整個房間都在這一個檔案裡。房間的按鈕目前是英文。
+下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，用瀏覽器打開就好，整個房間都在這一個檔案裡。
 
 想改程式的話，先安裝 [Node.js](https://nodejs.org/) 18 以上的版本：
 
@@ -127,6 +130,9 @@ Every room can be different:
 - **Window:** a city, town, sea, forest, mountains, desert or fields, with a landmark such as an iron tower, pagoda, bridge or castle. Every city gets its own skyline.
 - **One of a kind:** even when Muse does not know you yet, colours, layout, small things and daily rhythm differ from room to room.
 - **Style:** colours of the walls, floor, furniture and background, and the weather.
+- **Activities:** besides the five basic ones it can play guitar, paint, stargaze, feed fish, pet a cat, dance, water plants, knit and more, or do something Muse puts together just for you.
+- **Language:** buttons follow yours (English, Chinese, Japanese, Korean, Spanish).
+- **New to Muse?** Press **Make it mine** under the room and pick a few things you like.
 - **Small things:** guitar, easel, telescope, globe, aquarium, cat tree, camera, record player.
 
  You can also ask in your own words:
