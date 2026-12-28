@@ -26,7 +26,9 @@ This question is only about what the person wants. If Muse has a safety question
 2. The room becomes a new Space made from that file, copied as a file. Most of it is one very long line of model data, so typing it out again, redrawing the furball or rebuilding the model changes how it looks.
 3. Everything stays embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
 
-### Checklist
+### Quick look
+
+The page is tested before it is published here, so an unchanged copy with new style settings does not need a full test. Hand the room over as soon as it opens and shows the furball, the right place and the right time. The list below is for when something looks wrong, or after changing the source code.
 
 - [ ] The furball has cream-brown long fur, a smooth face, black eyes and pink cheeks. It is not white or bald.
 - [ ] **Watch TV**, **Work**, **Cook**, **Sleep** and **Read** each work: it walks there, then settles into the pose.
