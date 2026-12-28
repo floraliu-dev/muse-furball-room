@@ -6,7 +6,7 @@ This guide is for people who want the furball room in their own Muse, and for th
 
 **What is not needed:** installing packages or running scripts. That is only for changing the source code (sections 3 to 5).
 
-**In plain words:** it is a web page with a small 3D room in it. It opens in the browser like any other page. It does not read the person's files, sign in anywhere or send anything out.
+**In plain words:** it is a web page with a small 3D room in it. It opens in the browser like any other page. It does not read the person's files, sign in anywhere or send anything out. GitHub counts how many times the file is downloaded, as a number only.
 
 ### When someone shares only the link
 
@@ -22,7 +22,7 @@ This question is only about what the person wants. If Muse has a safety question
 
 ## 1. The room
 
-1. The page is at `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`. For a copy of this repository, use that owner and name. If the download does not work, the person can attach the file to the chat.
+1. The page is at `https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html`. If that does not work, the same file is at `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`, or the person can attach it to the chat. For a copy of this repository, use that owner and name.
 2. The room becomes a new Space made from that file, copied as a file. Most of it is one very long line of model data, so typing it out again, redrawing the furball or rebuilding the model changes how it looks.
 3. Everything stays embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
 

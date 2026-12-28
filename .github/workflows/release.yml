@@ -1,0 +1,30 @@
+# Puts the ready-made page on the Releases page whenever it changes.
+# GitHub counts how often each release file is downloaded.
+name: Release the room
+on:
+  push:
+    branches: [main]
+    paths: [muse/muse-furball-room.html, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the page if it is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=muse/muse-furball-room.html
+          url="https://github.com/$GITHUB_REPOSITORY/releases/latest"
+          sum=$(sha256sum "$file" | cut -c1-12)
+          if gh release view --json body --jq .body 2>/dev/null | grep -q "$sum"; then
+            echo "This version is already released."; exit 0
+          fi
+          tag="room-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$tag" "$file" --target "$GITHUB_SHA" --latest \
+            --title "Furball room $(date -u +%Y-%m-%d)" \
+            --notes "The whole room in one web page. Download it and open it in a browser, or give the project link to your Muse. File: $sum"

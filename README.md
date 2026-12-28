@@ -22,7 +22,7 @@ https://github.com/floraliu-dev/muse-furball-room
 
 Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
 
-只貼連結也可以，Muse 會先問你要不要打造房間。它也可能提醒你檔案來自網路，這是正常的安全確認。這個房間是一個在瀏覽器裡打開的網頁，不會讀你的檔案，也不會要你登入。
+只貼連結也可以，Muse 會先問你要不要打造房間。它也可能提醒你檔案來自網路，這是正常的安全確認。這個房間是一個在瀏覽器裡打開的網頁，不會讀你的檔案，也不會要你登入。GitHub 只會統計檔案的下載次數，不會顯示是誰下載的。
 
 每個人的房間都可以不一樣：
 
@@ -37,7 +37,7 @@ Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地
 - 「窗外改成海景。」
 - 「加一個澆花的動作。」
 
-如果 Muse 打不開連結，就下載 [`muse/muse-furball-room.html`](muse/muse-furball-room.html)，再附加到聊天室給它。
+如果 Muse 打不開連結，就下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，再附加到聊天室給它。
 
 ### 它會做什麼
 
@@ -57,7 +57,7 @@ Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地
 
 ### 沒有 Muse 也能玩
 
-下載 [`muse/muse-furball-room.html`](muse/muse-furball-room.html)，用瀏覽器打開就好，整個房間都在這一個檔案裡。房間的按鈕目前是英文。
+下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，用瀏覽器打開就好，整個房間都在這一個檔案裡。房間的按鈕目前是英文。
 
 想改程式的話，先安裝 [Node.js](https://nodejs.org/) 18 以上的版本：
 
@@ -120,7 +120,7 @@ https://github.com/floraliu-dev/muse-furball-room
 
 Muse builds the room as a new Space, picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
 
-The link alone works too: Muse asks whether to make you a room. It may also point out that the files come from the internet, which is a normal safety question. The room is a web page that opens in your browser. It does not read your files or ask you to sign in.
+The link alone works too: Muse asks whether to make you a room. It may also point out that the files come from the internet, which is a normal safety question. The room is a web page that opens in your browser. It does not read your files or ask you to sign in. GitHub counts downloads as a number and does not show who made them.
 
 Every room can be different:
 
@@ -135,7 +135,7 @@ Every room can be different:
 - "Make the window look out on the sea."
 - "Add an action: watering the plants."
 
-If Muse cannot open the link, download [`muse/muse-furball-room.html`](muse/muse-furball-room.html) and attach it to the chat.
+If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and attach it to the chat.
 
 ### What it can do
 
@@ -155,7 +155,7 @@ If Muse cannot open the link, download [`muse/muse-furball-room.html`](muse/muse
 
 ### Without Muse
 
-Download [`muse/muse-furball-room.html`](muse/muse-furball-room.html) and open it in a browser. The whole room is in that one file.
+Download [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and open it in a browser. The whole room is in that one file.
 
 To change the code, install [Node.js](https://nodejs.org/) 18 or newer:
 

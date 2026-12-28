@@ -1,0 +1,35 @@
+# Writes the download numbers to the "stats" branch once a day.
+# Numbers only: GitHub does not say who downloaded, and the room itself
+# reports nothing.
+name: Usage numbers
+on:
+  schedule:
+    - cron: '20 22 * * *' # 06:20 in Taipei
+  workflow_run:
+    workflows: [Release the room]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: stats
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" > /tmp/releases.json
+          cp .github/scripts/stats.py /tmp/stats.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin stats 2>/dev/null; then
+            git checkout -B stats FETCH_HEAD
+          else
+            git checkout --orphan stats && git rm -rfq .
+          fi
+          python3 /tmp/stats.py /tmp/releases.json
+          git add README.md downloads.csv
+          git diff --cached --quiet || { git commit -qm "Numbers for $(date -u +%Y-%m-%d)"; git push origin stats; }
