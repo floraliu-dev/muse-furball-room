@@ -8,7 +8,6 @@
 export function installLoop(ctx) {
 /* ============ initial state ============ */
 ctx.goActivity(ctx.scheduledActivity(),true);
-ctx.tickClock();setInterval(ctx.tickClock,5000);
 document.addEventListener('visibilitychange',function(){
   if(!document.hidden)ctx.tickClock();
 });
@@ -17,6 +16,8 @@ try{
   if(ctx.phaseParam)ctx.phaseOverride=ctx.phaseOf(
     ctx.phaseParam==='day'?12:ctx.phaseParam==='dusk'?18:ctx.phaseParam==='evening'?20.5:0);
 }catch(e){}
+/* after ?phase= is read, so the label is right from the start */
+ctx.tickClock();setInterval(ctx.tickClock,5000);
 setTimeout(function(){
   ctx.showBubble(ctx.activity==='sleep'?'Fast asleep, good night':ctx.greetLines[ctx.greetIdx%ctx.greetLines.length]);
   ctx.greetIdx++;

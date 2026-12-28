@@ -57,6 +57,8 @@ npm run build:single   # check, then one self-contained HTML file in dist-single
 - **Activity buttons** send the doll to watch TV, work, cook, sleep or
   read. It walks there on a direct route and stays until you pick
   something else. Left alone, it follows its daily routine.
+- **Auto routine** goes back to the daily routine after you have picked an
+  activity. It is lit while the routine is running.
 - **Close-up** moves the camera to the doll (cooking gets a side view
   so you can see its face, paw, spoon and pot); **Back to panorama**
   returns. Panning during a close-up pauses camera follow until you
