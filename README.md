@@ -1,0 +1,177 @@
+# Muse Furball Room · Muse 毛球小房間
+
+![One day in the room: work, cook, TV at dusk, reading, sleep and waking up](docs/demo.webp)
+
+<details name="lang">
+<summary><img src="https://img.shields.io/badge/繁體中文-5b8a5b?style=for-the-badge" alt="繁體中文"></summary>
+
+一隻長毛的毛球，住在自己的 3D 小房間裡，會走路、煮飯、看書、睡覺。把這個連結貼給你的 Muse，就能得到同一隻，再換成你喜歡的房間、加上新動作。
+
+*非官方粉絲作品，與 Meta 無關。*
+
+[看有聲音的版本（48 秒）](docs/demo.mp4)
+
+### 做一間你自己的
+
+把這段話傳給你的 Muse：
+
+```text
+請讀這個 GitHub 專案裡的 MUSE.md，幫我做一間一樣的毛球小房間：
+https://github.com/floraliu-dev/muse-furball-room
+```
+
+Muse 會把房間做成一個新的 Space。打開後點一下畫面，音樂就會開始。接著用平常說話的方式請它改：
+
+- 「把房間換成有壁爐的小書房。」
+- 「窗外改成海景。」
+- 「加一個澆花的動作。」
+
+如果 Muse 打不開連結，就下載 [`muse/muse-furball-room.html`](muse/muse-furball-room.html)，再附加到聊天室給它。
+
+### 它會做什麼
+
+| 轉一圈 | 走路 | 打招呼 |
+|:---:|:---:|:---:|
+| ![轉一圈](docs/actions/turnaround.gif) | ![走路](docs/actions/walk.gif) | ![打招呼](docs/actions/hello.gif) |
+
+| 看電視 | 工作 |
+|:---:|:---:|
+| ![看電視](docs/actions/tv.gif) | ![工作](docs/actions/work.gif) |
+| **煮飯** | **看書** |
+| ![煮飯](docs/actions/cook.gif) | ![看書](docs/actions/read.gif) |
+| **上床睡覺** | **睡著了** |
+| ![上床睡覺](docs/actions/bedtime.gif) | ![睡著了](docs/actions/sleep.gif) |
+| **起床** | **白天到晚上** |
+| ![起床](docs/actions/wake.gif) | ![白天到晚上](docs/actions/daynight.gif) |
+
+### 沒有 Muse 也能玩
+
+下載 [`muse/muse-furball-room.html`](muse/muse-furball-room.html)，用瀏覽器打開就好，整個房間都在這一個檔案裡。房間的按鈕目前是英文。
+
+想改程式的話，先安裝 [Node.js](https://nodejs.org/) 18 以上的版本：
+
+```sh
+cd room
+npm install
+npm run dev
+```
+
+程式說明、換角色和加動作的方法在 [`room/README.md`](room/README.md)（英文）。
+
+### 怎麼做出來的
+
+```mermaid
+flowchart LR
+  A[正面、側面、背面圖] --> B[3D 模型]
+  B --> C[20 層薄薄的毛]
+  B --> D[6 根骨頭：身體、頭、手、腳]
+  C --> E[毛球]
+  D --> E
+  E --> F[姿勢和走路]
+  G[用程式蓋的房間] --> H[Muse 毛球小房間]
+  F --> H
+```
+
+### 專案裡有什麼
+
+| 位置 | 內容 |
+|---|---|
+| [`MUSE.md`](MUSE.md) | 給 Muse 照著做的說明 |
+| [`muse/`](muse) | 整個房間的單一 HTML 檔 |
+| [`room/`](room) | 程式碼和 3D 模型 |
+| [`docs/`](docs) | 展示影片和動作 GIF |
+
+### 權利說明
+
+- **角色：** 以 Meta Muse 的吉祥物 Jolly 為原型的粉絲作品。角色權利屬於原權利人，目前沒有確認可以散布的授權。
+- **窗景、家具、音樂和音效：** 全部用程式做的，沒有用照片或音檔。
+- **程式授權：** 還沒決定。用到的套件列在 [`room/THIRD-PARTY-LICENSES.md`](room/THIRD-PARTY-LICENSES.md)。
+
+</details>
+
+<details open name="lang">
+<summary><img src="https://img.shields.io/badge/English-e8893a?style=for-the-badge" alt="English"></summary>
+
+A long-haired furball that lives in its own 3D room, where it walks, cooks, reads and sleeps. Paste this link to your Muse to get the same one, then change the room and add actions.
+
+*Unofficial fan project. Not made or endorsed by Meta.*
+
+[Watch it with sound (48 seconds)](docs/demo.mp4)
+
+### Get your own
+
+Send this to your Muse:
+
+```text
+Read MUSE.md in this GitHub repository and make me the same furball room:
+https://github.com/floraliu-dev/muse-furball-room
+```
+
+Muse builds the room as a new Space. Open it and tap once to start the music. Then ask for changes in your own words:
+
+- "Change the room to a small library with a fireplace."
+- "Make the window look out on the sea."
+- "Add an action: watering the plants."
+
+If Muse cannot open the link, download [`muse/muse-furball-room.html`](muse/muse-furball-room.html) and attach it to the chat.
+
+### What it can do
+
+| All the way round | Walk | Say hello |
+|:---:|:---:|:---:|
+| ![All the way round](docs/actions/turnaround.gif) | ![Walk](docs/actions/walk.gif) | ![Say hello](docs/actions/hello.gif) |
+
+| Watch TV | Work |
+|:---:|:---:|
+| ![Watch TV](docs/actions/tv.gif) | ![Work](docs/actions/work.gif) |
+| **Cook** | **Read** |
+| ![Cook](docs/actions/cook.gif) | ![Read](docs/actions/read.gif) |
+| **Go to bed** | **Sleep** |
+| ![Go to bed](docs/actions/bedtime.gif) | ![Sleep](docs/actions/sleep.gif) |
+| **Wake up** | **Day to night** |
+| ![Wake up](docs/actions/wake.gif) | ![Day to night](docs/actions/daynight.gif) |
+
+### Without Muse
+
+Download [`muse/muse-furball-room.html`](muse/muse-furball-room.html) and open it in a browser. The whole room is in that one file.
+
+To change the code, install [Node.js](https://nodejs.org/) 18 or newer:
+
+```sh
+cd room
+npm install
+npm run dev
+```
+
+[`room/README.md`](room/README.md) explains the code, how to swap the character and how to add an action.
+
+### How it works
+
+```mermaid
+flowchart LR
+  A[Front, side and back pictures] --> B[3D model]
+  B --> C[20 thin layers of fur]
+  B --> D[6 bones: body, head, arms, legs]
+  C --> E[Furball]
+  D --> E
+  E --> F[Poses and walking]
+  G[Room built in code] --> H[Muse Furball Room]
+  F --> H
+```
+
+### What's here
+
+| Path | What it is |
+|---|---|
+| [`MUSE.md`](MUSE.md) | Instructions your Muse follows |
+| [`muse/`](muse) | The whole room in one HTML file |
+| [`room/`](room) | Source code and the 3D model |
+| [`docs/`](docs) | Demo video and action GIFs |
+
+### Rights
+
+- **Character:** fan work based on Jolly, the mascot of Meta's Muse. Rights to the character belong to its owner, and no permission to redistribute it has been confirmed.
+- **Window view, furniture, music and sounds:** all made in code, with no photos or audio files.
+- **Code licence:** not chosen yet. The libraries it uses are listed in [`room/THIRD-PARTY-LICENSES.md`](room/THIRD-PARTY-LICENSES.md).
+
+</details>

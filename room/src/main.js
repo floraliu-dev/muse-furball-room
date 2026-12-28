@@ -1,0 +1,87 @@
+// Muse Furball Room -- English template.
+//
+// A fluffy 3D doll lives in an isometric miniature room: she follows a
+// daily schedule on her own (Watch TV / Work / Cook / Sleep / Read) and
+// the buttons simply intervene. Everything runs locally; the page never
+// connects to any external service.
+//
+// The code is split into small modules, one concern per file. Each
+// module exports install*(ctx) functions that receive one shared
+// context object; cross-module state lives on ctx. main.js calls the
+// installers in the order the original single-file page ran, so the
+// behaviour is identical while each part can be read on its own.
+//
+//   renderer.js   renderer, orthographic camera, OrbitControls, resize
+//   helpers.js    canvas textures, materials, geometry helpers
+//   day-night.js  lighting rig, Taipei clock, day phases, schedule
+//   room.js       room shell, furniture, particles
+//   window-view.js the drawn day and night skyline outside the window
+//   character.js  the doll: skeleton, skin weights, props, blanket, GLB load
+//   fur.js        shell-fur material (20 skinned shells)
+//   navigation.js walkway graph, obstacles, A* pathfinding
+//   actions.js    poses, activity definitions, activity state machine
+//   ui.js         camera focus/pan gestures, buttons, furniture tapping
+//   audio.js      WebAudio-generated music + sound effects (no audio files)
+//   loop.js       initial state, animation loop, window.__room debug handle
+//
+// Assets:
+//   public/assets/maoqiu-3d.glb   the doll model (replace to swap dolls)
+// See README.md for how to run, swap the doll and add an activity, and
+// for the rights notes.
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import './style.css';
+
+import { installRenderer, installResize } from './renderer.js';
+import { installHelpers } from './helpers.js';
+import { installLights, installSchedule } from './day-night.js';
+import { installRoomShell, installFurniture, installParticles } from './room.js';
+import {
+  installCharacterCore, installCharacterProps, installCharacterLoad,
+} from './character.js';
+import { installFur } from './fur.js';
+import { installNavigation } from './navigation.js';
+import { installActions } from './actions.js';
+import { installUi } from './ui.js';
+import { installAudio } from './audio.js';
+import { installLoop } from './loop.js';
+
+const ctx = {
+  // three.js plus the three addons the room uses, exposed the way the
+  // original page had them (THREE.OrbitControls etc.).
+  THREE: { ...THREE, OrbitControls, GLTFLoader, RoundedBoxGeometry },
+  errBox: document.getElementById('err'),
+  reduced: !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion:reduce)').matches),
+  container: document.getElementById('scene'),
+  // Served from public/ by Vite in dev and copied as-is on build.
+  dollUrl: `${import.meta.env.BASE_URL}assets/maoqiu-3d.glb`,
+};
+
+window.addEventListener('error', (e) => {
+  ctx.errBox.style.display = 'block';
+  ctx.errBox.textContent = 'Something went wrong loading the room: ' +
+    (e.message || 'unknown error');
+});
+
+// Installer order matches the original single-file page exactly.
+installRenderer(ctx);
+installHelpers(ctx);
+installLights(ctx);
+installRoomShell(ctx);
+installFurniture(ctx);
+installCharacterCore(ctx);
+installFur(ctx);
+installCharacterProps(ctx);
+installCharacterLoad(ctx);
+installParticles(ctx);
+installNavigation(ctx);
+installActions(ctx);
+installUi(ctx);
+installSchedule(ctx);
+installAudio(ctx);
+installResize(ctx);
+installLoop(ctx);

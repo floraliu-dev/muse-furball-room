@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "description": "A fluffy 3D doll lives in an isometric miniature room (three.js template).",
+  "devDependencies": {
+    "vite": "6.4.6"
+  },
+  "name": "muse-furball-room",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "build:single": "node scripts/build-single.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

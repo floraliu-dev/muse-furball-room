@@ -1,0 +1,113 @@
+// day-night.js -- part of Muse Furball Room (English template).
+// Each install* function receives the shared context object (ctx)
+// created in main.js; cross-module state lives on ctx so the modules
+// can be read and edited independently. Installers run in the order
+// main.js calls them, which matches the original single-file page.
+
+// Day/night lighting rig and window view (see also installSchedule).
+export function installLights(ctx) {
+/* ============ lights ============
+   Neutral-warm and generous ambient/fill so Mao's fur reads as the
+   sample's milky-tea colour with a bright face, not brown/dark; the
+   window (left) side gets its own soft light so it never goes muddy. */
+ctx.hemi=new ctx.THREE.HemisphereLight(0xfff7ea,0xe6d0ac,1.15);ctx.scene.add(ctx.hemi);
+ctx.sun=new ctx.THREE.DirectionalLight(0xfff2df,2.0);
+ctx.sun.position.set(-9,10,3);ctx.sun.castShadow=true;
+ctx.sun.shadow.mapSize.set(2048,2048);
+ctx.sun.shadow.camera.left=-11;ctx.sun.shadow.camera.right=11;
+ctx.sun.shadow.camera.top=11;ctx.sun.shadow.camera.bottom=-11;
+ctx.sun.shadow.camera.far=40;ctx.sun.shadow.bias=-0.00015;ctx.sun.shadow.normalBias=0.006;
+ctx.scene.add(ctx.sun);ctx.scene.add(ctx.sun.target);
+/* camera-side fill: keeps her face lit in the default view */
+ctx.fill=new ctx.THREE.DirectionalLight(0xfff1e0,0.6);
+ctx.fill.position.set(8,7,9);ctx.scene.add(ctx.fill);
+/* back/side fill so her back and sides read the same milky-tea as
+   her front (texture itself untouched; backup saved in
+   workspace/mao-qiu-room-a-v2/texture-backup-original.jpg) */
+ctx.backFill=new ctx.THREE.DirectionalLight(0xfff3e2,0.35);
+ctx.backFill.position.set(-6,8,-8);ctx.scene.add(ctx.backFill);
+ctx.lampLight=function lampLight(x,y,z,color,dist){
+  var p=new ctx.THREE.PointLight(color||0xffd9a8,0,dist||7,1.6);
+  p.position.set(x,y,z);ctx.scene.add(p);return p;
+};
+ctx.floorLampLight=ctx.lampLight(5.15,1.75,-1.2);
+ctx.nightLampLight=ctx.lampLight(0.75,1.35,-3.55);
+/* TV: low screen light onto the sofa. The desk lamp stays emissive
+   only (left side is lifted by hemi/fill) to save a lighting term. */
+ctx.deskLampLight={intensity:0};
+ctx.tvLight=ctx.lampLight(1.55,1.3,3.3,0xcfe6ff,5.5);
+
+}
+
+// Taipei clock, day phases and the autonomous daily schedule.
+export function installSchedule(ctx) {
+/* ============ Taipei time / phase / schedule ============ */
+ctx.clockEl=document.getElementById('clock'),ctx.phaseEl=document.getElementById('phaseName');
+ctx.fmtTaipeiHM=null,ctx.fmtTaipeiDate=null,ctx.fmtTaipeiDateSmall=null,ctx.fmtTaipeiClock=null;
+try{
+  ctx.fmtTaipeiHM=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
+    hour:'numeric',minute:'numeric',hour12:false});
+  ctx.fmtTaipeiDate=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
+    month:'numeric',day:'numeric',weekday:'short'});
+  ctx.fmtTaipeiDateSmall=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
+    month:'numeric',day:'numeric'});
+  ctx.fmtTaipeiClock=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
+    hour:'2-digit',minute:'2-digit',hour12:false});
+}catch(e){}
+ctx.taipeiNow=function taipeiNow(){
+  try{
+    var parts=ctx.fmtTaipeiHM.formatToParts(new Date());
+    var h=0,m=0;
+    parts.forEach(function(p){
+      if(p.type==='hour')h=+p.value%24;
+      if(p.type==='minute')m=+p.value;
+    });
+    return {h:h,m:m};
+  }catch(e){var d=new Date();return {h:d.getHours(),m:d.getMinutes()};}
+};
+ctx.scheduledActivity=function scheduledActivity(){
+  /* autonomous daily life by Taipei time (same plan as the original
+     room); only runs while the user has not picked an activity */
+  var n=ctx.taipeiNow(),mins=n.h*60+n.m;
+  var plan=[[0,'sleep'],[360,'cook'],[420,'read'],[480,'work'],[570,'read'],
+    [585,'work'],[720,'cook'],[780,'tv'],[840,'work'],[930,'read'],[945,'work'],
+    [1080,'cook'],[1140,'tv'],[1260,'read'],[1320,'tv'],[1350,'read'],[1380,'sleep']];
+  var act='sleep';
+  for(var i=0;i<plan.length;i++)if(mins>=plan[i][0])act=plan[i][1];
+  if(ctx.weather==='rain'&&act==='work'&&n.m>=50)act='read';
+  if(ctx.weather==='sunny'&&act==='read'&&n.h>=8&&n.h<17)act='work';
+  return act;
+};
+ctx.phaseOf=function phaseOf(h){
+  /* night: 0=day window view, 1=night view (101 + city lights);
+     win is only a gentle tint on the day view, never a darkener */
+  if(h>=7&&h<17)return {name:'Daytime',sun:2.0,hemi:1.18,fill:0.6,win:0xffffff,lamp:0.12,bg:0xfdf8ee,bulb:0.3,night:0};
+  if(h>=17&&h<19)return {name:'Dusk',sun:1.2,hemi:0.95,fill:0.45,win:0xffd9b8,lamp:0.75,bg:0xfbeedd,bulb:0.9,night:0.55};
+  if(h>=19&&h<22.5)return {name:'Evening',sun:0.4,hemi:0.88,fill:0.42,win:0xffffff,lamp:1.0,bg:0xf6ecdd,bulb:1.3,night:1};
+  if(h>=5.5&&h<7)return {name:'Early morning',sun:1.25,hemi:1.0,fill:0.5,win:0xffe4c4,lamp:0.5,bg:0xfdf2e2,bulb:0.7,night:0.3};
+  return {name:'Late night',sun:0.28,hemi:0.92,fill:0.48,win:0xffffff,lamp:1.0,bg:0xf7ecdb,bulb:1.4,night:1};
+};
+ctx.lampOn=function lampOn(){
+  if(ctx.lampManual!==null)return ctx.lampManual;
+  return ctx.phaseOf(ctx.taipeiNow().h).lamp>0.3;
+};
+ctx.phaseOverride=null;
+ctx.tickClock=function tickClock(){
+  try{
+    var small=window.innerWidth<640;
+    var d=(small?ctx.fmtTaipeiDateSmall:ctx.fmtTaipeiDate).format(new Date());
+    var t=ctx.fmtTaipeiClock.format(new Date());
+    ctx.clockEl.textContent='Taipei '+d+' '+t;
+  }catch(e){ctx.clockEl.textContent='Taipei';}
+  ctx.phaseEl.textContent=(window.innerWidth<640&&ctx.weatherSource==='snapshot')
+    ?ctx.weatherNames[ctx.weather]+ctx.WEATHER_SNAPSHOT.temp+'°'
+    :ctx.phaseOf(ctx.taipeiNow().h).name+
+      (ctx.weatherSource==='snapshot'?' · '+ctx.weatherNames[ctx.weather]+ctx.WEATHER_SNAPSHOT.temp+'°':'');
+  if(ctx.autoMode&&!ctx.manualAct&&ctx.mode==='idle'){
+    var sched=ctx.scheduledActivity();
+    if(sched!==ctx.activity)ctx.goActivity(sched);
+  }
+};
+
+}
+

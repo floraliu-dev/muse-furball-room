@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Muse Furball Room</title>
+</head>
+<body>
+<main>
+  <div class="scene-wrap">
+    <div id="scene" role="img" aria-label="Muse Furball Room: a 3D fluffy doll lives in a bright isometric miniature room. Drag to look around, tap furniture or the buttons below."></div>
+    <div class="ui-bar">
+      <div class="chip">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8893a" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span id="clock">Taipei --:--</span><span class="dim" id="phaseName"></span>
+      </div>
+    </div>
+    <div id="loading">Tidying the room…</div>
+    <div id="err"></div>
+  </div>
+  <div class="controls" id="activityBar">
+    <button class="ctl" type="button" data-act="tv" aria-label="Watch TV">
+      <span class="disc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7a6aa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg></span><span>Watch TV</span>
+    </button>
+    <button class="ctl" type="button" data-act="work" aria-label="Work">
+      <span class="disc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4a7a9e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18l-1.5-3h-15z"/></svg></span><span>Work</span>
+    </button>
+    <button class="ctl" type="button" data-act="cook" aria-label="Cook">
+      <span class="disc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c96a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M2 11h20M8 7c0-1.5 1.5-1.5 1.5-3M13 7c0-1.5 1.5-1.5 1.5-3"/></svg></span><span>Cook</span>
+    </button>
+    <button class="ctl" type="button" data-act="sleep" aria-label="Sleep">
+      <span class="disc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5a6aa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></span><span>Sleep</span>
+    </button>
+    <button class="ctl" type="button" data-act="read" aria-label="Read">
+      <span class="disc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5b8a5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.4-2-8-2v14c3.6 0 6.2.4 8 2 1.8-1.6 4.4-2 8-2V4c-3.6 0-6.2.4-8 2z"/><path d="M12 6v14"/></svg></span><span>Read</span>
+    </button>
+  </div>
+  <div class="sub-controls">
+    <button class="pill sound-start" id="btnSoundStart" type="button">Music &amp; sound</button>
+    <button class="pill" id="btnGreet" type="button">Say hello</button>
+    <label class="vol-wrap">Volume<input id="volRange" type="range" min="0" max="100" value="90" aria-label="Volume"></label>
+    <button class="pill" id="btnView" type="button">Reset view</button>
+    <button class="pill" id="btnFocus" type="button">Close-up</button>
+  </div>
+  <p class="now-playing" id="nowPlaying">Background music: Afternoon Window</p>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
