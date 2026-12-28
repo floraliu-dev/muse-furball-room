@@ -1,8 +1,11 @@
 // window-view.js -- part of Muse Furball Room.
-// The view outside the window: a stylised Taipei skyline with Taipei 101, or
-// the sea, a forest or mountains, picked in the style settings (style.js).
+// The view outside the window, picked in the style settings (style.js): Taipei
+// with Taipei 101, a city or town with a skyline of its own for every place
+// name, the sea, a forest, mountains, a desert or fields, plus a landmark.
 // Drawn on a canvas. No photos. To change the view, edit the drawing here
 // or return any other canvas drawing from drawWindowView().
+
+import { LANDMARKS } from './landmarks.js';
 
 // Small repeatable random generator, so day and night show the same city.
 function seeded(seed) {
@@ -225,11 +228,86 @@ function drawRidges(g, w, h, night, kind) {
   }
 }
 
-export function drawWindowView(g, w, h, night, scene) {
-  const c = night ? NIGHT : DAY;
+// Sand dunes under a wide sky.
+function drawDesert(g, w, h, night) {
+  (night ? ['#4a4468', '#3a3558', '#2b2848', '#1f1d38'] : ['#ecd0a0', '#e2bd85', '#d5a86c', '#c6935a']).forEach((col, k) => {
+    g.fillStyle = col; g.beginPath(); g.moveTo(0, h);
+    for (let x = 0; x <= w; x += 8) {
+      const u = x * (0.0052 - k * 0.0006) + k * 2.1;
+      g.lineTo(x, h * (0.56 + k * 0.12) - Math.abs(Math.sin(u)) * h * 0.1);
+    }
+    g.lineTo(w, h); g.fill();
+  });
+}
+
+// Rolling fields with rows of crops and a few round trees.
+function drawFields(g, w, h, night) {
+  const rnd = seeded(23);
+  (night ? ['#2a4058', '#22384a', '#1a2d3a', '#13222d'] : ['#a9c98a', '#d9cf7a', '#8fbb6a', '#6fa356']).forEach((col, k) => {
+    const y = (x) => h * (0.55 + k * 0.12) + Math.sin(x * 0.005 + k * 1.9) * 24;
+    g.fillStyle = col; g.beginPath(); g.moveTo(0, h);
+    for (let x = 0; x <= w; x += 10) g.lineTo(x, y(x));
+    g.lineTo(w, h); g.fill();
+    g.strokeStyle = night ? 'rgba(255,255,255,.05)' : 'rgba(90,110,50,.22)'; g.lineWidth = 2;
+    if (k % 2) for (let i = 1; i < 6; i++) { g.beginPath(); for (let x = 0; x <= w; x += 20) g.lineTo(x, y(x) + i * 13); g.stroke(); }
+    for (let i = 0; i < 5; i++) {
+      const x = rnd() * w, r = 11 + k * 5;
+      g.fillStyle = night ? '#10202a' : '#5b8f4c'; g.beginPath(); g.arc(x, y(x) - r, r, 0, 7); g.arc(x + r, y(x) - r * 0.6, r * 0.8, 0, 7); g.fill();
+    }
+  });
+}
+
+// Rows of small houses with pitched roofs.
+function drawTown(g, w, h, night, rnd, layer) {
+  const base = h * [0.74, 0.86, 1.02][layer], size = [44, 62, 84][layer];
+  const walls = night ? ['#2b3358', '#343a60', '#2a2f50'] : ['#f3e3c8', '#f7efe0', '#e8c9a8', '#dfe3da', '#f0d2b8'];
+  const roofs = night ? ['#1a1f3d', '#241f3d'] : ['#c4694c', '#b5583f', '#8f5a48', '#7a6a66'];
+  for (let x = -20; x < w;) {
+    const bw = size * (0.8 + rnd() * 0.5), bh = size * (0.7 + rnd() * 0.6), top = base - bh;
+    g.fillStyle = walls[Math.floor(rnd() * walls.length)]; g.fillRect(x, top, bw, h - top);
+    g.fillStyle = roofs[Math.floor(rnd() * roofs.length)];
+    g.beginPath(); g.moveTo(x - 5, top); g.lineTo(x + bw / 2, top - size * (0.34 + rnd() * 0.22)); g.lineTo(x + bw + 5, top); g.fill();
+    for (let i = 0; i < 2; i++) for (let k = 0; k < 2; k++) {
+      const on = rnd() > 0.35;
+      g.fillStyle = night ? (on ? '#ffd98a' : '#1c2242') : '#7a8f9e';
+      g.fillRect(x + bw * (0.2 + i * 0.4), top + bh * (0.16 + k * 0.4), bw * 0.2, bh * 0.2);
+    }
+    x += bw + rnd() * 8;
+  }
+}
+
+// Turns a place name into a number, so every place gets its own skyline.
+function placeSeed(text) {
+  let n = 7;
+  for (const ch of text) n = (n * 31 + ch.codePointAt(0)) % 2147483646;
+  return n + 1;
+}
+
+export function drawWindowView(g, w, h, night, style) {
+  const c = night ? NIGHT : DAY, scene = style.window;
   drawSky(g, w, h, c, night, seeded(7));
-  if (scene === 'sea') { drawSea(g, w, h, night); return; }
-  if (scene === 'forest' || scene === 'mountains') { drawRidges(g, w, h, night, scene); return; }
+  // where the landmark stands: [x, foot, height] as parts of the picture
+  const place = { sea: [0.79, 0.53, 0.36], forest: [0.72, 0.66, 0.46], mountains: [0.7, 0.72, 0.42],
+    desert: [0.66, 0.68, 0.42], fields: [0.7, 0.62, 0.42] }[scene];
+  const landmark = (at) => style.landmark && LANDMARKS[style.landmark](g, w * at[0], h * at[1], h * at[2], night);
+  if (place) {
+    if (scene === 'sea') drawSea(g, w, h, night);
+    else if (scene === 'desert') drawDesert(g, w, h, night);
+    else if (scene === 'fields') drawFields(g, w, h, night);
+    else drawRidges(g, w, h, night, scene);
+    landmark(place);
+    return;
+  }
+  if (scene === 'city' || scene === 'town') {
+    const seed = placeSeed(style.place), own = seeded(seed), at = 0.3 + (seed % 45) / 100;
+    drawHills(g, w, h, c);
+    const row = scene === 'town' ? (k) => drawTown(g, w, h, night, own, k) : (k) => drawBlocks(g, w, h, c, night, own, k);
+    row(0); row(1);
+    landmark([at, 0.88, scene === 'town' ? 0.6 : 0.68]);
+    row(2);
+    drawTrees(g, w, h, c, seeded(seed + 5));
+    return;
+  }
   drawHills(g, w, h, c);
   const city = seeded(101);
   drawBlocks(g, w, h, c, night, city, 0);

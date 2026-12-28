@@ -21,29 +21,37 @@ Keep everything embedded in the page. In a Space, relative file paths and `blob:
 - [ ] **Say hello** makes it hop.
 - [ ] While asleep, both eyes are closed and the blanket covers the body.
 - [ ] While cooking, it stands on the step stool and the ladle goes over the rim of the pot.
-- [ ] The window shows a drawn Taipei skyline, light by day and lit up at night.
+- [ ] The window shows a drawn Taipei skyline, light by day and lit up at night (before you change the style).
+- [ ] The clock shows the right time for the place.
 - [ ] Music starts after the first tap. Browsers block sound before that.
 
 Compare with the GIFs in [`docs/actions/`](docs/actions). Your own preview may use software rendering, which makes the fur look rough, so ask the person to check it in their browser.
 
 ## 2. Make it theirs
 
-Do this once the room works, unless they only wanted the original. The look is a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball.
+Do this once the room works, unless they only wanted the original. The look and the place are a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball.
 
-1. Think of what you already know about their taste: hobbies, favourite places, colours, the mood they like. If you know nothing useful, ask one question: "What should the room feel like?"
-2. Suggest **one** look in two or three sentences and say what it is based on, for example "You often talk about the sea and play guitar, so: pale blue walls, a sea view and a guitar by the window." Wait for a yes, or adjust it.
+1. Think of what you already know: hobbies, favourite places, colours, the mood they like, and the city or country they live in. No two rooms should come out the same, so use the details that are special to this person. If you know nothing useful, ask one question: "Which city should the room be in, and what should it feel like?"
+2. Suggest **one** look in two or three sentences and say what it is based on, for example "You live in Lisbon and play guitar, so: Lisbon time, the sea and a bridge outside, pale blue walls and a guitar by the window." Name the place in the suggestion so they can correct it. Wait for a yes, or adjust it.
 3. Replace only the JSON between the `room-style` tags, then open the Space and check it.
+
+Use a city, region or country for the place, never an address or neighbourhood. If they plan to share the Space, ask whether the city may be shown; a country or a made-up place name works too. Do not guess where they live.
 
 Use only harmless tastes. Do not use health, money, relationships, work secrets, beliefs or anything else private, even if you know it. Spaces can be shared, so do not put their name or other personal details in the page unless they ask.
 
 ```json
 {
   "name": "Seaside studio",
+  "place": "Lisbon",
+  "timezone": "Europe/Lisbon",
   "colors": {
     "wall": "#dfeaf0", "floor": "#d8c3a5", "wood": "#c9a27a",
-    "fabric": "#f4f1ea", "accent": "#5f8fa8", "rug": "#c9dbe2"
+    "fabric": "#f4f1ea", "accent": "#5f8fa8", "rug": "#c9dbe2",
+    "background": "#eef3f5"
   },
   "window": "sea",
+  "landmark": "bridge",
+  "weather": "sunny",
   "props": ["guitar", "telescope"]
 }
 ```
@@ -51,8 +59,12 @@ Use only harmless tastes. Do not use health, money, relationships, work secrets,
 | Setting | Choices |
 |---|---|
 | `name` | Page title, optional |
-| `colors` | Any of `wall`, `floor`, `wood`, `fabric`, `accent`, `rug`, written as `#rrggbb`. `accent` colours the blanket and cushions. |
-| `window` | `taipei`, `sea`, `forest`, `mountains` |
+| `place` | Name shown next to the clock, up to 24 characters |
+| `timezone` | A name such as `Europe/Lisbon`, or `auto` for the viewer's own device. It drives the clock, daylight and daily routine. Always set it together with `place`. |
+| `colors` | Any of `wall`, `floor`, `wood`, `fabric`, `accent`, `rug`, `background`, written as `#rrggbb`. `accent` colours the blanket and cushions, `background` is everything around the room. |
+| `window` | `taipei`, `city`, `town`, `sea`, `forest`, `mountains`, `desert`, `fields`. `city` and `town` draw a different skyline for every `place`. |
+| `landmark` | One of `irontower`, `clocktower`, `pagoda`, `dome`, `minarets`, `bridge`, `castle`, `windmill`, `pyramids`, `wheel`, `skyscraper`. Works with every window except `taipei`. Pick one that fits the place, or leave it out. |
+| `weather` | `sunny`, `cloudy`, `rain`, `snow`. It stays as set; the page does not look up live weather. |
 | `props` | Up to three of `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` |
 
 Leave out whatever should stay as it is. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, run `window.__room.style().warnings` in the page: it says what was not understood.

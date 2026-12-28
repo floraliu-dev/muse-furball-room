@@ -28,7 +28,14 @@ Muse 會先把房間做成一個新的 Space，再依它對你的了解提出一
 做好之後，依你對我的了解，幫我提出一個適合我的房間風格，我確認後再改。
 ```
 
-配色、窗景（台北、海、森林、雪山）和小物（吉他、畫架、望遠鏡、地球儀、水族箱、貓跳台、相機、黑膠唱機）都能換。也可以用平常說話的方式請它改：
+每個人的房間都可以不一樣：
+
+- **所在地**：時鐘、白天黑夜和作息都跟著當地時區走。
+- **窗外**：城市、小鎮、海、森林、雪山、沙漠或田野，再加上鐵塔、寶塔、橋、城堡等地標。每個城市的天際線都不同。
+- **風格**：牆面、地板、家具、背景的顏色，以及天氣。
+- **小物**：吉他、畫架、望遠鏡、地球儀、水族箱、貓跳台、相機、黑膠唱機。
+
+也可以用平常說話的方式請它改：
 
 - 「把房間換成有壁爐的小書房。」
 - 「窗外改成海景。」
@@ -123,7 +130,14 @@ To ask for that yourself, add:
 When it works, suggest a style that suits me from what you know about me, and change it once I agree.
 ```
 
-Colours, the window view (Taipei, sea, forest, mountains) and small things (guitar, easel, telescope, globe, aquarium, cat tree, camera, record player) can all change. You can also ask in your own words:
+Every room can be different:
+
+- **Place:** the clock, daylight and daily routine follow the local time zone.
+- **Window:** a city, town, sea, forest, mountains, desert or fields, with a landmark such as an iron tower, pagoda, bridge or castle. Every city gets its own skyline.
+- **Style:** colours of the walls, floor, furniture and background, and the weather.
+- **Small things:** guitar, easel, telescope, globe, aquarium, cat tree, camera, record player.
+
+ You can also ask in your own words:
 
 - "Change the room to a small library with a fireplace."
 - "Make the window look out on the sea."

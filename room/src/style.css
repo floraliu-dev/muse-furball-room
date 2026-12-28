@@ -47,8 +47,7 @@
     #scene{aspect-ratio:1.16}
     body{padding:8px 6px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .scene-wrap{border-radius:16px}
-    .chip{font-size:11.5px;padding:6px 9px;gap:5px;max-width:54%}
-    .chip:last-child{max-width:44%}
+    .chip{font-size:11.5px;padding:6px 9px;gap:5px;max-width:90%}
     .chip span{overflow:hidden;text-overflow:ellipsis}
     .ui-bar{top:8px;left:8px;right:8px}
     .ctl .disc{width:52px;height:52px}

@@ -13,7 +13,7 @@
 //
 //   renderer.js   renderer, orthographic camera, OrbitControls, resize
 //   helpers.js    canvas textures, materials, geometry helpers
-//   day-night.js  lighting rig, Taipei clock, day phases, schedule
+//   day-night.js  lighting rig, local clock, day phases, schedule
 //   style.js      the room's look: colours, window view, props
 //   props.js      small personal things along the walls
 //   room.js       room shell, furniture, particles
@@ -78,6 +78,7 @@ const styleBlock = document.getElementById('room-style');
 ctx.style = readStyle(styleBlock && styleBlock.textContent, Object.keys(PROPS));
 ctx.style.warnings.forEach((w) => console.warn(`[style] ${w}`));
 if (ctx.style.name) document.title = ctx.style.name;
+if (ctx.style.colors.background) document.body.style.background = ctx.style.colors.background;
 
 // Installer order matches the original single-file page exactly.
 installRenderer(ctx);

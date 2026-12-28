@@ -71,17 +71,9 @@ ctx.greetIdx=(Math.random()*ctx.greetLines.length)|0;
 /* manualAct: the user picked an activity -- she keeps doing it until the user
    picks another. Autonomous schedule/wander never override it. */
 ctx.autoMode=true,ctx.lampManual=null,ctx.manualAct=null;
-/* Taipei weather snapshot baked at build time (static page cannot fetch
-   live weather); used only on the snapshot date, otherwise manual. */
-ctx.WEATHER_SNAPSHOT={date:'2026-12-27',cond:'cloudy',temp:12,at:'01:05'};
-ctx.weather='sunny',ctx.weatherSource='manual';
-(function(){
-  try{
-    var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',
-      year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    if(d===ctx.WEATHER_SNAPSHOT.date){ctx.weather=ctx.WEATHER_SNAPSHOT.cond;ctx.weatherSource='snapshot';}
-  }catch(e){}
-})();
+/* fixed weather from the style settings (the page never fetches live weather);
+   sunny when nothing is set */
+ctx.weather=ctx.style.weather||'sunny';ctx.weatherSource='manual';
 ctx.greetUntil=0,ctx.jumpStart=-1;
 
 ctx.markButtons=function markButtons(){

@@ -33,10 +33,10 @@ ctx.wallSeg(0.18,0.45,3.3,-5.89,3.475,-2.0);           /* above window */
 ctx.box(ctx.room,ctx.RW,0.14,0.05,ctx.M.white,0,0.07,-4.07).castShadow=false;
 ctx.box(ctx.leftWallGroup,0.05,0.14,ctx.RD,ctx.M.white,-5.77,0.07,0).castShadow=false;
 
-/* window view + frame: day and night Taipei views, drawn in
+/* window view + frame: day and night views, drawn in
    window-view.js. The two planes crossfade with the time of day. */
 ctx.windowTex=function windowTex(night){
-  return ctx.canvasTex(1100,724,function(g,w,h){drawWindowView(g,w,h,night,ctx.style.window);});
+  return ctx.canvasTex(1100,724,function(g,w,h){drawWindowView(g,w,h,night,ctx.style);});
 };
 ctx.winDayMat=new ctx.THREE.MeshBasicMaterial({map:ctx.windowTex(false)});
 ctx.winDay=new ctx.THREE.Mesh(new ctx.THREE.PlaneGeometry(3.5,2.3),ctx.winDayMat);

@@ -39,24 +39,22 @@ ctx.tvLight=ctx.lampLight(1.55,1.3,3.3,0xcfe6ff,5.5);
 
 }
 
-// Taipei clock, day phases and the autonomous daily schedule.
+// Local clock (place and timezone from the style settings), day phases and the autonomous daily schedule.
 export function installSchedule(ctx) {
-/* ============ Taipei time / phase / schedule ============ */
+/* ============ local time / phase / schedule ============ */
 ctx.clockEl=document.getElementById('clock'),ctx.phaseEl=document.getElementById('phaseName');
-ctx.fmtTaipeiHM=null,ctx.fmtTaipeiDate=null,ctx.fmtTaipeiDateSmall=null,ctx.fmtTaipeiClock=null;
+ctx.fmtLocalHM=null,ctx.fmtLocalDate=null,ctx.fmtLocalClock=null;
 try{
-  ctx.fmtTaipeiHM=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
-    hour:'numeric',minute:'numeric',hour12:false});
-  ctx.fmtTaipeiDate=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
+  ctx.fmtLocalHM=new Intl.DateTimeFormat('en-US',{timeZone:ctx.style.timezone,
+    hour:'numeric',minute:'numeric',hourCycle:'h23'});
+  ctx.fmtLocalDate=new Intl.DateTimeFormat('en-US',{timeZone:ctx.style.timezone,
     month:'numeric',day:'numeric',weekday:'short'});
-  ctx.fmtTaipeiDateSmall=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
-    month:'numeric',day:'numeric'});
-  ctx.fmtTaipeiClock=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',
-    hour:'2-digit',minute:'2-digit',hour12:false});
+  ctx.fmtLocalClock=new Intl.DateTimeFormat('en-US',{timeZone:ctx.style.timezone,
+    hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 }catch(e){}
-ctx.taipeiNow=function taipeiNow(){
+ctx.localNow=function localNow(){
   try{
-    var parts=ctx.fmtTaipeiHM.formatToParts(new Date());
+    var parts=ctx.fmtLocalHM.formatToParts(new Date());
     var h=0,m=0;
     parts.forEach(function(p){
       if(p.type==='hour')h=+p.value%24;
@@ -66,9 +64,9 @@ ctx.taipeiNow=function taipeiNow(){
   }catch(e){var d=new Date();return {h:d.getHours(),m:d.getMinutes()};}
 };
 ctx.scheduledActivity=function scheduledActivity(){
-  /* autonomous daily life by Taipei time (same plan as the original
+  /* autonomous daily life by the room's local time (same plan as the original
      room); only runs while the user has not picked an activity */
-  var n=ctx.taipeiNow(),mins=n.h*60+n.m;
+  var n=ctx.localNow(),mins=n.h*60+n.m;
   var plan=[[0,'sleep'],[360,'cook'],[420,'read'],[480,'work'],[570,'read'],
     [585,'work'],[720,'cook'],[780,'tv'],[840,'work'],[930,'read'],[945,'work'],
     [1080,'cook'],[1140,'tv'],[1260,'read'],[1320,'tv'],[1350,'read'],[1380,'sleep']];
@@ -89,26 +87,35 @@ ctx.phaseOf=function phaseOf(h,m){
   if(t>=5.5&&t<7)return {name:'Early morning',sun:1.25,hemi:1.0,fill:0.5,win:0xffe4c4,lamp:0.5,bg:0xfdf2e2,bulb:0.7,night:0.3};
   return {name:'Late night',sun:0.28,hemi:0.92,fill:0.48,win:0xffffff,lamp:1.0,bg:0xf7ecdb,bulb:1.4,night:1};
 };
+/* a chosen background replaces the cream one and gets darker with the sky */
+if(ctx.style.colors.background){
+  var basePhase=ctx.phaseOf;
+  ctx.phaseOf=function(h,m){
+    var p=basePhase(h,m);
+    p.bg=new ctx.THREE.Color(ctx.style.colors.background)
+      .lerp(new ctx.THREE.Color(0x0b1024),p.night*0.35).getHex();
+    return p;
+  };
+}
 ctx.lampOn=function lampOn(){
   if(ctx.lampManual!==null)return ctx.lampManual;
   /* a ?phase= override drives the lamp too, not just the window */
   if(ctx.phaseOverride)return ctx.phaseOverride.lamp>0.3;
-  var n=ctx.taipeiNow();
+  var n=ctx.localNow();
   return ctx.phaseOf(n.h,n.m).lamp>0.3;
 };
 ctx.phaseOverride=null;
 ctx.tickClock=function tickClock(){
   try{
     var small=window.innerWidth<640;
-    var d=(small?ctx.fmtTaipeiDateSmall:ctx.fmtTaipeiDate).format(new Date());
-    var t=ctx.fmtTaipeiClock.format(new Date());
-    ctx.clockEl.textContent='Taipei '+d+' '+t;
-  }catch(e){ctx.clockEl.textContent='Taipei';}
-  var nowHM=ctx.taipeiNow();
-  ctx.phaseEl.textContent=(window.innerWidth<640&&ctx.weatherSource==='snapshot')
-    ?ctx.weatherNames[ctx.weather]+ctx.WEATHER_SNAPSHOT.temp+'°'
-    :(ctx.phaseOverride||ctx.phaseOf(nowHM.h,nowHM.m)).name+
-      (ctx.weatherSource==='snapshot'?' · '+ctx.weatherNames[ctx.weather]+ctx.WEATHER_SNAPSHOT.temp+'°':'');
+    /* a phone has no room for the date, so it shows place and time */
+    var d=small?'':ctx.fmtLocalDate.format(new Date())+' ';
+    var t=ctx.fmtLocalClock.format(new Date());
+    ctx.clockEl.textContent=ctx.style.place+' '+d+t;
+  }catch(e){ctx.clockEl.textContent=ctx.style.place;}
+  var nowHM=ctx.localNow();
+  ctx.phaseEl.textContent=(ctx.phaseOverride||ctx.phaseOf(nowHM.h,nowHM.m)).name+
+    (ctx.style.weather?' · '+ctx.weatherNames[ctx.weather]:'');
   if(ctx.autoMode&&!ctx.manualAct&&ctx.mode==='idle'){
     var sched=ctx.scheduledActivity();
     if(sched!==ctx.activity)ctx.goActivity(sched);

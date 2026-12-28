@@ -2,8 +2,8 @@
 
 A tiny isometric 3D room where a fluffy doll lives its own daily life:
 watching TV, working at a laptop, cooking noodles, sleeping under a
-blanket, and reading on a small sofa. It follows a Taipei-time routine
-on its own; the buttons (**Watch TV / Work / Cook / Sleep / Read**) just
+blanket, and reading on a small sofa. It follows a daily routine
+on its own (Taipei time by default); the buttons (**Watch TV / Work / Cook / Sleep / Read**) just
 nudge it. Built with [three.js](https://threejs.org/) and
 [Vite](https://vitejs.dev/). Everything runs locally in the browser —
 no accounts, no tracking, no network calls beyond loading the page's
@@ -68,10 +68,9 @@ npm run build:single   # check, then one self-contained HTML file in dist-single
   audio can start.
 - Tap furniture in the room to send the doll there, too.
 
-The clock shows Taipei time and drives the day/night lighting and the
-doll's routine. The weather label is a fixed snapshot from the
-original room (cloudy, 12 °C) with a manual switch in the debug API —
-it is **not** live weather.
+The clock drives the day/night lighting and the doll's routine. It runs on
+Taipei time unless another `timezone` is set. The weather is a fixed setting,
+**not** live weather.
 
 ## Project layout
 
@@ -79,14 +78,15 @@ it is **not** live weather.
 | --- | --- |
 | `index.html` | Page shell: canvas mount, clock chip, activity buttons, sound/volume/view controls, now-playing line. |
 | `src/main.js` | Entry point. Imports three.js from npm, builds the shared `ctx` object, runs every `install*` module in order. |
-| `src/style.js` | The look of the room, read from the `room-style` JSON in `index.html`: colours, window view, props. Choices are listed in [`MUSE.md`](../MUSE.md#2-make-it-theirs). |
+| `src/style.js` | The look of the room, read from the `room-style` JSON in `index.html`: place, time zone, colours, window view, weather, props. Choices are listed in [`MUSE.md`](../MUSE.md#2-make-it-theirs). |
 | `src/props.js` | Small personal things for the free spots along the walls. |
 | `src/style.css` | All page and control styling. |
 | `src/renderer.js` | Renderer, orthographic camera, OrbitControls (rotate / pinch-zoom / pan, zoomed-drag panning), resize handling, quality scaling. |
 | `src/helpers.js` | Canvas textures, materials and small geometry helpers (`box`, `add`, …) shared by the room. |
-| `src/day-night.js` | Day/night lighting rig, Taipei clock, phase calculation, daily routine schedule. |
+| `src/day-night.js` | Day/night lighting rig, local clock, phase calculation, daily routine schedule. |
 | `src/room.js` | Room shell, window with day/night views, curtains, string lights, plants, and all furniture (desk, kitchen, bed, sofas, TV…) built from three.js geometry. |
-| `src/window-view.js` | The Taipei skyline outside the window, drawn on a canvas for day and night. |
+| `src/window-view.js` | The view outside the window, drawn on a canvas for day and night. |
+| `src/landmarks.js` | Landmark shapes for that view. |
 | `src/character.js` | The doll: GLB loading and texture handling, procedural skeleton and skin weights, props (book, spoon, blanket, steam). |
 | `src/fur.js` | Shell-textured long-fur layers that share the doll's skeleton. |
 | `src/collision.js` | Measures the furniture meshes and keeps a floor map of the distance to the nearest one. |

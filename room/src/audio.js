@@ -313,7 +313,7 @@ ctx.AudioEngine=(function(){
   }
   function scheduleSfx(){
     if(!actx||actx.state!=='running')return;
-    var h=ctx.taipeiNow().h,night=(h>=19||h<6),day=(h>=7&&h<18);
+    var h=ctx.localNow().h,night=(h>=19||h<6),day=(h>=7&&h<18);
     var act=(ctx.mode==='idle')?ctx.activity:null;
     function setLoop(name,v){
       /* slow tau: activity sounds fade in/out, never hard-cut */
