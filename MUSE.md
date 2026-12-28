@@ -129,7 +129,7 @@ Someone may be brand new, with no earlier conversations. The room should still f
 
 1. Leave the style out and set only a made-up `seed`. Place, time, language and view follow their device; colours, layout, props and activities come from the seed. No two rooms are alike.
 2. Say honestly that it is a first guess, for example "We have only just met, so I made you a surprise. This one is yours alone."
-3. Point to the **Make it mine** button under the room. A few taps on likes, colours, view and rhythm rebuild it in the browser. Muse can also ask one light question instead, such as "Three things you love?", and fill in the style from the answer.
+3. Point to the **Make it mine** button under the room, by the name it has in their language (「打造成我的」, 「自分の部屋にする」, 「내 방으로 꾸미기」, “Hacerla mía”). A few taps on likes, colours, view and rhythm rebuild it in the browser. Muse can also ask one light question instead, such as "Three things you love?", and fill in the style from the answer.
 4. As Muse gets to know them, it can offer to update the room.
 
 The button disappears once the style block holds personal choices.

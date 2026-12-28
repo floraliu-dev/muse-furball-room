@@ -20,7 +20,7 @@ for (const [name, act] of Object.entries(ctx.ACT)) {
   if (!ctx.ENTRY[name]) errors.push(`${name}: no walking spot in ENTRY (actions.js)`);
   if (name !== 'home' && !act.extra && !html.includes(`data-act="${name}"`)) errors.push(`${name}: no button in index.html`);
 }
-for (const [, name] of html.matchAll(/data-act="([^"]+)"/g)) {
+for (const [, name] of html.matchAll(/data-act="([\w-]+)"/g)) {
   if (!ctx.ACT[name]) errors.push(`button "${name}" has no activity in ACT (actions.js)`);
 }
 for (const [name, pose] of Object.entries(ctx.POSES)) {

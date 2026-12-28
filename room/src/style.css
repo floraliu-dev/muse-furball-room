@@ -71,3 +71,4 @@
   .choice.swatch i:last-child{border-radius:0 14px 14px 0}
   .ctl:focus-visible,.pill:focus-visible,.choice:focus-visible{outline:3px solid #4a7a9e;outline-offset:2px}
   .ctl span:last-child{max-width:92px;text-align:center;overflow-wrap:anywhere}
+  .dark .ctl span:last-child,.dark .now-playing{color:#f6e9d8}

@@ -87,7 +87,12 @@ ctx.t = translator(ctx.style.language);
 translatePage(ctx);
 ctx.style.warnings.forEach((w) => console.warn(`[style] ${w}`));
 if (ctx.style.name) document.title = ctx.style.name;
-if (ctx.style.colors.background) document.body.style.background = ctx.style.colors.background;
+if (ctx.style.colors.background) {
+  const bg = ctx.style.colors.background, [r, g, b] = [1, 3, 5].map((i) => parseInt(bg.slice(i, i + 2), 16));
+  document.body.style.background = bg;
+  // light words on a dark page
+  document.body.classList.toggle('dark', 0.299 * r + 0.587 * g + 0.114 * b < 140);
+}
 
 // Installer order matches the original single-file page exactly.
 installRenderer(ctx);
