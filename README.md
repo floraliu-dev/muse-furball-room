@@ -13,16 +13,15 @@
 
 ### 做一間你自己的
 
-把這段話傳給你的 Muse：
+把這個連結貼給你的 Muse，它問你要不要做房間時，回答「好」就可以：
 
 ```text
-請照這個 GitHub 專案的 MUSE.md，幫我做一間毛球小房間，所在地和風格依你對我的了解來決定：
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
 Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
 
-只貼連結也可以，Muse 會先問你要不要打造房間。它也可能提醒你檔案來自網路，這是正常的安全確認。這個房間是一個在瀏覽器裡打開的網頁，不會讀你的檔案，也不會要你登入。GitHub 只會統計檔案的下載次數，不會顯示是誰下載的。
+Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個房間是一個在瀏覽器裡打開的網頁，不會讀你的檔案，也不會要你登入。GitHub 只會統計檔案的下載次數，不會顯示是誰下載的。
 
 每個人的房間都可以不一樣：
 
@@ -111,16 +110,15 @@ A long-haired furball that lives in its own 3D room, where it walks, cooks, read
 
 ### Get your own
 
-Send this to your Muse:
+Paste this link to your Muse, and say yes when it asks whether to make your room:
 
 ```text
-Follow MUSE.md in this GitHub repository and make me a furball room. Choose the place and style from what you know about me:
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
 Muse builds the room as a new Space, picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
 
-The link alone works too: Muse asks whether to make you a room. It may also point out that the files come from the internet, which is a normal safety question. The room is a web page that opens in your browser. It does not read your files or ask you to sign in. GitHub counts downloads as a number and does not show who made them.
+Muse may also point out that the files come from the internet, which is a normal safety question. The room is a web page that opens in your browser. It does not read your files or ask you to sign in. GitHub counts downloads as a number and does not show who made them.
 
 Every room can be different:
 
