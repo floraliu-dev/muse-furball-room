@@ -53,7 +53,7 @@ https://github.com/floraliu-dev/muse-furball-room
 
 ### 更新到最新版
 
-已經有房間了？**把同一個連結再貼給你的 Muse 一次**，它會幫你更新，格局、家具和配色都會保留：
+已經有房間了？**把同一個連結再貼給你的 Muse 一次**，它會幫你更新，你的設定和自己改過的地方（包括換過的角色）都會保留；新功能跟你的設定衝突時，以你的為準：
 
 ```text
 https://github.com/floraliu-dev/muse-furball-room
@@ -177,7 +177,7 @@ If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://g
 
 ### Getting the newest version
 
-Already have a room? **Paste the same link to your Muse once more.** It brings your room up to date and keeps your floor plan, furniture and colours:
+Already have a room? **Paste the same link to your Muse once more.** It brings your room up to date and keeps your settings and your own changes, a different character included. Where something new does not go together with yours, yours stays:
 
 ```text
 https://github.com/floraliu-dev/muse-furball-room

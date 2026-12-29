@@ -393,6 +393,8 @@ ctx.onMaoModel=function onMaoModel(gltf,texture){
   }
   ctx.buildBook();ctx.buildSpoon();ctx.buildEyelids();ctx.buildBlanket();
   ctx.maoLoaded=true;
+    /* for a room's own changes, see #my-changes in index.html */
+    setTimeout(function(){window.dispatchEvent(new CustomEvent('furball-room-ready',{detail:ctx}));},0);
   window.__maoqiu={root:ctx.maoRoot,bones:ctx.bones,furLayers:ctx.furLayers,
     scale:ctx.MAO_S,WALK_T:ctx.WALK_T,WALK_VMAX:ctx.WALK_VMAX,tex:window.__texInfo||null};
   document.getElementById('loading').classList.add('hide');

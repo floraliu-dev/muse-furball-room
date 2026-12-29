@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="furball-room-version" content="20261229-0715">
+<meta name="furball-room-version" content="20261229-0718">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
@@ -92501,6 +92501,9 @@ void main() {
       ctx2.buildEyelids();
       ctx2.buildBlanket();
       ctx2.maoLoaded = true;
+      setTimeout(function() {
+        window.dispatchEvent(new CustomEvent("furball-room-ready", { detail: ctx2 }));
+      }, 0);
       window.__maoqiu = {
         root: ctx2.maoRoot,
         bones: ctx2.bones,
@@ -94955,5 +94958,10 @@ void main() {
   installPanel(ctx, mine.open);
 })();
 </script>
+<!-- Changes made for one room only. They stay when the room is updated.
+     The script can wait for the room like this:
+     addEventListener('furball-room-ready', (e) => { const ctx = e.detail; }); -->
+<style id="my-style"></style>
+<script id="my-changes"></script>
 </body>
 </html>

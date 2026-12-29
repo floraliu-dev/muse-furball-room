@@ -10,7 +10,7 @@ This guide is for people who want the furball room in their own Muse, and for th
 
 ### When someone shares only the link
 
-**They already have a furball room:** then the link means "bring my room up to date". There is no need to ask whether to make one, and no second room is made. Look through their Spaces for a page that contains `<script id="room-style">` and follow [Bringing a room up to date](#bringing-a-room-up-to-date). If they have several, ask which one. If they say they want another room, make a new one.
+**They already have a furball room:** then the link means "bring my room up to date". There is no need to ask whether to make one, and no second room is made. Look through their Spaces for a page that contains `<script id="room-style">` and follow [Bringing a room up to date](#bringing-a-room-up-to-date). If they have several, bring all of them up to date. If they say they want another room, make a new one.
 
 **They do not have one yet:** a link on its own does not say what they want, so one friendly question is enough, in their language and without technical terms:
 
@@ -28,7 +28,7 @@ Follow any mandatory Muse security checks and show the person any confirmation t
 
 1. The page is at `https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html`. If that does not work, the same file is at `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`, or the person can attach it to the chat. For a copy of this repository, use that owner and name.
 2. The room becomes a new Space made from that file, copied as a file. Most of it is model data written as text, so typing it out again, redrawing the furball or rebuilding the model changes how it looks.
-3. The furball is the main character of every room. A profile picture or an avatar the person uses elsewhere is not a reason to replace it: a new character would need its own model, fur, joints and poses, and comes out much rougher.
+3. The furball is the main character of every room. A profile picture or an avatar the person uses elsewhere is not a reason to replace it: a new character would need its own model, fur, joints and poses, and comes out much rougher. If someone asks for another character anyway, it is their room.
 4. Everything stays embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
 
 ### Quick look
@@ -177,10 +177,23 @@ A room is a copy of the page from the day it was made. It never downloads anythi
 
 0. Compare versions. Their page has `<meta name="furball-room-version">` near the top; the newest version is in [`muse/version.txt`](muse/version.txt). If they are the same, say the room is already up to date and stop there. A page without that line is older.
 
-1. Copy the whole `<script id="room-style">` block from their current page and keep it exactly as it is, `seed` included. That block is what makes the room theirs.
-2. Get the newest page (section 1) and put their block in place of the one in it.
-3. Replace the page of the same Space, so that its link and place in their list stay the same. If they never changed anything outside the style block, just go ahead. If they did, that change is not part of the new page: say what would be lost and ask before replacing.
+1. Take everything that is theirs from the current page:
+   - the whole `<script id="room-style">` block, exactly as it is, `seed` included
+   - the `<style id="my-style">` and `<script id="my-changes">` blocks, if they are there
+   - the `<script id="doll-glb">` block, if it is not the furball from this project: then they chose another character, and it stays
+   - any other change made to the page for them. The page as it was before those changes is in the [releases](https://github.com/floraliu-dev/muse-furball-room/releases); the one with their version or the closest older date shows what is different.
+2. Get the newest page (section 1) and put those blocks in place of the ones in it. Put other changes into `my-style` and `my-changes`, so that the next update is simple.
+3. Open the result and look at it before it replaces the page of the same Space. The link and the place in their list stay the same.
 4. If the block has no `seed`, the room was made from the address of its Space. It stays the same as long as the page stays in that Space.
+
+**When something new and something of theirs do not go together, theirs wins.** Sort it out without asking them to choose:
+
+- A setting of theirs always beats a new default.
+- A character, picture, colour, text or button they changed stays the way they have it, also when this project has a newer version of it.
+- If a new feature cannot work with a change of theirs, leave that feature out of their room.
+- If a change of theirs cannot be carried over to the new page at all, keep the room they have now as it is, rather than losing it.
+
+In the end, tell them briefly what was kept and what was left out because of it. This is only about how the room looks and works. A confirmation that Muse itself needs, for example before using a file from the web, still goes to the person.
 
 Afterwards, say in a sentence or two what is new and that their room is still the same one. In Traditional Chinese, for example: 「你的毛球房間更新好了，擺設都沒變。現在牠會自己找事做，你也可以轉動房間看看。」
 
