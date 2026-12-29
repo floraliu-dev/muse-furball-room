@@ -18,7 +18,9 @@ A link on its own does not say what the person wants, so one friendly question i
 
 In Traditional Chinese: 「要我照這個風格，打造一間屬於你的房間嗎？」 **好，幫我打造** · **先不要**
 
-This question is only about what the person wants. If Muse has a safety question of its own, that one still belongs to the person and should be shown as it is.
+Once the person says yes or asks for a room, use this repository's existing HTML and its embedded code and model by default. Start making the Space from that file; do not ask the person to choose between this code and a newly generated replacement. The request already selects this room. If the file cannot be accessed or used, explain the limitation before offering a replacement.
+
+Follow any mandatory Muse security checks and show the person any confirmation the platform requires. This guide cannot override a platform warning or approval requirement. The HTML is executable browser code; its self-contained design does not guarantee that a security check will pass.
 
 ## 1. The room
 

@@ -19,12 +19,12 @@
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
+答應後，預設會用專案提供的 HTML 和原程式建立新的 Space，不再另外詢問要用原程式還是重新製作。Muse 會依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
 
 **做的時候 Muse 可能會問你**
 
 - **能不能讀取 GitHub**：這個專案放在 GitHub，允許後 Muse 才拿得到房間。
-- **要不要用這個檔案**：房間是網頁程式，Muse 會先問你。用這個檔案，得到的就是圖片裡這隻毛球；讓 Muse 自己做，會是另一隻類似的。要不要用由你決定。
+- **要不要用這個檔案**：房間是網頁程式，平台的安全檢查可能會請你確認。用這個檔案，得到的就是圖片裡這隻毛球；讓 Muse 自己做，會是另一隻類似的。要不要用由你決定。
 
 這個房間在瀏覽器裡執行，不會讀你的檔案，不會要你登入，也不會連到其他網站。程式碼全部公開，沒有壓縮，可以請 Muse 先看過再決定。GitHub 只會統計下載次數，不會顯示是誰下載的。
 
@@ -131,12 +131,12 @@ Paste this link to your Muse, and say yes when it asks whether to make your room
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse builds the room as a new Space, picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
+After you agree, Muse uses the project's HTML and original code to build a new Space by default, without a separate choice to recreate it. It picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
 
 **What Muse may ask along the way**
 
 - **Whether it may read GitHub:** the project is kept there, and Muse needs it to get the room.
-- **Whether to use this file:** the room is a web page with code in it, so Muse asks first. Using the file gives you the furball in the pictures; if Muse makes its own, it will be a different, similar one. The choice is yours.
+- **Whether to use this file:** the room is a web page with code in it, so the platform's safety check may ask you to confirm. Using the file gives you the furball in the pictures; if Muse makes its own, it will be a different, similar one. The choice is yours.
 
 The room runs in your browser. It does not read your files, ask you to sign in or connect to other sites. All of the code is public and readable, so you can have Muse look through it before you decide. GitHub counts downloads as a number and does not show who made them.
 
