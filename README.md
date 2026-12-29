@@ -1,8 +1,8 @@
 # Muse Furball Room · Muse 毛球小房間
 
-[![Different homes, the loft, activities, turning the room, day to night](docs/demo.webp)](docs/demo.mp4)
+[![Different homes, the loft, activities, turning the room, day to night](docs/demo.webp)](https://cdn.jsdelivr.net/gh/floraliu-dev/muse-furball-room@2ab003f818ffe3e79d529bfea7b2242faedf8968/docs/demo.mp4)
 
-**[▶ 看完整影片，有聲音（52 秒）· Watch the film with sound (52 seconds)](docs/demo.mp4)** · [高畫質下載 · high-quality download](docs/demo-1440p.mp4?raw=true)
+**[▶ 看完整影片，有聲音（52 秒）· Watch the film with sound (52 seconds)](https://cdn.jsdelivr.net/gh/floraliu-dev/muse-furball-room@2ab003f818ffe3e79d529bfea7b2242faedf8968/docs/demo.mp4)** · [高畫質下載 · high-quality download](docs/demo-1440p.mp4?raw=true)
 
 **已經有房間了？** 再貼一次連結，Muse 會先看有沒有新版本，有的話給你一個選項：**好，幫我更新** · **先不要**。你的擺設和自己改過的地方都會保留。
 
