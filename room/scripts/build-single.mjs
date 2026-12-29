@@ -13,12 +13,13 @@ const out = process.argv[2] || `${root}dist-single/muse-furball-room.html`;
 const { output } = await build({
   root, base: './', logLevel: 'warn',
   build: { write: false, assetsInlineLimit: 1e8, chunkSizeWarningLimit: 1e5, cssCodeSplit: false,
+    minify: false, // readable, so that people and their assistants can see what the page does
     // plain script, because a Muse Space does not run type="module"
     rollupOptions: { output: { format: 'iife' } } },
 });
 const js = output.find((f) => f.type === 'chunk').code;
 const css = output.find((f) => f.fileName.endsWith('.css')).source;
-const doll = await readFile(`${root}public/assets/maoqiu-3d.glb`, 'base64');
+const doll = await readFile(`${root}public/assets/maoqiu-3d.glb`, 'base64').then((t) => t.replace(/.{1,120}/g, '$&\n')); // short lines, easier to open and copy
 
 let html = await readFile(`${root}index.html`, 'utf8');
 const swap = (find, put) => {
@@ -27,7 +28,7 @@ const swap = (find, put) => {
 };
 swap('</head>', `<style>${css}</style>\n</head>`);
 swap('<script type="module" src="/src/main.js"></script>',
-  `<script id="doll-glb" type="text/plain">${doll}</script>\n` +
+  `<!-- the 3D doll (room/public/assets/maoqiu-3d.glb) as text, data only -->\n<script id="doll-glb" type="text/plain">${doll}</script>\n` +
   `<script>${js.replaceAll('</script', '<\\/script')}</script>`);
 
 await mkdir(new URL('.', `file:///${out.replaceAll('\\', '/')}`), { recursive: true });

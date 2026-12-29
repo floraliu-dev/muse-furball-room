@@ -130,7 +130,7 @@ export function readStyle(text, propNames) {
     else out.arrange[PIECE_NAMES[k]] = v;
   }
   // fill in what was not set, from the seed
-  out.seed = typeof raw.seed === 'string' && raw.seed.trim() ? raw.seed.trim() : ownSeed();
+  out.seed = typeof raw.seed === 'string' && raw.seed.trim() && raw.seed.trim() !== 'visitor' ? raw.seed.trim() : ownSeed(raw.seed && String(raw.seed).trim() === 'visitor');
   const look = out.seed === 'original' ? { colors: {}, props: [], layout: 'classic', routine: 'usual' } : lookFor(out.seed, propNames);
   out.asked.floor = !!out.colors.floor;
   if (!Object.keys(out.colors).length) out.colors = look.colors;

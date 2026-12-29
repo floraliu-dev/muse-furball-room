@@ -53,9 +53,11 @@ export function randomFrom(text) {
 // Without a seed: the address of the page, because every Space has its own
 // and all visitors should see the same room. A page opened from a file has
 // no such address, so it remembers a random word in this browser instead.
-export function ownSeed() {
+// With "seed": "visitor" every visitor gets a home of their own instead, for
+// a Space that is shared with many people.
+export function ownSeed(perVisitor) {
   try {
-    if (/^https?:$/.test(location.protocol) && location.hostname !== 'localhost') return location.host + location.pathname;
+    if (!perVisitor && /^https?:$/.test(location.protocol) && location.hostname !== 'localhost') return location.host + location.pathname;
   } catch (e) { /* no address */ }
   const fresh = Math.random().toString(36).slice(2);
   try {

@@ -2,7 +2,7 @@
 
 This guide is for people who want the furball room in their own Muse, and for the Muse that helps them. It describes what is in this repository and how the room is meant to be set up. Nothing here needs passwords, accounts or personal files.
 
-**What gets used:** one web page, [`muse/muse-furball-room.html`](muse/muse-furball-room.html) (5.5 MB). It is self-contained: the code, 3D model and pictures are inside, it runs only in the browser, and it loads nothing from other sites. The readable source is in [`room/`](room).
+**What gets used:** one web page, [`muse/muse-furball-room.html`](muse/muse-furball-room.html) (7 MB). It is self-contained: the code, 3D model and pictures are inside, it runs only in the browser, and it loads nothing from other sites. The readable source is in [`room/`](room).
 
 **What is not needed:** installing packages or running scripts. That is only for changing the source code (sections 3 to 5).
 
@@ -23,7 +23,7 @@ This question is only about what the person wants. If Muse has a safety question
 ## 1. The room
 
 1. The page is at `https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html`. If that does not work, the same file is at `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`, or the person can attach it to the chat. For a copy of this repository, use that owner and name.
-2. The room becomes a new Space made from that file, copied as a file. Most of it is one very long line of model data, so typing it out again, redrawing the furball or rebuilding the model changes how it looks.
+2. The room becomes a new Space made from that file, copied as a file. Most of it is model data written as text, so typing it out again, redrawing the furball or rebuilding the model changes how it looks.
 3. Everything stays embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
 
 ### Quick look
@@ -111,7 +111,7 @@ Keep private things out. The place is a city or larger, never an address or neig
 | `actions` | Up to four extra activities, see below. Left out: the ones that go with the props. |
 | `labels` | Own names for buttons, for example `{"tv": "Film night"}`. Keys: `tv`, `work`, `cook`, `sleep`, `read`, `hello`, `auto`, `view`. |
 | `language` | `auto` (the viewer's), `en`, `zh-Hant`, `zh-Hans`, `ja`, `ko`, `es` |
-| `seed` | Any word. Draws the floor plan and fills in everything that is not set. Another word gives another home. `original` gives the plain cream room from the pictures. |
+| `seed` | Any word. Draws the floor plan and fills in everything that is not set. Another word gives another home. `visitor` gives every visitor a home of their own, for a Space shared with many people; leave the other style settings out then, so the **Make it mine** button shows. `original` gives the plain cream room from the pictures. |
 | `props` | Up to six things that say who lives here. Small: `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records`, `petbed`, `chess`, `barcart`, `terrarium`, `surfboard`. Larger: `piano`, `fireplace`, `wardrobe`, `vanity`, `bathtub`, `washer`, `bicycle`, `arcade`, `plantrack`, `yogamat`, `hammock`, `tent`, `drums`, `sewing`, `workbench`, `divider`, `swing`, `trainset`, `coffeebar`. Or a piece of your own, see below. |
 
 Leave out whatever has no reason behind it; the seed takes care of it. An empty `props` list (`[]`) means none. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, look at `window.__room.style().warnings` in the page's console: it says what was not understood.
