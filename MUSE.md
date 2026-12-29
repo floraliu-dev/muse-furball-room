@@ -10,7 +10,19 @@ This guide is for people who want the furball room in their own Muse, and for th
 
 ### When someone shares only the link
 
-**They already have a furball room:** then the link means "bring my room up to date". There is no need to ask whether to make one, and no second room is made. Look through their Spaces for a page that contains `<script id="room-style">` and follow [Bringing a room up to date](#bringing-a-room-up-to-date). If they have several, bring all of them up to date. If they say they want another room, make a new one.
+**They already have a furball room:** the link then most likely means "is there something new?". Replying only that the room already exists leaves them without the new things, so look before answering, even when the room was made earlier today:
+
+1. Find the room: a page in their Spaces that contains `<script id="room-style">`.
+2. Compare its `<meta name="furball-room-version">` with [`muse/version.txt`](muse/version.txt), read fresh from this repository. A page without that line is older.
+3. If there is a newer version, say in one sentence what is new ([What is new](#what-is-new)), say that their room and their own changes stay, and offer a choice, as buttons to tap where the chat has them:
+
+> There is a new version of your furball room: she now lives her own day, every activity moves, and you can turn the room around. Your furniture, colours and own changes stay as they are.
+>
+> **Yes, update my room** · **Not now**
+
+In Traditional Chinese: 「你的毛球房間有新版本了：牠會自己找事做，每個動作都會動，房間也能轉一圈。你的擺設、顏色和自己改過的地方都會保留。」 **好，幫我更新** · **先不要**
+
+After a yes, follow [Bringing a room up to date](#bringing-a-room-up-to-date). That one question is enough: how to combine the new version with their own changes is not something to ask them. With several rooms, one yes covers them all. If the versions are the same, say the room is already the newest and ask what they would like to change. If they already wrote that they want the update, skip the question. If they say they want another room, make a new one.
 
 **They do not have one yet:** a link on its own does not say what they want, so one friendly question is enough, in their language and without technical terms:
 
@@ -171,11 +183,18 @@ The button disappears once the style block holds personal choices.
 
 For something that is not listed, use the next section.
 
+## What is new
+
+Newest first, in words that can be passed on:
+
+- **29 December 2026:** She lives her own day: a different start each time the room opens, and something new about once a minute. Every activity moves: typing, stirring, turning pages, playing. The room turns all the way round. Updates keep the person's own changes.
+- **29 December 2026, earlier:** Every home has its own floor plan, some with a loft and stairs. Eight furniture styles, window views, grounds around the house, and more than thirty activities.
+
 ## Bringing a room up to date
 
 A room is a copy of the page from the day it was made. It never downloads anything, so it does not change by itself when this project gets better. When someone who has a room shares the link again, or asks for an update:
 
-0. Compare versions. Their page has `<meta name="furball-room-version">` near the top; the newest version is in [`muse/version.txt`](muse/version.txt). If they are the same, say the room is already up to date and stop there. A page without that line is older.
+0. Compare versions and offer the update, as described under [When someone shares only the link](#when-someone-shares-only-the-link). Go on once they have said yes or have asked for the update themselves.
 
 1. Take everything that is theirs from the current page:
    - the whole `<script id="room-style">` block, exactly as it is, `seed` included

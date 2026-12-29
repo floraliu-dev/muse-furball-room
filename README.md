@@ -2,6 +2,10 @@
 
 ![One day in the room: work, cook, TV at dusk, reading, sleep and waking up](docs/demo.webp)
 
+**已經有房間了？** 再貼一次連結，Muse 會先看有沒有新版本，有的話給你一個選項：**好，幫我更新** · **先不要**。你的擺設和自己改過的地方都會保留。
+
+**Already have a room?** Share the link again. Muse compares your room with the [newest version](muse/version.txt) and offers: **Yes, update my room** · **Not now**. Your room and your own changes stay. (For Muse: [how to do this](MUSE.md#when-someone-shares-only-the-link).)
+
 <details name="lang">
 <summary><img src="https://img.shields.io/badge/繁體中文-5b8a5b?style=for-the-badge" alt="繁體中文"></summary>
 
@@ -53,13 +57,13 @@ https://github.com/floraliu-dev/muse-furball-room
 
 ### 更新到最新版
 
-已經有房間了？**把同一個連結再貼給你的 Muse 一次**，它會幫你更新，你的設定和自己改過的地方（包括換過的角色）都會保留；新功能跟你的設定衝突時，以你的為準：
+已經有房間了？**把同一個連結再貼給你的 Muse 一次**，有新版本時選「好，幫我更新」就可以。你的設定和自己改過的地方（包括換過的角色）都會保留；新功能跟你的設定衝突時，以你的為準：
 
 ```text
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-如果 Muse 問你要不要做一間新的，回答「更新我原本那間」就可以。
+如果 Muse 只說你已經有房間了，回它「幫我更新到最新版」就可以。
 
 ### 每個家都不一樣
 
@@ -177,13 +181,13 @@ If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://g
 
 ### Getting the newest version
 
-Already have a room? **Paste the same link to your Muse once more.** It brings your room up to date and keeps your settings and your own changes, a different character included. Where something new does not go together with yours, yours stays:
+Already have a room? **Paste the same link to your Muse once more** and choose "Yes, update my room" when there is a newer version. It keeps your settings and your own changes, a different character included. Where something new does not go together with yours, yours stays:
 
 ```text
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-If Muse asks whether to make a new one, answer "update the one I have".
+If Muse only says that you already have a room, answer "update it to the newest version".
 
 ### No two homes are alike
 
