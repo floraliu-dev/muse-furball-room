@@ -4,6 +4,7 @@
 // To add one: write a function that builds it at the origin, facing +z,
 // no wider than 0.7, and it can be used by name straight away.
 
+import { paper } from './use.js';
 import { PIECES, PIECE_SIZES } from './pieces.js';
 
 const SPOTS = [ // x, z, turn
@@ -29,26 +30,26 @@ export const PROPS = {
     ctx.box(g, 0.045, 1.4, 0.045, ctx.M.woodDark, 0, 0.7, -0.17).rotation.x = 0.22;
     ctx.box(g, 0.66, 0.05, 0.12, ctx.M.wood, 0, 0.6, 0.05);
     ctx.box(g, 0.62, 0.62, 0.04, ctx.M.white, 0, 0.94, 0.05);
-    const art = ctx.canvasTex(256, 256, (c, w, h) => {
-      c.fillStyle = '#fdf6e8'; c.fillRect(0, 0, w, h);
+    const art = paper(ctx, 256, (c) => {
       [['#e8a56b', 80, 90, 44], ['#7fa9bd', 160, 110, 58], ['#a9bf9b', 110, 175, 50], ['#e3bf62', 195, 190, 26]]
         .forEach(([col, x, y, r]) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); });
     });
     const m = new ctx.THREE.Mesh(new ctx.THREE.PlaneGeometry(0.56, 0.56),
-      new ctx.THREE.MeshStandardMaterial({ map: art, roughness: 0.95 }));
+      new ctx.THREE.MeshStandardMaterial({ map: art.tex, roughness: 0.95 }));
+    g.userData.parts = art;
     m.position.set(0, 0.94, 0.075); g.add(m);
   },
   telescope(ctx, g) {
     const tube = ctx.std(0xf4f1ea, 0.4);
     for (let i = 0; i < 3; i++) {
-      const a = i / 3 * Math.PI * 2, leg = ctx.cyl(g, 0.02, 0.025, 0.95, ctx.M.woodDark, Math.sin(a) * 0.15, 0.45, Math.cos(a) * 0.15);
-      leg.rotation.set(-Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3);
+      const a = i / 3 * Math.PI * 2, leg = ctx.cyl(g, 0.02, 0.025, 1.4, ctx.M.woodDark, Math.sin(a + Math.PI) * 0.15, 0.68, Math.cos(a + Math.PI) * 0.15);
+      leg.rotation.set(Math.cos(a) * 0.21, 0, -Math.sin(a) * 0.21);
     }
-    const t = new ctx.THREE.Group(); t.position.set(0, 1.0, 0); t.rotation.x = 1.05; g.add(t);
+    const t = new ctx.THREE.Group(); t.position.set(0, 1.42, -0.02); t.rotation.x = -1.05; g.add(t); g.userData.parts = { tube: t }; // she looks in from the front, it looks up and away
     ctx.cyl(t, 0.09, 0.075, 0.62, tube, 0, 0.06, 0);
     ctx.cyl(t, 0.105, 0.105, 0.08, ctx.M.darkMetal, 0, 0.36, 0);
     ctx.cyl(t, 0.035, 0.035, 0.14, ctx.M.darkMetal, 0, -0.3, 0);
-    ctx.sph(g, 0.07, ctx.M.darkMetal, 0, 0.92, 0);
+    ctx.sph(g, 0.07, ctx.M.darkMetal, 0, 1.36, 0);
   },
   globe(ctx, g) {
     ctx.cyl(g, 0.2, 0.26, 0.05, ctx.M.woodDark, 0, 0.03, 0);
@@ -60,7 +61,7 @@ export const PROPS = {
     });
     const ball = ctx.sph(g, 0.27, new ctx.THREE.MeshStandardMaterial({ map, roughness: 0.5 }), 0, 0.84, 0);
     ball.rotation.set(0, 0.6, 0.4);
-    g.userData.alive = (t, near, dt) => { ball.rotation.y += dt * (0.12 + near * 1.6 * Math.max(0, Math.sin(t * 0.9))); };
+    g.userData.alive = (t, near, dt) => { ball.rotation.y += dt * (near && g.userData.spin !== undefined ? g.userData.spin : 0.12); };
     const ring = new ctx.THREE.Mesh(new ctx.THREE.TorusGeometry(0.31, 0.015, 8, 40), ctx.M.woodDark);
     ring.position.set(0, 0.84, 0); ring.rotation.z = 0.4; g.add(ring);
   },
@@ -99,10 +100,11 @@ export const PROPS = {
       const a = i / 3 * Math.PI * 2, leg = ctx.cyl(g, 0.018, 0.022, 1.0, ctx.M.darkMetal, Math.sin(a) * 0.15, 0.48, Math.cos(a) * 0.15);
       leg.rotation.set(-Math.cos(a) * 0.28, 0, Math.sin(a) * 0.28);
     }
-    ctx.box(g, 0.34, 0.22, 0.16, ctx.M.black, 0, 1.1, 0);
-    ctx.box(g, 0.12, 0.06, 0.1, ctx.M.black, 0, 1.24, 0);
-    ctx.cyl(g, 0.08, 0.085, 0.16, ctx.M.darkMetal, 0, 1.1, 0.15).rotation.x = Math.PI / 2;
-    ctx.cyl(g, 0.06, 0.06, 0.02, ctx.std(0x8fb5cc, 0.15), 0, 1.1, 0.235).rotation.x = Math.PI / 2;
+    const top = new ctx.THREE.Group(); g.add(top); g.userData.parts = { top };
+    ctx.box(top, 0.34, 0.22, 0.16, ctx.M.black, 0, 1.1, 0);
+    ctx.box(top, 0.12, 0.06, 0.1, ctx.M.black, 0, 1.24, 0);
+    ctx.cyl(top, 0.08, 0.085, 0.16, ctx.M.darkMetal, 0, 1.1, 0.15).rotation.x = Math.PI / 2;
+    ctx.cyl(top, 0.06, 0.06, 0.02, ctx.std(0x8fb5cc, 0.15), 0, 1.1, 0.235).rotation.x = Math.PI / 2;
   },
   records(ctx, g) {
     ctx.box(g, 0.68, 0.5, 0.42, ctx.M.wood, 0, 0.27, 0);
@@ -114,8 +116,9 @@ export const PROPS = {
     ctx.cyl(g, 0.16, 0.16, 0.02, ctx.M.black, -0.06, 0.63, 0, 36);
     const label = ctx.cyl(g, 0.055, 0.055, 0.024, ctx.std(0xe8893a, 0.7), -0.06, 0.632, 0);
     ctx.box(label, 0.2, 0.002, 0.012, ctx.std(0x55555c, 0.3), 0, 0.013, 0); // a glint, so the turning shows
-    g.userData.alive = (t, near, dt) => { label.rotation.y -= dt * (0.6 + near * 2.9); };
-    ctx.box(g, 0.02, 0.02, 0.22, ctx.M.metal, 0.17, 0.65, 0.02).rotation.y = 0.35;
+    g.userData.alive = (t, near, dt) => { label.rotation.y -= dt * (near && g.userData.spin !== undefined ? g.userData.spin : 0.6); };
+    const arm = new ctx.THREE.Group(); arm.position.set(0.2, 0.65, -0.09); arm.rotation.y = 0.35; g.add(arm); g.userData.parts = { arm };
+    ctx.box(arm, 0.02, 0.02, 0.22, ctx.M.metal, 0, 0, 0.11); ctx.sph(arm, 0.02, ctx.M.metal, 0, 0, 0);
   },
 };
 

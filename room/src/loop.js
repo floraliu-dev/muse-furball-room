@@ -17,7 +17,7 @@ try{
     ctx.phaseParam==='day'?12:ctx.phaseParam==='dusk'?18:ctx.phaseParam==='evening'?20.5:0);
 }catch(e){}
 /* after ?phase= is read, so the label is right from the start */
-ctx.tickClock();setInterval(ctx.tickClock,5000);
+ctx.tickClock();setInterval(ctx.tickClock,1000);
 setTimeout(function(){
   ctx.showBubble(ctx.activity==='sleep'?'Fast asleep, good night':ctx.greetLines[ctx.greetIdx%ctx.greetLines.length]);
   ctx.greetIdx++;
@@ -271,7 +271,7 @@ ctx.frame=function frame(now){
   var ph2=ctx.cachedPhase;
   var target={sun:ph2.sun,hemi:ph2.hemi,fill:ph2.fill,
     lamp:ctx.cachedLamp?Math.max(ph2.lamp,0.8):0.04,bulb:ctx.cachedLamp?ph2.bulb:0.12,
-    tv:(ctx.activity==='tv'&&ctx.mode==='idle')?1:0,
+    tv:((ctx.activity==='tv'&&ctx.mode==='idle')||ctx.gaming)?1:0,
     lap:(ctx.activity==='work'&&ctx.mode==='idle')?1:0,
     night:ph2.night,
     p:(ctx.weather==='sunny'||ctx.weather==='cloudy')?0:0.85};
@@ -328,6 +328,7 @@ ctx.frame=function frame(now){
     zs.material.opacity=0.9*Math.sin(p*Math.PI);
   });
 
+  ctx.watchZoomOut();
   ctx.updateCamKey();
   /* page scroll: at panorama zoom a vertical swipe on the room
      scrolls the page as usual; once zoomed in (or in close-up)

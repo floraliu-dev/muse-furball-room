@@ -61,17 +61,17 @@ npm run build:single   # check, then one self-contained HTML file in dist-single
   distance dragging rotates again. Two fingers pinch-zoom and pan at
   the same time; right-drag always pans.
 - **Activity buttons** send the doll to watch TV, work, cook, sleep or
-  read. It walks there on a direct route, stays for two and a half
-  minutes and then goes back to its own life.
-- **Her own day** sends it back to its own life right away. Left alone, the
-  doll picks something new to do about once a minute; what it feels like
-  depends on the time of day.
+  read, or to one of the extra things in its room. Tapping the furniture
+  does the same. Twelve seconds after it got there, counted from your last
+  touch, it goes back to its own life (`MANUAL_HOLD` in `src/actions.js`);
+  there is no button for that. Left alone, the doll picks something new to
+  do about once a minute; what it feels like depends on the time of day.
 - **Turn buttons** (or dragging) turn the room all the way round. Walls in
   the way disappear.
 - **Close-up** moves the camera to the doll (cooking gets a side view
-  so you can see its face, paw, spoon and pot); **Back to panorama**
-  returns. Panning during a close-up pauses camera follow until you
-  change activity or go back to panorama.
+  so you can see its face, paw, spoon and pot). It is not a switch: zooming
+  out by hand or **Reset view** ends it, and pressing it again brings the
+  camera back to the doll.
 - **Music & sound** toggles the generated music and sound effects;
   the slider sets volume. Browsers require a first tap/click before
   audio can start.
@@ -113,6 +113,7 @@ the viewer's own time unless another `timezone` is set. The weather is a fixed s
 | `src/character.js` | The doll: GLB loading and texture handling, procedural skeleton and skin weights, props (book, spoon, blanket, steam). |
 | `src/fur.js` | Shell-textured long-fur layers that share the doll's skeleton. |
 | `src/collision.js` | Measures the furniture meshes and keeps a map of the distance to the nearest one, for each floor. |
+| `src/use.js` | How it uses each extra thing: where it stands or sits, and where its paws go, moment by moment. Also the tools it holds. |
 | `src/navigation.js` | A* routes on that map: through the middle of gaps, pulled straight, corners rounded and checked again, and up and down the stairs. Moves activities along with their seats. |
 | `src/actions.js` | Activity definitions, poses, walk/pose state machine, getting into and out of bed, activity locking. |
 | `src/ui.js` | Buttons, close-up/panorama camera moves, tap-to-go furniture picking. |
@@ -194,6 +195,12 @@ changes:
 6. **Props & sound (optional)** — show/hide props in the pose-blend
    code in `src/loop.js`; add any effect in `scheduleSfx` in
    `src/audio.js` (the background music stays the one fixed track).
+
+The extra activities take a shorter way: a line in `ACTIONS`
+(`src/extras.js`) and, under the same name, a use in `src/use.js`. A use says
+where the feet go, measured from the piece, and aims the paws at points on it,
+so it works wherever the piece stands. `window.__room` and `ctx.pawMiss` show
+how far a paw is from its point.
 
 ## Sound
 

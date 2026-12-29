@@ -74,7 +74,7 @@ Muse 會依你們之前的對話決定所在地和風格，用這個專案的原
 
 #### 2.5 三十多種動作
 
-五個基本動作（看電視、工作、煮飯、睡覺、看書）每間房間都有，另外還有 32 種，每間最多加四種。下面是其中十六種：
+五個基本動作（看電視、工作、煮飯、睡覺、看書）每間房間都有，另外還有 32 種，每間最多加四種。牠會走到或坐到東西前面，手真的放在上面：按琴鍵、轉唱片、下棋、倒咖啡。下面是其中十六種：
 
 | 工作 | 煮飯 | 看書 | 看電視 |
 |:---:|:---:|:---:|:---:|
@@ -97,8 +97,8 @@ Muse 會依你們之前的對話決定所在地和風格，用這個專案的原
 | 轉動房間 | 拖曳畫面，或按左右兩個轉動按鈕，可以轉一整圈 |
 | 放大縮小 | 滾輪或兩指縮放 |
 | 請牠做一件事 | 按房間下方的動作按鈕，或直接點家具 |
-| 近看牠 | 「靠近看」，再按一次回到全景 |
-| 讓牠自己過日子 | 「讓她自由活動」 |
+| 近看牠 | 「靠近看」。用兩指縮小，或按「重設視角」，就會離開 |
+| 讓牠自己過日子 | 什麼都不用按。放著大約 12 秒，牠就會自己去做別的事 |
 | 打招呼 | 「打招呼」 |
 | 音樂和音效 | 先點一下畫面，再用「音樂與音效」開關和音量調整 |
 | 不靠 Muse 自己設計 | 「打造成我的」，點幾下喜歡的東西（房間還沒有個人設定時才會出現） |
@@ -261,7 +261,7 @@ It is doing something different each time you open the room. Left alone, it find
 
 #### 2.5 More than thirty activities
 
-Every room has the five basic ones (watch TV, work, cook, sleep, read). There are 32 more, up to four per room. Sixteen examples:
+Every room has the five basic ones (watch TV, work, cook, sleep, read). There are 32 more, up to four per room. It goes right up to each thing and puts its paws on it: pressing piano keys, turning a record, moving a chess piece, pouring coffee. Sixteen examples:
 
 | Work | Cook | Read | Watch TV |
 |:---:|:---:|:---:|:---:|
@@ -284,8 +284,8 @@ Also: paint, explore the globe, feed the fish, take photos, play records, fix th
 | turn the room | Drag it, or use the two turn buttons, all the way round |
 | zoom | Scroll or pinch |
 | ask for an activity | Press a button under the room, or tap the furniture |
-| see it up close | **Close-up**; press again for the whole room |
-| let it live its own life | **Her own day** |
+| see it up close | **Close-up**. Pinch to zoom out, or press **Reset view**, to leave it |
+| let it live its own life | Nothing to press. About 12 seconds after your last touch it goes on by itself |
 | say hello | **Say hello** |
 | hear music and sounds | Tap the page once, then use **Music & sound** and the volume slider |
 | design it without Muse | **Make it mine**, then pick a few things you like (shown while the room has no personal settings) |

@@ -71,9 +71,14 @@ ctx.greetLines=['Let us get things done together','The room is tidy. What first?
     'One step at a time, you are doing well',
     'Rest when you are tired, I am right here','Greens in the kitchen — noodles today?'];
 ctx.greetIdx=(Math.random()*ctx.greetLines.length)|0;
-/* manualAct: the user picked an activity -- she stays with it for MANUAL_HOLD
-   after getting there, then goes back to doing her own things. */
-ctx.MANUAL_HOLD=150000;ctx.manualUntil=Infinity;
+/* manualAct: the user picked an activity. Once she is at it and nobody has
+   touched the room for MANUAL_HOLD, she goes back to doing her own things;
+   there is no button for that. */
+ctx.MANUAL_HOLD=12000;
+ctx.stillHere=function stillHere(){
+  if(ctx.manualUntil!==Infinity)ctx.manualUntil=Math.max(ctx.manualUntil,performance.now()+ctx.MANUAL_HOLD);
+};
+ctx.manualUntil=Infinity;
 ctx.autoMode=true,ctx.lampManual=null,ctx.manualAct=null;
 /* fixed weather from the style settings (the page never fetches live weather);
    sunny when nothing is set */
@@ -87,9 +92,6 @@ ctx.markButtons=function markButtons(){
     btns[i].classList.toggle('active',btns[i].getAttribute('data-act')===cur);
 
   document.body.setAttribute('data-activity',cur);
-  var ab=document.getElementById('btnAuto');
-  if(ab){ab.classList.toggle('on',!!ctx.autoMode);
-    ab.setAttribute('aria-pressed',ctx.autoMode?'true':'false');}
 };
 ctx.ease=function ease(k){return k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;};
 ctx.normAng=function normAng(a){
@@ -274,9 +276,6 @@ ctx.resumeAuto=function resumeAuto(){
   if(ctx.mode==='idle')ctx.liveOn();
   else{ctx.lifeAct=ctx.targetAct||ctx.lifeAct;ctx.lifeUntil=ctx.targetAct?Infinity:0;}
 };
-document.getElementById('btnAuto').addEventListener('click',function(){
-  ctx.AudioEngine.unlock();ctx.resumeAuto();
-});
 ctx.greet=function greet(){
   ctx.AudioEngine.unlock();
   ctx.greetUntil=performance.now()+1600;

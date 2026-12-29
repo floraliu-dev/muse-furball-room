@@ -16,11 +16,11 @@ This guide is for people who want the furball room in their own Muse, and for th
 2. Compare its `<meta name="furball-room-version">` with [`muse/version.txt`](muse/version.txt), read fresh from this repository. A page without that line is older.
 3. If there is a newer version, say in one sentence what is new ([What is new](#what-is-new)), say that their room and their own changes stay, and offer a choice, as buttons to tap where the chat has them:
 
-> There is a new version of your furball room: she now lives her own day, every activity moves, and you can turn the room around. Your furniture, colours and own changes stay as they are.
+> There is a new version of your furball room: she now really uses her things, from the record player to the piano, and lives her own day when you leave her be. Your furniture, colours and own changes stay as they are.
 >
 > **Yes, update my room** · **Not now**
 
-In Traditional Chinese: 「你的毛球房間有新版本了：牠會自己找事做，每個動作都會動，房間也能轉一圈。你的擺設、顏色和自己改過的地方都會保留。」 **好，幫我更新** · **先不要**
+In Traditional Chinese: 「你的毛球房間有新版本了：牠現在會真的使用每樣東西，像是轉唱片、彈琴鍵，放著不管也會自己找事做。你的擺設、顏色和自己改過的地方都會保留。」 **好，幫我更新** · **先不要**
 
 After a yes, follow [Bringing a room up to date](#bringing-a-room-up-to-date). That one question is enough: how to combine the new version with their own changes is not something to ask them. With several rooms, one yes covers them all. If the versions are the same, say the room is already the newest and ask what they would like to change. If they already wrote that they want the update, skip the question. If they say they want another room, make a new one.
 
@@ -126,7 +126,7 @@ Keep private things out. The place is a city or larger, never an address or neig
 | `ground` | What the home stands on: `plain`, `garden`, `pond`, `sea`, `sand`, `snow`, `clouds`, `deck` |
 | `routine` | `early`, `usual`, `late`: at which hours the furball feels like cooking, working or sleeping. What it does is its own choice each time, so the start differs from visit to visit. |
 | `actions` | Up to four extra activities, see below. Left out: the ones that go with the props. |
-| `labels` | Own names for buttons, for example `{"tv": "Film night"}`. Keys: `tv`, `work`, `cook`, `sleep`, `read`, `hello`, `auto`, `view`. |
+| `labels` | Own names for buttons, for example `{"tv": "Film night"}`. Keys: `tv`, `work`, `cook`, `sleep`, `read`, `hello`, `view`. |
 | `language` | `auto` (the viewer's), `en`, `zh-Hant`, `zh-Hans`, `ja`, `ko`, `es` |
 | `seed` | Any word. Draws the floor plan and fills in everything that is not set. Another word gives another home. `visitor` gives every visitor a home of their own, for a Space shared with many people; leave the other style settings out then, so the **Make it mine** button shows. `original` gives the plain cream room from the pictures. |
 | `props` | Up to six things that say who lives here. Small: `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records`, `petbed`, `chess`, `barcart`, `terrarium`, `surfboard`. Larger: `piano`, `fireplace`, `wardrobe`, `vanity`, `bathtub`, `washer`, `bicycle`, `arcade`, `plantrack`, `yogamat`, `hammock`, `tent`, `drums`, `sewing`, `workbench`, `divider`, `swing`, `trainset`, `coffeebar`. Or a piece of your own, see below. |
@@ -163,7 +163,7 @@ Everyone gets the five basic activities. Extra ones are where a room really beco
 | `label` | Name on the button, up to 24 characters |
 | `at` | `center`, `window`, `plants`, `sofa`, `armchair`, `desk`, or any prop in the room |
 | `arms` | `rest`, `together`, `forward`, `up`, `out`, `onehand`, `sing` |
-| `move` | `still`, `sway`, `dance`, `spin`, `strum`, `paint`, `pour`, `pet`, `peer`, `stretch`, `nod`, `knit`, `wave`, `lift`, `tap`, `drum`, `hammer`, `think` |
+| `move` | (for an action of your own; the ready-made ones have their own motion, see `room/src/use.js`) `still`, `sway`, `dance`, `spin`, `strum`, `paint`, `pour`, `pet`, `peer`, `stretch`, `nod`, `knit`, `wave`, `lift`, `tap`, `drum`, `hammer`, `think` |
 | `hold` | `guitar`, `yarn`, `gamepad`, `cup`, `flower`, `ball`, `brush`, `microphone`, `dumbbells`, `wateringcan`, `book`, or leave it out |
 | `sit` | `true` to sit on the floor |
 | `use` | Start from a ready-made one and change parts of it |
@@ -187,7 +187,8 @@ For something that is not listed, use the next section.
 
 Newest first, in words that can be passed on:
 
-- **29 December 2026:** She lives her own day: a different start each time the room opens, and something new about once a minute. Every activity moves: typing, stirring, turning pages, playing. The room turns all the way round. The activity buttons stand in even rows. Updates keep the person's own changes.
+- **29 December 2026, evening:** All 32 extra activities are new: she goes right up to each thing, or sits down at it, and really uses it. She drops the needle and turns the record, presses piano keys, moves a chess piece, feeds the fish, pours coffee. Twelve seconds after the last touch she goes back to her own day, with no button needed. The close-up ends by itself when the person zooms out.
+- **29 December 2026, afternoon:** She lives her own day: a different start each time the room opens, and something new about once a minute. Every activity moves: typing, stirring, turning pages, playing. The room turns all the way round. The activity buttons stand in even rows. Updates keep the person's own changes.
 - **29 December 2026, earlier:** Every home has its own floor plan, some with a loft and stairs. Eight furniture styles, window views, grounds around the house, and more than thirty activities.
 
 ## Bringing a room up to date

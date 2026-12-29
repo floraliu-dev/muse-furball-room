@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="furball-room-version" content="20261229-0808">
+<meta name="furball-room-version" content="20261229-1449">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
@@ -133,7 +133,6 @@
   <div class="sub-controls">
     <button class="pill sound-start" id="btnSoundStart" type="button">Music &amp; sound</button>
     <button class="pill" id="btnGreet" type="button">Say hello</button>
-    <button class="pill on" id="btnAuto" type="button" aria-pressed="true">Her own day</button>
     <label class="vol-wrap">Volume<input id="volRange" type="range" min="0" max="100" value="90" aria-label="Volume"></label>
     <button class="pill" id="btnView" type="button">Reset view</button>
     <button class="pill" id="btnFocus" type="button">Close-up</button>
@@ -58073,7 +58072,7 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
       function addShape(shape) {
         const placeholder = [];
         const curveSegments = options.curveSegments !== void 0 ? options.curveSegments : 12;
-        const steps = options.steps !== void 0 ? options.steps : 1;
+        const steps2 = options.steps !== void 0 ? options.steps : 1;
         const depth = options.depth !== void 0 ? options.depth : 1;
         let bevelEnabled = options.bevelEnabled !== void 0 ? options.bevelEnabled : true;
         let bevelThickness = options.bevelThickness !== void 0 ? options.bevelThickness : 0.2;
@@ -58085,11 +58084,11 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
         let extrudePts, extrudeByPath = false;
         let splineTube, binormal, normal, position2;
         if (extrudePath) {
-          extrudePts = extrudePath.getSpacedPoints(steps);
+          extrudePts = extrudePath.getSpacedPoints(steps2);
           extrudeByPath = true;
           bevelEnabled = false;
           const isClosed = extrudePath.isCatmullRomCurve3 ? extrudePath.closed : false;
-          splineTube = extrudePath.computeFrenetFrames(steps, isClosed);
+          splineTube = extrudePath.computeFrenetFrames(steps2, isClosed);
           binormal = new Vector3();
           normal = new Vector3();
           position2 = new Vector3();
@@ -58263,11 +58262,11 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
             v(position2.x, position2.y, position2.z);
           }
         }
-        for (let s2 = 1; s2 <= steps; s2++) {
+        for (let s2 = 1; s2 <= steps2; s2++) {
           for (let i = 0; i < vlen; i++) {
             const vert = bevelEnabled ? scalePt2(vertices[i], verticesMovements[i], bs) : vertices[i];
             if (!extrudeByPath) {
-              v(vert.x, vert.y, depth / steps * s2);
+              v(vert.x, vert.y, depth / steps2 * s2);
             } else {
               normal.copy(splineTube.normals[s2]).multiplyScalar(vert.x);
               binormal.copy(splineTube.binormals[s2]).multiplyScalar(vert.y);
@@ -58292,7 +58291,7 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
               if (!extrudeByPath) {
                 v(vert.x, vert.y, depth + z);
               } else {
-                v(vert.x, vert.y + extrudePts[steps - 1].y, extrudePts[steps - 1].x + z);
+                v(vert.x, vert.y + extrudePts[steps2 - 1].y, extrudePts[steps2 - 1].x + z);
               }
             }
           }
@@ -58308,7 +58307,7 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
               const face = faces[i];
               f3(face[2] + offset, face[1] + offset, face[0] + offset);
             }
-            layer = steps + bevelSegments * 2;
+            layer = steps2 + bevelSegments * 2;
             offset = vlen * layer;
             for (let i = 0; i < flen; i++) {
               const face = faces[i];
@@ -58321,7 +58320,7 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
             }
             for (let i = 0; i < flen; i++) {
               const face = faces[i];
-              f3(face[0] + vlen * steps, face[1] + vlen * steps, face[2] + vlen * steps);
+              f3(face[0] + vlen * steps2, face[1] + vlen * steps2, face[2] + vlen * steps2);
             }
           }
           scope.addGroup(start, verticesArray.length / 3 - start, 0);
@@ -58344,7 +58343,7 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
             const j = i;
             let k = i - 1;
             if (k < 0) k = contour2.length - 1;
-            for (let s2 = 0, sl = steps + bevelSegments * 2; s2 < sl; s2++) {
+            for (let s2 = 0, sl = steps2 + bevelSegments * 2; s2 < sl; s2++) {
               const slen1 = vlen * s2;
               const slen2 = vlen * (s2 + 1);
               const a = layeroffset + j + slen1, b = layeroffset + k + slen1, c = layeroffset + k + slen2, d = layeroffset + j + slen2;
@@ -66248,8 +66247,8 @@ MscNzIJIpGG5Q2MHJHTPy84xwcmvRrW8tb6BbmyuI54m6PGwYH8RXhl5pF5DDEl5bzW7qASkiFG6Z6Gq
         currentWeight = weight;
       } else {
         currentWeight += weight;
-        const mix = weight / currentWeight;
-        this._mixBufferRegion(buffer, offset, 0, mix, stride);
+        const mix2 = weight / currentWeight;
+        this._mixBufferRegion(buffer, offset, 0, mix2, stride);
       }
       this.cumulativeWeight = currentWeight;
     }
@@ -86360,9 +86359,7 @@ void main() {
     "Reset view": ["重設視角", "重置视角", "視点を戻す", "시점 초기화", "Restablecer vista"],
     "Turn the room left": ["把房間往左轉", "把房间往左转", "部屋を左に回す", "방을 왼쪽으로 돌리기", "Girar la habitación a la izquierda"],
     "Turn the room right": ["把房間往右轉", "把房间往右转", "部屋を右に回す", "방을 오른쪽으로 돌리기", "Girar la habitación a la derecha"],
-    "Her own day": ["讓她自由活動", "让她自由活动", "自由にすごす", "자유롭게 지내기", "Que haga lo suyo"],
     "Close-up": ["靠近看", "靠近看", "近くで見る", "가까이 보기", "De cerca"],
-    "Back to panorama": ["看全景", "看全景", "全体を見る", "전체 보기", "Ver todo"],
     "Tidying the room…": ["正在整理房間…", "正在整理房间…", "お部屋を準備中…", "방을 정리하는 중…", "Ordenando la habitación…"],
     "Background music": ["背景音樂", "背景音乐", "BGM", "배경 음악", "Música de fondo"],
     Daytime: ["白天", "白天", "昼", "낮", "Día"],
@@ -86479,20 +86476,20 @@ void main() {
       }
     }
   }
-  const { sin, cos, PI: PI$3, max, min, abs, floor } = Math;
-  const smooth = (x) => {
-    const k = max(0, min(1, x));
+  const { sin: sin$1, cos: cos$1, PI: PI$4, max: max$1, min: min$1, abs: abs$2, floor: floor$1 } = Math;
+  const smooth$1 = (x) => {
+    const k = max$1(0, min$1(1, x));
     return k * k * (3 - 2 * k);
   };
   const noise = (n) => {
-    const v = sin(n * 127.1 + 11.7) * 43758.5453;
-    return v - floor(v);
+    const v = sin$1(n * 127.1 + 11.7) * 43758.5453;
+    return v - floor$1(v);
   };
   function moment(t, every, len, id, chance = 0.8) {
-    const round = floor(t / every), r = noise(round * 7.3 + id * 31.7);
+    const round = floor$1(t / every), r = noise(round * 7.3 + id * 31.7);
     if (noise(round * 3.1 + id * 17.9) > chance) return 0;
     const x = (t - round * every - r * (every - len)) / len;
-    return x <= 0 || x >= 1 ? 0 : smooth(x * 4) * smooth((1 - x) * 4);
+    return x <= 0 || x >= 1 ? 0 : smooth$1(x * 4) * smooth$1((1 - x) * 4);
   }
   function installLively(ctx2) {
     const { THREE: THREE2 } = ctx2, k = { tv: 0, work: 0, cook: 0, read: 0, sleep: 0, home: 0 };
@@ -86538,12 +86535,12 @@ void main() {
           g.fillStyle = c;
           g.beginPath();
           g.moveTo(0, h);
-          for (let x = 0; x <= w; x += 12) g.lineTo(x, h * y + sin((x + t * v) * 0.022) * 16);
+          for (let x = 0; x <= w; x += 12) g.lineTo(x, h * y + sin$1((x + t * v) * 0.022) * 16);
           g.lineTo(w, h);
           g.fill();
         });
         [["#e56b6b", 0.3], ["#e8a53a", 0.62]].forEach(([c, x], i) => {
-          const X = w * x + sin(t * 0.5 + i) * 22, Y = h * 0.42 + sin(t * 0.8 + i * 2) * 14;
+          const X = w * x + sin$1(t * 0.5 + i) * 22, Y = h * 0.42 + sin$1(t * 0.8 + i * 2) * 14;
           ball(g, X, Y, 24, c);
           g.fillStyle = "#7a5236";
           g.fillRect(X - 6, Y + 32, 12, 9);
@@ -86554,14 +86551,14 @@ void main() {
         g.fillRect(0, 0, w, h);
         g.fillStyle = "rgba(255,255,255,.09)";
         for (let i = 0; i < 6; i++) g.fillRect(((i * 2 * w / 10 - t * 16) % (w * 1.2) + w * 1.2) % (w * 1.2) - w * 0.1, 0, w / 10, h);
-        const bx = w * (0.5 + 0.34 * sin(t * 0.9)), by = h * (0.55 + 0.22 * sin(t * 1.7));
+        const bx = w * (0.5 + 0.34 * sin$1(t * 0.9)), by = h * (0.55 + 0.22 * sin$1(t * 1.7));
         for (let i = 0; i < 8; i++) {
-          const x = w * (0.12 + i * 0.11) + (bx - w / 2) * 0.35 + sin(t * 2 + i * 2) * 14, y = h * (0.3 + i * 37 % 50 / 100) + cos(t * 1.7 + i) * 10;
+          const x = w * (0.12 + i * 0.11) + (bx - w / 2) * 0.35 + sin$1(t * 2 + i * 2) * 14, y = h * (0.3 + i * 37 % 50 / 100) + cos$1(t * 1.7 + i) * 10;
           ball(g, x, y - 15, 6, "#f1cfa8");
           g.fillStyle = i % 2 ? "#d9534a" : "#f4f1e8";
           g.fillRect(x - 7, y - 9, 14, 17);
         }
-        ball(g, bx, by - abs(sin(t * 3.4)) * 22, 7, "#fff");
+        ball(g, bx, by - abs$2(sin$1(t * 3.4)) * 22, 7, "#fff");
       },
       (g, w, h, t) => {
         const s2 = g.createLinearGradient(0, 0, 0, h);
@@ -86570,14 +86567,14 @@ void main() {
         g.fillStyle = s2;
         g.fillRect(0, 0, w, h);
         for (let i = 0; i < 7; i++) {
-          const d = i % 2 ? 1 : -1, x = ((t * (16 + i * 5) * d + i * 90) % (w + 80) + w + 80) % (w + 80) - 40, y = h * (0.18 + i * 0.1) + sin(t * 1.6 + i) * 7;
+          const d = i % 2 ? 1 : -1, x = ((t * (16 + i * 5) * d + i * 90) % (w + 80) + w + 80) % (w + 80) - 40, y = h * (0.18 + i * 0.1) + sin$1(t * 1.6 + i) * 7;
           g.fillStyle = ["#ffb35c", "#ff7f6b", "#ffe07a"][i % 3];
           g.beginPath();
           g.ellipse(x, y, 17, 9, 0, 0, 7);
           g.fill();
           g.beginPath();
           g.moveTo(x - d * 14, y);
-          g.lineTo(x - d * 27, y - 9 + sin(t * 9 + i) * 3);
+          g.lineTo(x - d * 27, y - 9 + sin$1(t * 9 + i) * 3);
           g.lineTo(x - d * 27, y + 9);
           g.fill();
           ball(g, x + d * 9, y - 2, 2, "#23323c");
@@ -86585,17 +86582,52 @@ void main() {
         g.fillStyle = "rgba(255,255,255,.5)";
         for (let i = 0; i < 9; i++) {
           g.beginPath();
-          g.arc(w * (0.08 + i * 0.11) + sin(t + i) * 5, h - (t * 26 + i * 47) % (h + 20), 3 + i % 3, 0, 7);
+          g.arc(w * (0.08 + i * 0.11) + sin$1(t + i) * 5, h - (t * 26 + i * 47) % (h + 20), 3 + i % 3, 0, 7);
           g.fill();
         }
         g.fillStyle = "#e7d3a0";
         g.fillRect(0, h * 0.92, w, h);
       }
     ];
-    const first = floor(Math.random() * films.length);
+    const first = floor$1(Math.random() * films.length);
+    const race = (g, w, h, t) => {
+      g.fillStyle = "#8fd3ee";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "#7cc27a";
+      g.fillRect(0, h * 0.42, w, h);
+      const x = sin$1(t * 2.1) * sin$1(t * 0.8);
+      for (let i = 0; i < 26; i++) {
+        const u = i / 26, y = h * (0.42 + 0.58 * u * u), c = w / 2 + (1 - u) ** 2 * 120 * sin$1(t * 0.6) - x * 60 * u, r = 10 + 190 * u * u, on = floor$1(u * u * 9 - t * 7) % 2;
+        g.fillStyle = on ? "#6d7078" : "#777b84";
+        g.fillRect(c - r, y, r * 2, h * 0.06);
+        g.fillStyle = on ? "#fff" : "#e56b6b";
+        g.fillRect(c - r - 5 * u - 2, y, 6 * u + 2, h * 0.06);
+        g.fillRect(c + r, y, 6 * u + 2, h * 0.06);
+      }
+      [0, 1, 2].forEach((i) => {
+        const u = (t * 0.45 + i / 3) % 1, y = h * (0.42 + 0.5 * u * u);
+        ball(g, w / 2 + (1 - u) ** 2 * 120 * sin$1(t * 0.6) + (i - 1) * 150 * u * u, y - 20 * u, 3 + 12 * u, "#ffd84d");
+      });
+      const k2 = w / 2 + x * 70;
+      g.save();
+      g.translate(k2, h * 0.85);
+      g.rotate(x * 0.16);
+      g.fillStyle = "#23323c";
+      g.fillRect(-34, 4, 16, 20);
+      g.fillRect(18, 4, 16, 20);
+      g.fillStyle = "#e8893a";
+      g.fillRect(-26, -8, 52, 24);
+      ball(g, 0, -20, 14, "#e6cfa4");
+      g.restore();
+    };
     const tv = screen(384, 216, ctx2.tvScreenMat, 14, (g, w, h, t) => {
+      if (ctx2.gaming) {
+        g.globalAlpha = 1;
+        race(g, w, h, t);
+        return;
+      }
       g.globalAlpha = 1;
-      films[(first + floor(t / 24)) % films.length](g, w, h, t);
+      films[(first + floor$1(t / 24)) % films.length](g, w, h, t);
       const cut2 = t % 24 / 0.5;
       if (cut2 < 1 && t > 1) {
         g.fillStyle = `rgba(20,24,29,${1 - cut2})`;
@@ -86607,13 +86639,13 @@ void main() {
       g.fillRect(0, 0, w, h);
       g.fillStyle = "#e8893a";
       g.fillRect(0, 0, w, 22);
-      const chars = t * 9, per = 26, line2 = floor(chars / per), top = max(0, line2 - 6);
+      const chars = t * 9, per = 26, line2 = floor$1(chars / per), top = max$1(0, line2 - 6);
       for (let i = top; i <= line2; i++) {
-        const y = 38 + (i - top) * 19, n = i < line2 ? 14 + floor(noise(i) * 12) : chars % per * (14 + floor(noise(i) * 12)) / per;
+        const y = 38 + (i - top) * 19, n = i < line2 ? 14 + floor$1(noise(i) * 12) : chars % per * (14 + floor$1(noise(i) * 12)) / per;
         g.fillStyle = i % 7 === 3 ? "#4a7a9e" : "rgba(91,64,48,.72)";
         let x = 16;
         for (let c = 0; c < n; c += 4) {
-          const l = min(4, n - c) * 7;
+          const l = min$1(4, n - c) * 7;
           g.fillRect(x, y, l, 8);
           x += l + 5;
         }
@@ -86652,40 +86684,40 @@ void main() {
     });
     ctx2.animateLively = (dt, t) => {
       const b = ctx2.bones, calm = ctx2.reduced ? 0.45 : 1;
-      for (const n of Object.keys(k)) k[n] += ((ctx2.mode === "idle" && ctx2.activity === n ? calm : 0) - k[n]) * min(1, dt * 3);
+      for (const n of Object.keys(k)) k[n] += ((ctx2.mode === "idle" && ctx2.activity === n ? calm : 0) - k[n]) * min$1(1, dt * 3);
       const add = (bone, axis, v) => {
         b[bone].rotation[axis] += v;
       };
       if (k.work > 0.01) {
-        const pause = moment(t, 7, 1.7, 1), up = moment(t, 23, 3.4, 2, 0.7), stretch = moment(t, 41, 4, 3, 0.7), type = k.work * (1 - max(pause, up, stretch));
-        const tap = (o) => max(0, sin(t * 11 + o)) * (0.55 + 0.45 * sin(t * 2.7 + o * 2));
+        const pause = moment(t, 7, 1.7, 1), up = moment(t, 23, 3.4, 2, 0.7), stretch = moment(t, 41, 4, 3, 0.7), type = k.work * (1 - max$1(pause, up, stretch));
+        const tap = (o) => max$1(0, sin$1(t * 11 + o)) * (0.55 + 0.45 * sin$1(t * 2.7 + o * 2));
         add("armL", "x", -0.2 * type * tap(0));
-        add("armR", "x", -0.2 * type * tap(PI$3 * 0.9));
-        add("armL", "z", 0.07 * type * sin(t * 2.1));
-        add("armR", "z", 0.07 * type * sin(t * 2.1 + 1));
-        add("head", "y", k.work * (0.16 * sin(t * 1.3) * (1 - up) + 0.42 * up * sin(t * 0.9)));
-        add("head", "x", k.work * (0.05 * sin(t * 5.5) * (1 - pause) + 0.09 * pause - 0.26 * max(up, stretch)));
+        add("armR", "x", -0.2 * type * tap(PI$4 * 0.9));
+        add("armL", "z", 0.07 * type * sin$1(t * 2.1));
+        add("armR", "z", 0.07 * type * sin$1(t * 2.1 + 1));
+        add("head", "y", k.work * (0.16 * sin$1(t * 1.3) * (1 - up) + 0.42 * up * sin$1(t * 0.9)));
+        add("head", "x", k.work * (0.05 * sin$1(t * 5.5) * (1 - pause) + 0.09 * pause - 0.26 * max$1(up, stretch)));
         add("head", "z", 0.13 * k.work * pause);
         add("armL", "x", -1.5 * k.work * stretch);
         add("armR", "x", -1.5 * k.work * stretch);
-        add("body", "x", k.work * (-0.13 * stretch + 0.018 * sin(t * 2.7)));
+        add("body", "x", k.work * (-0.13 * stretch + 0.018 * sin$1(t * 2.7)));
         lap(t);
       }
       if (k.cook > 0.01) {
         const season = moment(t, 11, 2.8, 4), smell = moment(t, 17, 2.4, 5);
-        add("body", "z", 0.045 * k.cook * sin(t * 2.6));
-        add("body", "x", 0.03 * k.cook * cos(t * 2.6) + 0.07 * k.cook * smell);
-        add("armL", "x", 0.1 * k.cook * sin(t * 2.6));
-        add("armL", "z", -0.1 * k.cook * cos(t * 2.6));
-        add("armR", "x", k.cook * season * (-1.15 + 0.16 * sin(t * 15)));
+        add("body", "z", 0.045 * k.cook * sin$1(t * 2.6));
+        add("body", "x", 0.03 * k.cook * cos$1(t * 2.6) + 0.07 * k.cook * smell);
+        add("armL", "x", 0.1 * k.cook * sin$1(t * 2.6));
+        add("armL", "z", -0.1 * k.cook * cos$1(t * 2.6));
+        add("armR", "x", k.cook * season * (-1.15 + 0.16 * sin$1(t * 15)));
         add("armR", "z", 0.12 * k.cook * season);
-        add("head", "x", k.cook * (0.05 * sin(t * 2.6 + 1) + 0.1 * smell));
-        add("head", "z", k.cook * (0.09 * sin(t * 1.3) + 0.12 * season));
+        add("head", "x", k.cook * (0.05 * sin$1(t * 2.6 + 1) + 0.1 * smell));
+        add("head", "z", k.cook * (0.09 * sin$1(t * 1.3) + 0.12 * season));
       }
       bubbles.forEach((o) => {
-        const i = o.userData.i, u = t * (0.9 + i * 0.13) + i * 0.37, r = noise(floor(u) + i * 9), a = noise(floor(u) * 3 + i) * PI$3 * 2, f = u - floor(u);
-        o.position.set(cos(a) * 0.17 * r, 0.238 + 0.012 * f, sin(a) * 0.17 * r);
-        o.scale.setScalar(max(1e-3, sin(f * PI$3) * (0.25 + 0.75 * k.cook)));
+        const i = o.userData.i, u = t * (0.9 + i * 0.13) + i * 0.37, r = noise(floor$1(u) + i * 9), a = noise(floor$1(u) * 3 + i) * PI$4 * 2, f = u - floor$1(u);
+        o.position.set(cos$1(a) * 0.17 * r, 0.238 + 0.012 * f, sin$1(a) * 0.17 * r);
+        o.scale.setScalar(max$1(1e-3, sin$1(f * PI$4) * (0.25 + 0.75 * k.cook)));
       });
       const d = ctx2.mode === "idle" && ctx2.ACT[ctx2.activity].extra;
       alive.forEach((a) => a.run(t, d && d.at === a.name ? 1 : 0, dt * calm));
@@ -86693,52 +86725,856 @@ void main() {
         if (!leaf) page();
         if (t > nextTurn && ctx2.mode === "idle") {
           turnAt = t;
-          nextTurn = t + 5 + noise(floor(t)) * 5;
+          nextTurn = t + 5 + noise(floor$1(t)) * 5;
         }
-        const f = (t - turnAt) / 1.1, on = f > 0 && f < 1, s2 = smooth(f), hand = on ? sin(f * PI$3) : 0, laugh = moment(t, 19, 1.8, 6, 0.7), nod = moment(t, 13, 2.2, 7);
+        const f = (t - turnAt) / 1.1, on = f > 0 && f < 1, s2 = smooth$1(f), hand = on ? sin$1(f * PI$4) : 0, laugh = moment(t, 19, 1.8, 6, 0.7), nod = moment(t, 13, 2.2, 7);
         leaf.visible = on;
-        leaf.rotation.y = PI$3 - 0.25 - (PI$3 - 0.5) * s2;
-        leaf.scale.x = 1 - 0.3 * sin(s2 * PI$3);
+        leaf.rotation.y = PI$4 - 0.25 - (PI$4 - 0.5) * s2;
+        leaf.scale.x = 1 - 0.3 * sin$1(s2 * PI$4);
         add("armR", "x", -0.22 * k.read * hand);
         add("armR", "z", 0.2 * k.read * hand * (0.4 + s2));
-        add("head", "y", k.read * (0.13 * (1 - 2 * smooth((t - turnAt) % 5 / 5)) + 0.05 * sin(t * 2.2)));
-        add("head", "x", k.read * (0.06 * sin(t * 1.1) + 0.1 * nod * sin(t * 6)));
-        add("head", "z", 0.12 * k.read * sin(t * 0.55));
-        add("body", "z", 0.03 * k.read * sin(t * 0.9));
-        b.body.position.y += 0.014 * k.read * laugh * abs(sin(t * 11));
+        add("head", "y", k.read * (0.13 * (1 - 2 * smooth$1((t - turnAt) % 5 / 5)) + 0.05 * sin$1(t * 2.2)));
+        add("head", "x", k.read * (0.06 * sin$1(t * 1.1) + 0.1 * nod * sin$1(t * 6)));
+        add("head", "z", 0.12 * k.read * sin$1(t * 0.55));
+        add("body", "z", 0.03 * k.read * sin$1(t * 0.9));
+        b.body.position.y += 0.014 * k.read * laugh * abs$2(sin$1(t * 11));
         kick(0.09 * k.read, 1.7);
       }
+      if (k.tv <= 0.01 && ctx2.gaming) tv(t);
       if (k.tv > 0.01) {
         const laugh = moment(t, 12, 2.2, 8), lean = moment(t, 17, 4, 9), cheer = moment(t, 29, 2, 10, 0.7);
-        add("body", "z", k.tv * (0.05 * sin(t * 1.4) + 0.07 * lean));
+        add("body", "z", k.tv * (0.05 * sin$1(t * 1.4) + 0.07 * lean));
         add("body", "x", 0.09 * k.tv * lean);
-        b.body.position.y += 0.02 * k.tv * max(laugh, cheer) * abs(sin(t * 9));
-        add("head", "y", 0.12 * k.tv * sin(t * 0.8));
-        add("head", "z", k.tv * (0.11 * sin(t * 1.4 + 0.6)));
+        b.body.position.y += 0.02 * k.tv * max$1(laugh, cheer) * abs$2(sin$1(t * 9));
+        add("head", "y", 0.12 * k.tv * sin$1(t * 0.8));
+        add("head", "z", k.tv * (0.11 * sin$1(t * 1.4 + 0.6)));
         add("head", "x", -0.1 * k.tv * laugh);
-        add("armL", "x", k.tv * (0.09 * sin(t * 2.8) - 1.5 * cheer));
-        add("armR", "x", k.tv * (0.09 * sin(t * 2.8 + PI$3) - 1.5 * cheer));
+        add("armL", "x", k.tv * (0.09 * sin$1(t * 2.8) - 1.5 * cheer));
+        add("armR", "x", k.tv * (0.09 * sin$1(t * 2.8 + PI$4) - 1.5 * cheer));
         kick(0.16 * k.tv, 2.8);
         tv(t);
       }
       if (k.home > 0.01) {
         const look = moment(t, 6, 2.6, 11), wave = moment(t, 13, 2, 12, 0.6);
-        add("body", "z", 0.045 * k.home * sin(t * 1.9));
-        add("head", "y", 0.5 * k.home * look * (floor(t / 6) % 2 ? 1 : -1));
-        add("head", "z", 0.07 * k.home * sin(t * 1.9 + 0.7));
-        add("armL", "z", 0.1 * k.home * abs(sin(t * 1.9)));
-        add("armR", "z", -0.1 * k.home * abs(sin(t * 1.9)) - k.home * wave * (1.7 + 0.35 * sin(t * 11)));
+        add("body", "z", 0.045 * k.home * sin$1(t * 1.9));
+        add("head", "y", 0.5 * k.home * look * (floor$1(t / 6) % 2 ? 1 : -1));
+        add("head", "z", 0.07 * k.home * sin$1(t * 1.9 + 0.7));
+        add("armL", "z", 0.1 * k.home * abs$2(sin$1(t * 1.9)));
+        add("armR", "z", -0.1 * k.home * abs$2(sin$1(t * 1.9)) - k.home * wave * (1.7 + 0.35 * sin$1(t * 11)));
       }
-      const breath = k.sleep * sin(t * 1.5), roll = moment(t, 21, 3.2, 13);
+      const breath = k.sleep * sin$1(t * 1.5), roll = moment(t, 21, 3.2, 13);
       if (ctx2.blanketGroup) ctx2.blanketGroup.scale.y = 1 + 0.022 * breath;
       if (k.sleep > 0.01) {
-        add("head", "z", k.sleep * (0.03 * sin(t * 1.5) + 0.16 * roll));
+        add("head", "z", k.sleep * (0.03 * sin$1(t * 1.5) + 0.16 * roll));
         add("head", "x", 0.025 * breath);
       }
       function kick(a, v) {
-        b.legL.rotation.x += a * sin(t * v);
-        b.legR.rotation.x += a * sin(t * v + PI$3);
+        b.legL.rotation.x += a * sin$1(t * v);
+        b.legR.rotation.x += a * sin$1(t * v + PI$4);
       }
+    };
+  }
+  const { sin, cos, PI: PI$3, max, min, abs: abs$1, floor } = Math;
+  const smooth = (x) => {
+    const k = max(0, min(1, x));
+    return k * k * (3 - 2 * k);
+  };
+  const mix = (a, b, k) => a + (b - a) * k;
+  const mix3 = (p, q, k) => p.map((v, i) => mix(v, q[i], k));
+  const bump = (x) => x <= 0 || x >= 1 ? 0 : sin(x * PI$3);
+  const steps = (t, list) => {
+    const all = list.reduce((s2, q) => s2 + q[0], 0);
+    let u = t % all, i = 0;
+    while (u > list[i][0]) u -= list[i++][0];
+    const from = list[i][1], to = list[(i + 1) % list.length][1], k = smooth((u - list[i][0] + 0.7) / 0.7);
+    return Array.isArray(from) ? mix3(from, to, k) : mix(from, to, k);
+  };
+  const TOOLS = {
+    brush: { arm: "R", length: 0.24, make(c, g) {
+      c.cyl(g, 0.011, 8e-3, 0.2, c.M.woodDark, 0, -0.08, 0);
+      c.sph(g, 0.018, c.M.sage, 0, -0.2, 0, 0.8, 1.7, 0.8);
+    } },
+    pencil: { arm: "R", length: 0.12, make(c, g) {
+      c.cyl(g, 0.011, 0.011, 0.15, c.std(15906891, 0.6), 0, -0.02, 0);
+      c.cyl(g, 0.011, 2e-3, 0.03, c.M.woodDark, 0, -0.11, 0);
+    } },
+    sticks: { arm: "both", length: 0.25, make(c, g) {
+      c.cyl(g, 0.013, 0.01, 0.3, c.M.woodLight, 0, -0.1, 0);
+      c.sph(g, 0.018, c.M.woodLight, 0, -0.25, 0);
+    } },
+    hammer: { arm: "R", length: 0.17, make(c, g) {
+      c.cyl(g, 0.013, 0.015, 0.2, c.M.wood, 0, -0.07, 0);
+      c.box(g, 0.05, 0.05, 0.13, c.M.darkMetal, 0, -0.17, 0, 0, 8e-3);
+    } },
+    wrench: { arm: "R", length: 0.15, make(c, g) {
+      c.box(g, 0.028, 0.18, 0.014, c.M.metal, 0, -0.06, 0, 0, 5e-3);
+      const r = new c.THREE.Mesh(new c.THREE.TorusGeometry(0.026, 0.011, 8, 20, PI$3 * 1.5), c.M.metal);
+      r.position.set(0, -0.165, 0);
+      r.rotation.z = -PI$3 / 4;
+      g.add(r);
+    } },
+    roast: { arm: "R", length: 0.32, make(c, g) {
+      c.cyl(g, 6e-3, 6e-3, 0.34, c.M.woodDark, 0, -0.13, 0);
+      c.cyl(g, 0.03, 0.03, 0.05, c.std(16774370, 0.9), 0, -0.3, 0);
+    } },
+    dumbbells: { arm: "both", length: 0, make(c, g) {
+      c.cyl(g, 0.014, 0.014, 0.16, c.M.metal, 0, 0, 0).rotation.z = PI$3 / 2;
+      [-0.08, 0.08].forEach((x) => {
+        c.cyl(g, 0.045, 0.045, 0.05, c.M.darkMetal, x, 0, 0).rotation.z = PI$3 / 2;
+      });
+    } },
+    palette: { make(c, g) {
+      c.cyl(g, 0.1, 0.1, 0.012, c.M.woodLight, 0, 0, 0, 26);
+      [15035243, 15909198, 8366525, 11124635].forEach((q, i) => c.sph(g, 0.02, c.std(q, 0.5), cos(i * 1.2) * 0.06, 0.012, sin(i * 1.2) * 0.06, 1, 0.5, 1));
+    } },
+    camera: { make(c, g) {
+      c.box(g, 0.2, 0.13, 0.08, c.M.black, 0, 0, 0, 0, 0.012);
+      c.box(g, 0.07, 0.035, 0.05, c.M.black, 0, 0.08, 0);
+      c.cyl(g, 0.048, 0.052, 0.09, c.M.darkMetal, 0, 0, 0.07).rotation.x = PI$3 / 2;
+      c.cyl(g, 0.036, 0.036, 0.01, c.std(9418188, 0.15), 0, 0, 0.118).rotation.x = PI$3 / 2;
+      const f = c.sph(g, 0.05, c.std(16777215, 0.3, { emissive: 16777215, emissiveIntensity: 2, transparent: true, opacity: 0.9 }), 0, 0.1, 0.05);
+      f.castShadow = false;
+      g.userData.flash = f;
+    } },
+    shaker: { make(c, g) {
+      c.cyl(g, 0.034, 0.034, 0.09, c.std(15239482, 0.5), 0, 0, 0);
+      c.cyl(g, 0.036, 0.036, 0.02, c.M.white, 0, 0.05, 0);
+    } },
+    spray: { make(c, g) {
+      c.cyl(g, 0.03, 0.045, 0.12, c.std(12574950, 0.2), 0, 0, 0);
+      c.box(g, 0.035, 0.03, 0.09, c.M.white, 0, 0.075, 0.02);
+    } },
+    can: { make(c, g) {
+      c.cyl(g, 0.07, 0.08, 0.12, c.M.sage, 0, 0, 0);
+      c.cyl(g, 0.013, 0.02, 0.18, c.M.sage, 0, 0.03, 0.13).rotation.x = 0.95;
+      c.sph(g, 0.028, c.M.sage, 0, 0.085, 0.205, 1, 0.6, 1);
+      const h = new c.THREE.Mesh(new c.THREE.TorusGeometry(0.055, 0.011, 8, 22, PI$3), c.M.sage);
+      h.position.set(0, 0.055, -0.01);
+      h.rotation.y = PI$3 / 2;
+      g.add(h);
+    } },
+    cup: { make(c, g) {
+      c.cyl(g, 0.055, 0.045, 0.1, c.M.ceramic, 0, 0, 0);
+      c.cyl(g, 0.048, 0.048, 8e-3, c.M.woodDark, 0, 0.047, 0);
+    } },
+    jug: { make(c, g) {
+      c.cyl(g, 0.042, 0.055, 0.11, c.M.metal, 0, 0, 0);
+      c.box(g, 0.02, 0.025, 0.035, c.M.metal, 0, 0.045, 0.045);
+      c.cyl(g, 0.036, 0.036, 8e-3, c.M.white, 0, 0.05, 0);
+    } },
+    microphone: { make(c, g) {
+      c.cyl(g, 0.022, 0.017, 0.15, c.M.black, 0, 0, 0);
+      c.sph(g, 0.038, c.M.metal, 0, 0.09, 0);
+    } },
+    gamepad: { make(c, g) {
+      c.box(g, 0.2, 0.05, 0.1, c.M.white, 0, 0, 0, 0, 0.02);
+      [-0.075, 0.075].forEach((x) => c.sph(g, 0.034, c.M.white, x, -4e-3, 0.05));
+      [-0.055, 0.055].forEach((x) => c.cyl(g, 0.015, 0.015, 0.03, c.M.black, x, 0.035, 0));
+      [[0.03, 15035243], [0.08, 5951904]].forEach(([x, q]) => c.sph(g, 0.01, c.std(q, 0.5), x, 0.028, 0.03));
+    } },
+    needleL: { make(c, g) {
+      needle(c, g);
+    } },
+    needleR: { make(c, g) {
+      needle(c, g);
+    } },
+    scarf: { make(c, g) {
+      const s2 = c.box(g, 0.13, 1, 0.022, c.M.sage, 0, -0.5, 0, 0, 8e-3);
+      s2.castShadow = true;
+      [0.25, 0.5, 0.75].forEach((y) => c.box(g, 0.132, 0.05, 0.024, c.M.white, 0, -y, 0));
+    } },
+    yarn: { make(c, g) {
+      c.sph(g, 0.075, c.M.sage, 0, 0, 0);
+      [0, 1, 2].forEach((i) => {
+        const r = new c.THREE.Mesh(new c.THREE.TorusGeometry(0.074, 6e-3, 6, 26), c.M.white);
+        r.rotation.set(i * 1.1, i * 0.8, 0);
+        g.add(r);
+      });
+    } },
+    pad: { make(c, g) {
+      c.box(g, 0.26, 0.014, 0.2, c.M.woodDark, 0, 0, 0, 0, 4e-3);
+      const p = paper(c), m = new c.THREE.Mesh(new c.THREE.PlaneGeometry(0.24, 0.18), new c.THREE.MeshStandardMaterial({ map: p.tex, roughness: 0.95 }));
+      m.rotation.x = -PI$3 / 2;
+      m.position.y = 9e-3;
+      g.add(m);
+      g.userData.mark = p.mark;
+    } }
+  };
+  function needle(c, g) {
+    c.cyl(g, 7e-3, 7e-3, 0.26, c.M.woodDark, 0, 0.08, 0);
+    c.sph(g, 0.014, c.M.woodDark, 0, -0.05, 0);
+  }
+  function paper(ctx2, size = 256, first) {
+    let g;
+    const blank = () => {
+      g.fillStyle = "#fdf6e8";
+      g.fillRect(0, 0, size, size);
+    };
+    const tex = ctx2.canvasTex(size, size, (c) => {
+      g = c;
+      blank();
+      if (first) first(c, size, size);
+    });
+    let last = null, n = 0;
+    return { tex, mark(x, y, color, w, down) {
+      const p = [x * size, (1 - y) * size];
+      if (down && last) {
+        if (++n > 2600) {
+          n = 0;
+          blank();
+        }
+        g.strokeStyle = color;
+        g.lineWidth = w;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(...last);
+        g.lineTo(...p);
+        g.stroke();
+        tex.needsUpdate = true;
+      }
+      last = down ? p : null;
+    } };
+  }
+  const PAINTS = ["#e56b6b", "#f2c14e", "#7fa9bd", "#a9bf9b", "#e8893a"];
+  const USES = {
+    // ---- music ----
+    guitar: { hold: ["guitar"], run(a, t) {
+      a.body(0, 0, 0.05 * sin(t * 1.75));
+      a.head(0.12 + 0.07 * sin(t * 3.5), 0.18 * sin(t * 0.6), 0.09 * sin(t * 1.75));
+      a.leg("R", -0.16 * max(0, sin(t * 3.5)));
+      const beat = sin(t * 7), fret = steps(t * 1.6, [[2, 0.86], [2, 1], [2, 0.92], [2, 1.06]]);
+      a.paw("R", a.tool("guitar"), [-0.04 + 0.03 * beat, 0.42 + 0.16 * beat, 0.14]);
+      a.paw("L", a.tool("guitar"), [0, fret, 0.1]);
+      a.notes(a.me, [0, 1.4, 0.3], 0.6);
+    } },
+    piano: { pos: [0, 0.5], root: 0.255, sit: true, run(a, t) {
+      a.body(0.08 + 0.04 * sin(t * 1.5), 0, 0.07 * sin(t * 1.5));
+      a.head(0.16 + 0.06 * sin(t * 3), 0.16 * sin(t * 0.75), 0.05 * sin(t * 1.5));
+      a.leg("R", 0.12 * max(0, sin(t * 3)));
+      [["L", -1, 0, 0.75], ["R", 1, 1.3, 1]].forEach(([s2, q, o, v]) => {
+        const hit2 = max(0, sin(t * 6 * v + o));
+        a.paw(s2, a.it, [q * 0.32 + 0.2 * sin(t * 0.9 * v + o * 2), 0.86 - 0.08 * hit2, 0.05 - 0.02 * hit2]);
+      });
+      a.notes(a.it, [0, 1.35, 0.1], 0.8);
+    } },
+    drums: { pos: [0, -0.44], turn: 0, root: 0.24, sit: true, hold: ["sticks"], run(a, t) {
+      const p = a.it.userData.parts, bar = floor(t * 1.75 / 4), fill2 = bar % 4 === 3;
+      a.body(0.05 + 0.04 * sin(t * 7), 0.16 * sin(t * 1.75), 0.05 * sin(t * 3.5));
+      a.head(0.08 + 0.1 * sin(t * 7), 0.12 * sin(t * 1.75), 0.08 * sin(t * 3.5));
+      a.leg("R", 0.16 * max(0, sin(t * 7)));
+      const goL = fill2 ? steps(t * 1.7, [[0.8, 0], [0.8, 1]]) : moment(t, 5, 0.9, 61, 1), goR = fill2 ? 1 - steps(t * 1.7, [[0.8, 0], [0.8, 1]]) : floor(t * 1.75) % 4 === 0 ? 1 : 0;
+      const hitL = max(0, sin(t * 7)) ** 2, hitR = max(0, sin(t * 7 + PI$3)) ** 2;
+      a.paw("L", a.it, mix3([0.2, 0.96, 0.17], [0.54, 1.22, 0.22], goL).map((v, i) => i === 1 ? v + 0.26 * hitL : v));
+      a.paw("R", a.it, mix3([-0.2, 0.96, 0.17], [-0.52, 1.08, 0.24], goR).map((v, i) => i === 1 ? v + 0.26 * hitR : v));
+      p.cymbals.forEach((c, i) => {
+        c.rotation.x = (i ? goL : goR) * a.k * 0.16 * sin(t * 26);
+      });
+      p.toms.forEach((c, i) => {
+        c.scale.y = 1 - 0.07 * a.k * (i ? 1 - hitL : 1 - hitR);
+      });
+      a.notes(a.it, [0, 1.6, 0], 0.7);
+    } },
+    records: { pos: [0.02, 0.68], run(a, t) {
+      const u = t % 15, d = a.it.userData, needle2 = bump(u / 2.4), dj = smooth((u - 2.4) / 0.6) * smooth((9 - u) / 0.6), hear = smooth((u - 9) / 0.7) * smooth((15 - u) / 0.7), beat = sin(t * 5.6);
+      const scratch = dj * (abs$1(sin(t * 0.9)) > 0.45 ? 1 : 0.25) * sin(t * 9);
+      a.body(0.1 - 0.06 * hear + 0.02 * beat, 0.08 * dj * sin(t * 1.4), 0.1 * hear * beat);
+      a.head(0.2 - 0.14 * hear + 0.1 * hear * abs$1(beat), 0.12 * sin(t * 0.7), 0.09 * beat * max(hear, dj * 0.6));
+      a.up(0.035 * hear * abs$1(beat));
+      a.leg("R", -0.2 * max(0, beat));
+      const disc2 = [0.03 + 0.05 * scratch, 0.67, 0.09 - 0.03 * scratch], arm = [0.17, 0.7 + 0.05 * needle2, 0.13];
+      a.paw("R", a.it, mix3(mix3(arm, disc2, smooth((u - 2.2) / 0.6)), [0.42 + 0.05 * beat, 1.05 + 0.16 * beat, 0.3], hear));
+      a.paw("L", a.it, mix3([-0.24, 0.66, 0.2], [-0.42 + 0.05 * beat, 1.05 - 0.16 * beat, 0.3], hear));
+      d.spin = dj > 0.5 ? 3.5 + 26 * scratch : 3.5;
+      if (d.parts) {
+        d.parts.arm.rotation.y = 0.35 + 0.35 * needle2;
+        d.parts.arm.position.y = 0.65 + 0.03 * needle2;
+      }
+      a.notes(a.it, [0, 1, 0], max(hear, dj * 0.6));
+    } },
+    sing: { hold: ["microphone"], run(a, t) {
+      const high = moment(t, 9, 3, 62, 1), s2 = sin(t * 1.9);
+      a.body(-0.05 * high, 0.14 * sin(t * 0.95), 0.08 * s2);
+      a.head(-0.16 * high + 0.04 * sin(t * 3.8), 0, 0.1 * s2);
+      a.up(0.02 * abs$1(s2));
+      a.leg("L", -0.14 * max(0, s2));
+      a.leg("R", -0.14 * max(0, -s2));
+      a.put("microphone", [-0.1, 1 + 0.05 * high, 0.56 + 0.02 * s2], [-0.75 - 0.3 * high, 0, 0.15]);
+      a.paw("R", a.tool("microphone"), [0, -0.05, 0]);
+      a.paw("L", a.me, mix3([0.72, 0.75 + 0.1 * s2, 0.3], [0.62, 1.32, 0.25], high));
+      a.notes(a.me, [0, 1.5, 0.35], 0.9);
+    } },
+    dance: { run(a, t) {
+      const b = t * 4.2, u = t % 18, s2 = sin(b), h = abs$1(s2), up = smooth((u - 12) / 0.8) * smooth((18 - u) / 0.8), wide = smooth((u - 6) / 0.8) * smooth((12.4 - u) / 0.8), v = u - 6;
+      a.up(0.05 * h);
+      a.leg("L", -0.55 * max(0, s2));
+      a.leg("R", -0.55 * max(0, -s2));
+      a.head(0.04, 0.12 * s2, 0.1 * sin(b / 2));
+      if (v > 0 && v < 6) a.turn(PI$3 * 2 * (smooth((v - 0.5) / 2.2) + smooth((v - 3.2) / 2.2)));
+      a.body(-0.05 * up, 0.3 * sin(b / 2) * (1 - up) * (1 - wide), 0.1 * s2 * (1 - up) + 0.12 * sin(b / 2) * up);
+      ["L", "R"].forEach((p) => {
+        const q = p === "L" ? 1 : -1;
+        a.paw(p, a.me, mix3(mix3([q * 0.6, 0.95 + q * 0.4 * s2, 0.35], [q * 0.9, 0.95 + q * 0.08 * s2, 0.02], wide), [q * 0.55, 1.4 + 0.1 * h, 0.1], up));
+      });
+      a.notes(a.me, [0, 1.7, 0], 0.8);
+    } },
+    // ---- making things ----
+    easel: { pos: [-0.1, 0.94], hold: ["brush", "palette"], run(a, t) {
+      const n = floor(t / 4.6), u = t % 4.6, dip = 1 - smooth((u - 0.9) / 0.5) * smooth((4.5 - u) / 0.4), look = moment(t, 17, 2.2, 63);
+      const r = (k) => {
+        const v = sin(n * 91.7 + k * 37.1) * 4375.5;
+        return v - floor(v);
+      };
+      const x = mix(-0.17, 0.17, r(1)) + 0.09 * sin(t * (3 + r(3) * 3)), y = 0.94 + mix(-0.16, 0.16, r(2)) + 0.07 * sin(t * 2.3 + r(4) * 6);
+      a.body(0.03 - 0.1 * look, 0.05 * sin(t * 0.9), 0.03 * sin(t * 0.9));
+      a.head(mix(0.08, 0.26, dip) - 0.1 * look, x * 0.5, 0.05 * sin(t * 0.8) + 0.2 * look);
+      a.put("palette", [0.36, 0.72, 0.5], [0.35, 0, -0.1]);
+      a.paw("L", a.tool("palette"), [0.03, -0.03, -0.05]);
+      const on = [x, y, 0.11], off = a.from(a.tool("palette"), [-0.03, 0.04, 0.03], a.it);
+      a.paw("R", a.it, mix3(on, off, dip));
+      const p = a.it.userData.parts;
+      if (p) p.mark((x + 0.28) / 0.56, (y - 0.66) / 0.56, PAINTS[n % PAINTS.length], 11, dip < 0.02 && a.k > 0.9 && !look);
+    } },
+    draw: { hold: ["pencil", "pad"], run(a, t) {
+      const n = floor(t / 3.4), u = t % 3.4, lift = 1 - smooth((u - 0.3) / 0.3) * smooth((3.3 - u) / 0.3), think = moment(t, 12, 2.4, 64), r = (k) => {
+        const v = sin(n * 53.3 + k * 17.7) * 2371.3;
+        return v - floor(v);
+      };
+      const old = (k) => {
+        const v = sin((n - 1) * 53.3 + k * 17.7) * 2371.3;
+        return v - floor(v);
+      }, to = smooth(u / 0.35), g = (k) => mix(old(k), r(k), to), w = 0.02 + 0.03 * g(3), x = mix(-0.07, 0.07, g(1)) + w * cos(t * 5), z = mix(-0.05, 0.05, g(2)) + w * sin(t * 5) * (0.5 + g(4) / 2);
+      a.body(0, 0, 0.02 * sin(t));
+      a.head(0.14 - 0.3 * think, -0.1 + 0.3 * think, 0.06 * sin(t * 0.8) + 0.12 * think);
+      a.put("pad", [0.02, 0.72, 0.62], [0.5, 0, 0]);
+      a.paw("L", a.tool("pad"), [0.12, 0, 0.04]);
+      a.paw("R", a.tool("pad"), [x, 0.015 + 0.05 * lift + 0.12 * think, z]);
+      a.tool("pad").userData.mark(x / 0.24 + 0.5, 0.5 - z / 0.18, n % 3 ? "#5b4030" : PAINTS[n % 5], 5, lift < 0.02 && !think && a.k > 0.9);
+    } },
+    knit: { hold: ["needleL", "needleR", "scarf", "yarn"], run(a, t) {
+      const c = t * 4.4, row = 0.12 + 0.34 * (t % 60 / 60), show = moment(t, 23, 2.6, 65);
+      a.body(0, 0, 0.03 * sin(t * 1.1));
+      a.head(0.16 - 0.1 * show, 0.05 * sin(t * 0.7), 0.05 * sin(t * 1.1));
+      const y = 0.72 + 0.22 * show;
+      a.put("needleL", [0.09, y + 0.015 * sin(c), 0.6], [0.25, 0, 0.85 + 0.14 * sin(c)]);
+      a.put("needleR", [-0.09, y + 0.02 * sin(c + 1.6), 0.6 + 0.02 * cos(c)], [0.25, 0, -0.85 - 0.22 * sin(c + 1.6)]);
+      a.put("scarf", [0, y + 0.03, 0.62], [0.12, 0, 0.03 * sin(t * 2)]);
+      a.tool("scarf").scale.y = row;
+      a.put("yarn", [-0.62, 0.32, 0.34], [t * 0.7, 0, t * 0.4]);
+      a.paw("L", a.tool("needleL"), [0, -0.03, 0]);
+      a.paw("R", a.tool("needleR"), [0, -0.03, 0]);
+    } },
+    sewing: { pos: [-0.12, 0.69], root: 0.18, sit: true, seat: "stool", run(a, t) {
+      const p = a.it.userData.parts, go = 1 - moment(t, 8, 2, 66), f = t * 0.35 % 1;
+      a.body(0.12, 0, 0.02 * sin(t * 1.3));
+      a.head(0.2 - 0.06 * (1 - go), 0.1 * sin(t * 0.6), 0.06 * sin(t * 0.9));
+      const z = mix(0.17, f < 0.72 ? mix(0.2, 0.08, smooth(f / 0.72)) : mix(0.08, 0.2, smooth((f - 0.72) / 0.28)), go), up = go * 0.05 * bump((f - 0.72) / 0.28);
+      a.paw("L", a.it, [-0.34, 0.77 + up, z]);
+      a.paw("R", a.it, [0, 0.77 + up, z]);
+      a.leg("R", 0.1 * go * sin(t * 9));
+      if (p) {
+        p.needle.position.y = 0.88 + 0.03 * a.k * go * sin(t * 34);
+        p.cloth.position.z = 0.08 + 0.05 * a.k * (z - 0.14);
+        p.wheel.rotation.x = t * 9 * go;
+      }
+    } },
+    workbench: { pos: [0.12, 0.78], hold: ["hammer"], run(a, t) {
+      const u = t * 1.4 % 1, look = moment(t, 7, 2, 67, 1), up = (1 - look) * (u < 0.7 ? smooth(u / 0.7) : 1 - ((u - 0.7) / 0.3) ** 2);
+      a.body(0.08 - 0.05 * up + 0.12 * look, 0, 0.02 * up);
+      a.head(0.2 + 0.06 * look, -0.08 + 0.1 * look * sin(t * 2), 0.16 * look);
+      a.paw("L", a.it, [0.03, 0.93, 0.14]);
+      a.paw("R", a.it, mix3([0.27, 0.95 + 0.42 * up, 0.1 + 0.12 * up], [0.5, 0.92, 0.3], look));
+      const p = a.it.userData.parts;
+      if (p) p.nail.position.y = 0.95 - 0.03 * (t * 0.18 % 1) * a.k;
+      a.puff("chips", a.it, 5, a.ctx.M.woodLight, 0.014, (w, i) => {
+        const v = u > 0.97 || u < 0.4 ? (u + 0.03) % 1 : 1;
+        return [0.25 + cos(i * 1.3) * v * 0.3, 0.95 + 0.3 * v - 0.9 * v * v, 0.08 + sin(i * 1.3 + 1) * v * 0.25, (1 - look) * (v < 0.45 ? 1 : 0)];
+      });
+    } },
+    bicycle: { pos: [-0.08, 0.72], root: -0.2, sit: true, hold: ["wrench"], run(a, t) {
+      const p = a.it.userData.parts, test = moment(t, 9, 3.4, 68, 1), w = 0.5 + 0.5 * sin(t * 2.6);
+      a.body(0.14, 0, 0.05 * sin(t * 2.6) * (1 - test));
+      a.head(0.1, 0.22 * test - 0.08, 0.14 * test);
+      a.paw("R", a.it, [0.06 + 0.12 * w, 0.42 - 0.1 * w, 0.09]);
+      a.paw("L", a.it, mix3([-0.34, 0.45, 0.1], [-0.42 - 0.12 * sin(t * 6), 0.6 + 0.06 * cos(t * 6), 0.08], test));
+      if (p) {
+        p.v = mix(p.v || 0, test > 0.4 ? 9 : 0, min(1, a.dt * 1.2));
+        p.wheels.forEach((o, i) => {
+          o.rotation.z -= p.v * a.dt * (i ? 0 : 1);
+        });
+      }
+    } },
+    chess: { pos: [0, 0.79], root: 0.18, sit: true, seat: "stool", run(a, t) {
+      const p = a.it.userData.parts, spots = [[0.12, 0.2], [0.12, 0.04], [0.04, -0.04], [0.2, 0.04]], n = floor(t / 8), u = t % 8, from = spots[n % 4], to = spots[(n + 1) % 4];
+      const go = smooth((u - 3.6) / 0.6), move = smooth((u - 4.4) / 1), back = smooth((u - 5.8) / 0.6), lift = 0.12 * bump((u - 4.3) / 1.2), x = mix(from[0], to[0], move), z = mix(from[1], to[1], move);
+      const chin = a.from(a.me, [-0.17, 1 + 0.015 * sin(t * 5), 0.53], a.it);
+      a.body(0.1 + 0.1 * go * (1 - back), 0, 0.02 * sin(t));
+      a.head(0.2, 0.12 * sin(t * 0.9) * (1 - go), 0.12 * (1 - go) + 0.02);
+      a.paw("R", a.it, mix3(chin, [x, 0.79 + lift + 0.06 * (1 - go), z + 0.02], go * (1 - back)));
+      a.paw("L", a.it, [-0.3, 0.69, 0.33]);
+      if (p) p.piece.position.set(x, lift * (go > 0.9 ? 1 : 0), z);
+    } },
+    trainset: { pos: [0, 0.74], root: -0.2, sit: true, run(a, t) {
+      const p = a.it.userData.parts, c = p ? p.cars[0].position : { x: 0, z: 0.28 }, near = smooth((c.z - 0.02) / 0.12), peek = moment(t, 10, 2.4, 69);
+      a.body(0.12 + 0.05 * peek, 0.16 * c.x, 0);
+      a.head(0.14, -0.7 * c.x, 0.08 * sin(t * 1.2));
+      a.up(0.02 * moment(t, 7, 1.2, 70) * abs$1(sin(t * 9)));
+      a.paw("R", a.it, mix3([0.34, 0.72, 0.36], [c.x, 0.64, c.z + 0.03], near * smooth((c.x + 0.4) / 0.2)));
+      a.paw("L", a.it, mix3([-0.4, 0.52, 0.4], [c.x, 0.64, c.z + 0.03], near * (1 - smooth((c.x + 0.4) / 0.2))));
+      a.puff("smoke", a.it, 5, a.ctx.std(16777215, 1, { transparent: true, opacity: 0.6 }), 0.03, (w, i) => [c.x + 0.05 * sin(i + w * 3), 0.64 + 0.3 * w, c.z, 0.5 + w]);
+    } },
+    // ---- animals and plants ----
+    aquarium: { pos: [0.05, 0.74], hold: ["shaker"], run(a, t) {
+      const feed = 1 - moment(t, 8, 3, 71, 1), sh = feed * sin(t * 17);
+      a.body(0.08 + 0.12 * (1 - feed), 0, 0.03 * sin(t));
+      a.head(0.14, 0.18 * sin(t * 0.8), 0.08 * sin(t * 1.1));
+      a.put("shaker", a.from(a.it, mix3([0.42, 1.06, 0.38], [0.14, 1.2 + 0.02 * sh, 0.2], feed), a.me), [2.3 * feed + 0.1 * sh, 0, 0]);
+      a.paw("R", a.tool("shaker"), [0, 0, 0]);
+      a.paw("L", a.it, mix3([-0.3, 0.8, 0.24], [-0.16 + 0.05 * sin(t * 5), 0.82 + 0.03 * sin(t * 10), 0.23], 1 - feed));
+      a.puff("flakes", a.it, 10, a.ctx.std(15239482, 0.9), 0.011, (w, i) => [0.1 + 0.07 * sin(i * 2.4) + 0.02 * sin(w * 9 + i), 1.12 - 0.42 * w, 0.12 - 0.05 * w + 0.03 * cos(i * 1.7), feed * (1 - w * 0.5)], 0.45);
+    } },
+    cattree: { pos: [0.02, 0.7], root: 0.25, seat: "step", run(a, t) {
+      const u = t * 0.42 % 1, go = u < 0.65, s2 = go ? smooth(u / 0.65) : 1 - smooth((u - 0.65) / 0.35), air = go ? 0 : bump((u - 0.65) / 0.35), play = moment(t, 13, 3, 72);
+      a.body(0.08, 0, 0.05 * sin(t * 1.3));
+      a.head(0.05, -0.05 + 0.1 * sin(t * 0.7), 0.14 * sin(t * 0.9));
+      a.paw("R", a.it, mix3([mix(0.12, -0.1, s2), 1.33 - 0.05 * s2 + 0.12 * air, 0.14], [0.16, 1.24 + 0.05 * sin(t * 6), 0.24], play));
+      a.paw("L", a.it, [-0.27, 1.12, 0.2]);
+      a.hearts(a.it, [0.02, 1.45, 0.05], 0.7);
+    } },
+    petbed: { pos: [0.1, 0.74], root: -0.2, sit: true, run(a, t) {
+      const u = t * 0.45 % 1, go = u < 0.65, s2 = go ? smooth(u / 0.65) : 1 - smooth((u - 0.65) / 0.35), air = go ? 0 : bump((u - 0.65) / 0.35), belly = moment(t, 11, 3.4, 73);
+      a.body(0.2, 0, 0.04 * sin(t * 1.4));
+      a.head(0.12, 0.05, 0.14 * sin(t * 1));
+      a.up(0.015 * belly * abs$1(sin(t * 9)));
+      a.paw("R", a.it, mix3([mix(0.2, 0, s2), 0.45 - 0.03 * s2 + 0.1 * air, 0.14 - 0.04 * s2], [0.05 + 0.05 * sin(t * 12), 0.38, 0.16], belly));
+      a.paw("L", a.it, mix3([-0.22, 0.27, 0.34], [-0.1 - 0.05 * sin(t * 12), 0.36, 0.16], belly));
+      a.hearts(a.it, [0.1, 0.6, 0.05], 0.8);
+    } },
+    terrarium: { pos: [0, 0.76], hold: ["spray"], run(a, t) {
+      const u = t % 2.2, press = bump((u - 0.2) / 0.3) + bump((u - 0.8) / 0.3), look = moment(t, 9, 3, 74), x = 0.16 + 0.1 * sin(t * 0.5);
+      a.body(0.08 + 0.08 * look, 0, 0.03 * sin(t));
+      a.head(0.12, 0.12 * sin(t * 0.7), 0.12 * look);
+      a.put("spray", a.from(a.it, [x, 1.24, 0.4], a.me), [0.35 + 0.12 * press, 0, 0]);
+      a.paw("R", a.tool("spray"), [0, 0.02, 0]);
+      a.paw("L", a.it, [-0.28, 0.86 + 0.02 * sin(t * 2), 0.24]);
+      a.puff("mist", a.it, 14, a.ctx.std(15333371, 0.4, { transparent: true, opacity: 0.7 }), 0.014, (w, i) => {
+        const v = (u - 0.25 - w * 0.1) / 1.1;
+        return [x + 0.16 * sin(i * 2.1) * v, 1.3 - 0.3 * v * v + 0.05 * cos(i), 0.3 - 0.34 * v, v > 0 && v < 1 ? (1 - look) * (1 - v * 0.6) : 0];
+      });
+    } },
+    plants: { hold: ["can"], run(a, t) {
+      const pour = smooth(sin(t * 0.8) * 3 + 1.6), s2 = 0.09 * sin(t * 0.6);
+      a.body(0.07 * pour, 0.12 * sin(t * 0.6), 0.02 * sin(t));
+      a.head(0.14 * pour, -0.06, 0.09 * sin(t * 0.9));
+      a.put("can", [-0.12 + s2, 0.98 + 0.05 * pour, 0.6], [mix(-0.1, 0.62, pour), 0.12, 0]);
+      a.paw("R", a.tool("can"), [-0.03, 0.1, -0.02]);
+      a.paw("L", a.tool("can"), [0.07, -0.05, 0]);
+      const tip = a.from(a.tool("can"), [0, 0.08, 0.22], a.me);
+      a.puff("water", a.me, 12, a.ctx.std(9425128, 0.2, { transparent: true, opacity: 0.85 }), 0.016, (w, i) => [tip[0] + 0.05 * sin(i * 2.2) * w, tip[1] - 0.62 * w * w, tip[2] + 0.02 + (0.16 + 0.04 * cos(i * 1.9)) * w, pour > 0.7 ? 1 : 0], 1.7);
+    } },
+    // ---- looking ----
+    telescope: { pos: [0.17, 0.67], run(a, t) {
+      const away2 = moment(t, 9, 2.6, 75, 1), wow = moment(t, 9, 2, 75, 1), s2 = sin(t * 0.5);
+      a.body(0.05 - 0.12 * away2, 0, 0.02 * s2);
+      a.head(0.02 - 0.3 * away2, 0.25 * away2 * sin(t * 2), 0.04 * s2);
+      a.up(0.03 * wow * abs$1(sin(t * 9)));
+      a.wink("R", 1 - away2);
+      a.paw("L", a.it, mix3([-0.1, 1.33, 0.12], a.from(a.me, [0.6, 1.45, 0.3], a.it), away2));
+      a.paw("R", a.it, [0.1, 1.27, 0.24]);
+      const p = a.it.userData.parts;
+      if (p) p.tube.rotation.y = 0.05 * s2 * a.k;
+    } },
+    globe: { pos: [0.02, 0.74], run(a, t) {
+      const u = t % 7, spin2 = u < 4.2 ? u % 1.4 / 1.4 : 0, sw = smooth(spin2 * 2), point = smooth((u - 4.2) / 0.5) * smooth((6.9 - u) / 0.4), lift = u < 4.2 ? 0.07 * bump((spin2 - 0.5) * 2) : 0;
+      a.body(0.1 + 0.05 * point, 0, 0.03 * sin(t));
+      a.head(0.16, 0.1 * sin(t * 0.8), 0.14 * point);
+      const x = u < 4.2 ? mix(0.22, -0.12, spin2 < 0.5 ? sw : 1 - smooth(spin2 * 2 - 1)) : 0.22;
+      a.paw("R", a.it, mix3([x, 0.92, 0.27 + lift], [0.06, 0.96 + 0.02 * sin(t * 6), 0.27], point));
+      a.paw("L", a.it, [-0.3, 0.86, 0.12]);
+      a.it.userData.spin = mix(a.it.userData.spin || 0, u < 4.2 ? spin2 < 0.5 ? -4.5 : -2.6 : 0, min(1, a.dt * 7));
+    } },
+    camera: { hold: ["camera"], hide: true, run(a, t) {
+      const u = t % 6.5, view = smooth((u - 4) / 0.4) * smooth((6.4 - u) / 0.4), click = bump((u - 3) / 0.22), aim = 1 - view, s2 = sin(t * 0.7);
+      a.turn(0.35 * s2 * aim);
+      a.body(0.04 * aim, 0, 0.08 * sin(t * 0.7 + 1) * aim);
+      a.head(0.02 + 0.2 * view, 0, 0.1 * view);
+      a.leg("L", -0.2 * max(0, sin(t * 1.4)) * aim);
+      a.put("camera", mix3([0, 1.2, 0.6], [0, 0.82, 0.6], view), [mix(0, -0.7, view), 0, 0]);
+      const c = a.tool("camera");
+      a.paw("L", c, [0.1, -0.02, -0.01]);
+      a.paw("R", c, [-0.1, 0.02 - 0.02 * click, -0.01]);
+      c.userData.flash.scale.setScalar(1e-3 + click * 2.4);
+    } },
+    window: { run(a, t) {
+      const hi = moment(t, 8, 3, 76, 1), tip = moment(t, 11, 3, 77), s2 = sin(t * 0.8);
+      a.body(0.07 * tip, 0, 0.04 * s2);
+      a.head(-0.05, 0.3 * sin(t * 0.45), 0.07 * s2);
+      a.up(0.05 * tip);
+      a.paw("L", a.me, [0.3, 0.92, 0.5]);
+      a.paw("R", a.me, mix3([-0.3, 0.92, 0.5], [-0.55 + 0.16 * sin(t * 8), 1.4, 0.3], hi));
+    } },
+    // ---- quiet things ----
+    arcade: { pos: [0, 0.76], run(a, t) {
+      const p = a.it.userData.parts, x = sin(t * 2.3) * sin(t * 0.9), win = moment(t, 12, 1.8, 78, 1), hit2 = max(0, sin(t * 13)) * (sin(t * 1.7) > -0.4 ? 1 : 0);
+      a.body(0.07, 0, -0.09 * x);
+      a.head(0.02, 0.08 * x, 0.1 * x);
+      a.up(0.05 * win * abs$1(sin(t * 9)));
+      const cheer = a.from(a.me, [-0.5, 1.45, 0.2], a.it);
+      a.paw("L", a.it, [-0.18 + 0.05 * x, 1.21, 0.25]);
+      a.paw("R", a.it, mix3([0.13, 1.13 - 0.04 * hit2, 0.25], cheer, win));
+      if (p) {
+        p.stick.rotation.z = -0.4 * x * a.k;
+        p.play(t, x, hit2);
+      }
+    } },
+    games: { hold: ["gamepad"], run(a, t) {
+      const x = sin(t * 2.1) * sin(t * 0.8), win = moment(t, 13, 2, 79, 1);
+      a.ctx.gaming = 1;
+      a.body(0.06 * (1 - win), 0, -0.13 * x);
+      a.head(0.02 - 0.06 * win, 0.06 * x, 0.1 * x);
+      a.up(0.035 * win * abs$1(sin(t * 9)));
+      a.leg("L", 0.12 * sin(t * 3));
+      a.leg("R", -0.12 * sin(t * 3));
+      a.put("gamepad", [0.03 * x, 0.72 + 0.6 * win, 0.6 - 0.2 * win], [0.45, 0, -0.35 * x]);
+      const c = a.tool("gamepad");
+      a.paw("L", c, [0.1, 0.01 + 0.01 * sin(t * 11), 0.02]);
+      a.paw("R", c, [-0.1, 0.01 + 0.012 * sin(t * 14), 0.02]);
+    } },
+    tea: { hold: ["cup"], run(a, t) {
+      const u = t % 8, sip = smooth((u - 3) / 1) * smooth((6.4 - u) / 1), blow = moment(t, 8, 1.4, 80);
+      a.body(-0.05 * sip, 0, 0.03 * sin(t * 0.9));
+      a.head(0.1 - 0.16 * sip, 0.1 * sin(t * 0.5) * (1 - sip), 0.06 * sin(t * 0.9));
+      a.eyes(sip);
+      a.leg("L", 0.12 * sin(t * 2));
+      a.leg("R", -0.12 * sin(t * 2));
+      a.put("cup", mix3([0, 0.72, 0.62], [0, 1.06, 0.5], sip), [-0.55 * sip, 0, 0]);
+      const c = a.tool("cup");
+      a.paw("L", c, [0.05, 0, 0.01]);
+      a.paw("R", c, [-0.05, 0, 0.01]);
+      a.steam(c, [0, 0.07, 0], 1 - sip * 0.7 + blow * 0);
+    } },
+    coffeebar: { pos: [-0.02, 0.8], hold: ["jug", "cup"], run(a, t) {
+      const u = t % 9, pour = smooth((u - 1) / 0.8) * smooth((5.6 - u) / 0.6), show = smooth((u - 6) / 0.6) * smooth((8.8 - u) / 0.5), w = pour * 0.03 * sin(t * 5);
+      a.body(0.05 - 0.05 * show, 0, 0.03 * sin(t));
+      a.head(0.2 - 0.12 * show, 0.05 * sin(t * 0.8), 0.1 * show);
+      a.eyes(show * 0.9);
+      a.put("cup", mix3([0.1 + w, 0.86, 0.58], [0.03, 1, 0.55], show), [0, 0, 0.12 * pour]);
+      a.put("jug", mix3([-0.13, 1.03, 0.58], [-0.42, 0.78, 0.5], show), [0, PI$3 / 2, -1 * pour]);
+      a.paw("L", a.tool("cup"), [0.05, -0.02, 0]);
+      a.paw("R", a.tool("jug"), [0, -0.01, -0.05]);
+      const c = a.from(a.tool("cup"), [0, 0.05, 0], a.me), j = a.from(a.tool("jug"), [0, 0.055, 0.055], a.me);
+      a.puff("milk", a.me, 9, a.ctx.M.white, 0.012, (v) => [mix(j[0], c[0], smooth(v)), mix(j[1], c[1], v), mix(j[2], c[2], v), pour > 0.85 ? 1 : 0], 2.2);
+      a.steam(a.tool("cup"), [0, 0.07, 0], 1);
+    } },
+    fireplace: { pos: [0.05, 1.02], root: -0.2, sit: true, hold: ["roast"], run(a, t) {
+      const warm = moment(t, 9, 4, 81, 1), rub = sin(t * 9);
+      a.body(0.05, 0, 0.04 * sin(t * 0.9));
+      a.head(0.04, 0.1 * sin(t * 0.5), 0.07 * sin(t * 0.9));
+      a.leg("L", 0.07 * sin(t * 1.6));
+      a.leg("R", -0.07 * sin(t * 1.6));
+      a.paw("R", a.it, [0.18 + 0.03 * sin(t * 1.4), 0.5 + 0.04 * sin(t * 1.4), 0.26]);
+      a.paw("L", a.me, mix3([0.3, 0.5, 0.5], [0.24, 0.95 + 0.03 * rub, 0.55], warm));
+    } },
+    meditate: { root: -0.2, sit: true, run(a, t) {
+      const u = t % 16, b = sin(t * 0.9), rise = smooth((u - 5) / 2.6) * smooth((10.4 - u) / 1.6), join = smooth((u - 8.8) / 1.6) * smooth((14 - u) / 1.4), side = bump((u - 5) / 3.2);
+      a.body(-0.02 + 0.03 * b - 0.05 * rise, 0, 0.035 * sin(t * 0.45));
+      a.up(0.02 * b + 0.03 * rise);
+      a.head(0.05 + 0.03 * b - 0.1 * rise + 0.12 * join, 0, 0.05 * sin(t * 0.45));
+      a.eyes(1);
+      a.leg("L", 0, 0.32);
+      a.leg("R", 0, -0.32);
+      ["L", "R"].forEach((p) => {
+        const q = p === "L" ? 1 : -1, w = mix3(mix3([q * 0.5, 0.52 + 0.015 * b, 0.42], [q * 0.12, 1.5, 0.22], rise), [q * 0.07, 0.86 + 0.01 * b, 0.58], join * (1 - rise));
+        w[0] += q * 0.5 * side;
+        a.paw(p, a.me, w);
+      });
+    } },
+    // ---- exercise ----
+    yogamat: { pos: [0, 0], turn: 0, run(a, t) {
+      const u = t % 18, on = (i) => smooth((u - i * 6 - 0.2) / 1) * smooth((i * 6 + 5.8 - u) / 1), tree = on(0), war = on(1), fold = on(2), b = 0.015 * sin(t * 1.4), side = floor(t / 18) % 2 ? 1 : -1;
+      a.leg("L", -0.95 * fold);
+      a.leg("R", -0.95 * fold);
+      a.body(0.95 * fold + b, 0.5 * war * side, side * (0.05 * tree * sin(t * 1.7) + 0.06 * war));
+      a.head(-0.1 * tree + 0.25 * fold, -0.4 * war * side, 0);
+      a.up(0.02 * tree);
+      a.leg(side > 0 ? "L" : "R", -0.75 * tree - 0.5 * war, side * 0.35 * tree);
+      a.leg(side > 0 ? "R" : "L", 0.5 * war);
+      const p = (q) => {
+        let v = [q * 0.55, 0.42, 0.12];
+        v = mix3(v, [q * 0.1, 1.55, 0.25], tree);
+        v = mix3(v, [q * 1, 0.9 + b, 0], war);
+        return mix3(v, [q * 0.25, 0.3, 0.62], fold);
+      };
+      a.paw("L", a.me, p(1));
+      a.paw("R", a.me, p(-1));
+    } },
+    stretch: { run(a, t) {
+      const u = t % 14, on = (from, to) => smooth((u - from) / 0.9) * smooth((to - u) / 0.9), l = on(0.2, 4), r = on(4, 8), toe = on(8.4, 11.6), high = on(11.6, 14), b = 0.03 * sin(t * 2);
+      a.leg("L", -0.95 * toe);
+      a.leg("R", -0.95 * toe);
+      a.body(0.95 * toe + b * toe * 2 - 0.08 * high, 0, 0.34 * (l - r));
+      a.head(0.2 * toe - 0.14 * high, 0, 0.12 * (l - r));
+      a.up(0.05 * high);
+      const p = (q) => {
+        const over = q > 0 ? r : l;
+        let v = [q * 0.52, 0.46, 0.15];
+        v = mix3(v, [q * 0.1 - q * 0.25, 1.62, 0.12], over);
+        v = mix3(v, [q * 0.2, 0.4, 0.62], toe);
+        return mix3(v, [q * 0.28, 1.6, 0.05], high);
+      };
+      a.paw("L", a.me, p(1));
+      a.paw("R", a.me, p(-1));
+    } },
+    exercise: { hold: ["dumbbells"], run(a, t) {
+      const press = smooth(sin(t * 0.42) * 4), c = 0.5 - 0.5 * cos(t * 3), d = 0.5 - 0.5 * cos(t * 3 + PI$3), both = 0.5 - 0.5 * cos(t * 2.4);
+      a.body(0.02 - 0.05 * press * both, 0, 0.04 * (c - d) * (1 - press));
+      a.up(-0.03 * press * (1 - both));
+      a.head(-0.08 * press * both, 0, 0.05 * (c - d) * (1 - press));
+      const p = (q, k) => mix3([q * 0.55, mix(0.45, 1, k), mix(0.25, 0.42, k)], [q * 0.55, mix(1.02, 1.5, both), 0.18], press);
+      a.paw("L", a.me, p(1, c));
+      a.paw("R", a.me, p(-1, d));
+    } }
+  };
+  function installUses(ctx2) {
+    const { THREE: THREE2 } = ctx2, V = THREE2.Vector3, S = ctx2.MAO_S, held = {}, pools = {}, seats = {};
+    const PAW = { L: new V(0.08, -0.27, 0), R: new V(-0.08, -0.27, 0) }, REACH = PAW.L.length();
+    let use = null, it = null, k = 0, spin2 = 0, paws = {}, lids = null;
+    const q0 = new THREE2.Quaternion(), q1 = new THREE2.Quaternion(), v0 = new V(), v1 = new V(), dir = { L: PAW.L.clone().normalize(), R: PAW.R.clone().normalize() };
+    function tool(name) {
+      if (held[name]) return held[name];
+      const def = TOOLS[name] || {}, g = new THREE2.Group(), h = held[name] = { k: 0, def, parts: [], obj: g };
+      if (name === "guitar") {
+        ctx2.propMaker("guitar", g);
+        g.children.slice(1).forEach((o) => g.remove(o));
+        g.scale.setScalar(0.42);
+        g.rotation.set(0, 0, -1.12);
+        g.position.set(-0.21, 0, 0.325);
+        const w = new THREE2.Group();
+        w.add(g);
+        ctx2.bones.body.add(w);
+        h.parts.push(w);
+        return h;
+      }
+      def.make(ctx2, g);
+      const wrap = (inner, parent, side) => {
+        const w = new THREE2.Group();
+        w.add(inner);
+        w.visible = false;
+        if (side) w.position.copy(PAW[side]);
+        parent.add(w);
+        h.parts.push(w);
+      };
+      if (def.arm) {
+        wrap(g, ctx2.bones[def.arm === "both" ? "armR" : `arm${def.arm}`], def.arm === "both" ? "R" : def.arm);
+        if (def.arm === "both") wrap(g.clone(), ctx2.bones.armL, "L");
+      } else {
+        g.scale.setScalar(S);
+        wrap(g, ctx2.mao);
+      }
+      return h;
+    }
+    const dot = {};
+    const picture2 = (ch, color) => dot[ch] = dot[ch] || ctx2.canvasTex(64, 64, (g) => {
+      g.fillStyle = color;
+      g.font = "700 50px sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(ch, 32, 34);
+    });
+    function pool(key, parent, n, make) {
+      const id = key + parent.uuid;
+      if (!pools[id]) {
+        pools[id] = [];
+        for (let i = 0; i < n; i++) {
+          const o = make(i);
+          o.castShadow = false;
+          o.raycast = () => {
+          };
+          parent.add(o);
+          pools[id].push(o);
+        }
+      }
+      return pools[id];
+    }
+    const a = {
+      ctx: ctx2,
+      get it() {
+        return it;
+      },
+      get me() {
+        return ctx2.mao;
+      },
+      k: 0,
+      dt: 0,
+      tool: (n) => tool(n).obj,
+      body(x, y, z) {
+        const r = ctx2.bones.body.rotation;
+        r.x += x * k;
+        r.y += y * k;
+        r.z += z * k;
+      },
+      head(x, y, z) {
+        const r = ctx2.bones.head.rotation;
+        r.x += x * k;
+        r.y += y * k;
+        r.z += z * k;
+      },
+      leg(s2, x, z = 0) {
+        const r = ctx2.bones[`leg${s2}`].rotation;
+        r.x += x * k;
+        r.z += z * k;
+      },
+      up(y) {
+        ctx2.bones.body.position.y += y * k / S;
+      },
+      turn(v) {
+        spin2 = v;
+      },
+      eyes(v) {
+        lids = [v, v];
+      },
+      wink(s2, v) {
+        lids = s2 === "L" ? [0, v] : [v, 0];
+      },
+      put(n, p, r) {
+        const o = tool(n).obj;
+        o.position.set(...p);
+        o.rotation.set(...r);
+      },
+      // a point given in one thing's own measures, in those of another
+      from(o, p, other) {
+        o.updateWorldMatrix(true, false);
+        other.updateWorldMatrix(true, false);
+        return other.worldToLocal(o.localToWorld(v0.set(...p))).toArray();
+      },
+      paw(s2, o, p) {
+        paws[s2] = [o, p];
+      },
+      puff(key, parent, n, m, r, where, speed = 0.8) {
+        pool(key, parent, n, () => new THREE2.Mesh(new THREE2.SphereGeometry(r, 10, 8), m)).forEach((o, i) => {
+          const [x, y, z, s2] = where((a.t * speed + i / n) % 1, i);
+          o.position.set(x, y, z);
+          o.scale.setScalar(max(1e-3, s2 * k));
+          o.visible = s2 * k > 0.02;
+        });
+      },
+      rise(key, ch, color, parent, p, amount) {
+        pool(key, parent, 3, () => new THREE2.Sprite(new THREE2.SpriteMaterial({ map: picture2(ch, color), transparent: true, depthWrite: false }))).forEach((o, i) => {
+          const w = (a.t * 0.3 + i / 3) % 1, n = floor(a.t * 0.3 + i / 3), side = sin(n * 12.9 + i * 4.1);
+          o.position.set(p[0] + side * 0.4 + 0.06 * sin(w * 8), p[1] + 0.7 * w, p[2]);
+          o.scale.setScalar(0.2 + 0.06 * w);
+          o.material.opacity = k * amount * sin(w * PI$3);
+          o.visible = o.material.opacity > 0.02;
+        });
+      },
+      notes(parent, p, amount) {
+        a.rise("note", "♪", "#b5694a", parent, p, amount);
+      },
+      hearts(parent, p, amount) {
+        a.rise("heart", "♥", "#e56b7f", parent, p, amount);
+      },
+      steam(parent, p, amount) {
+        a.puff("steam", parent, 4, steamMat, 0.02, (w, i) => [p[0] + 0.012 * sin(w * 7 + i), p[1] + 0.13 * w, p[2], amount * sin(w * PI$3) * (0.6 + w)], 0.45);
+      },
+      t: 0
+    };
+    const steamMat = ctx2.std(16777215, 1, { transparent: true, opacity: 0.45 });
+    function reach(s2) {
+      const [o, p] = paws[s2], bone = ctx2.bones[`arm${s2}`], def = use.hold && use.hold.map((n) => TOOLS[n]).find((d) => d && d.arm && (d.arm === "both" || d.arm === s2));
+      o.updateWorldMatrix(true, false);
+      o.localToWorld(v0.set(...p));
+      ctx2.bones.body.worldToLocal(v0).sub(bone.position);
+      const far = v0.length() || 1e-3, long = REACH + (def ? def.length : 0);
+      q0.copy(bone.quaternion);
+      q1.setFromUnitVectors(dir[s2], v1.copy(v0).normalize());
+      bone.quaternion.slerpQuaternions(q0, q1, k);
+      bone.scale.setScalar(mix(1, max(0.72, min(1.45, far / long)), k));
+      miss[s2] = Math.max(0, far - long * 1.45) * S;
+    }
+    const miss = ctx2.pawMiss = { L: 0, R: 0 };
+    function seat(kind) {
+      if (!seats[kind]) {
+        const g = new THREE2.Group();
+        g.visible = false;
+        ctx2.scene.add(g);
+        if (kind === "stool") {
+          ctx2.cyl(g, 0.24, 0.22, 0.09, ctx2.M.sage, 0, 0.38, 0, 30);
+          [0, 1, 2].forEach((i) => ctx2.cyl(g, 0.025, 0.02, 0.34, ctx2.M.wood, cos(i * 2.09) * 0.14, 0.17, sin(i * 2.09) * 0.14));
+        } else {
+          ctx2.box(g, 0.78, 0.06, 0.6, ctx2.M.wood, 0, 0.22, 0, 0, 0.02);
+          [-0.3, 0.3].forEach((x) => ctx2.box(g, 0.07, 0.2, 0.5, ctx2.M.woodDark, x, 0.1, 0));
+        }
+        seats[kind] = { g, k: 0 };
+      }
+      return seats[kind];
+    }
+    ctx2.animateUse = (dt, t) => {
+      const act = ctx2.ACT[ctx2.activity], next = ctx2.targetAct && ctx2.ACT[ctx2.targetAct];
+      const here = ctx2.mode === "idle" && act.extra && USES[act.extra.use], soon = ctx2.mode === "settleIn" && next && next.extra && USES[next.extra.use];
+      const now = here || soon || null, name = here ? act.extra.use : soon ? next.extra.use : "";
+      if (now && now !== use) {
+        use = now;
+        k = 0;
+        const p = ctx2.propSpots[name];
+        it = p ? p.group : ctx2.mao;
+      }
+      k += ((here ? 1 : 0) - k) * min(1, dt * (here ? 5 : 9));
+      const want = now && now.hold || [];
+      want.forEach(tool);
+      for (const [n, h] of Object.entries(held)) {
+        h.k += ((want.includes(n) ? 1 : 0) - h.k) * min(1, dt * 7);
+        h.parts.forEach((w) => {
+          w.visible = h.k > 0.03;
+          w.scale.setScalar(max(1e-3, h.k));
+        });
+      }
+      const kind = now && now.seat;
+      if (kind) {
+        const e = seat(kind), p = (here ? act : next).pos;
+        e.g.position.set(p[0], p[2] || 0, p[1]);
+        e.g.rotation.y = (here ? act : next).heading;
+      }
+      for (const [n, e] of Object.entries(seats)) {
+        e.k += ((n === kind ? 1 : 0) - e.k) * min(1, dt * 8);
+        e.g.visible = e.k > 0.03;
+        e.g.scale.setScalar(max(1e-3, e.k));
+      }
+      const g = ctx2.propSpots.guitar;
+      if (g && g.group.children[0]) g.group.children[0].visible = !(held.guitar && held.guitar.k > 0.5);
+      const c = ctx2.propSpots.camera;
+      if (c && c.group.userData.parts) c.group.userData.parts.top.visible = !(held.camera && held.camera.k > 0.5);
+      ctx2.gaming = 0;
+      ["L", "R"].forEach((s2) => ctx2.bones[`arm${s2}`].scale.setScalar(1));
+      if (!use || k < 0.01) {
+        if (use) {
+          Object.entries(pools).forEach(([, l]) => l.forEach((o) => {
+            o.visible = false;
+          }));
+          if (it && it.userData) it.userData.spin = void 0;
+          if (!now) use = null;
+        }
+        return;
+      }
+      a.k = k;
+      a.dt = dt;
+      a.t = t * (ctx2.reduced ? 0.4 : 1);
+      paws = {};
+      spin2 = 0;
+      lids = null;
+      use.run(a, a.t);
+      ctx2.mao.rotation.y += Math.atan2(sin(spin2), cos(spin2)) * k;
+      ctx2.mao.updateMatrixWorld(true);
+      ["L", "R"].forEach((s2) => paws[s2] && reach(s2));
+      if (lids && ctx2.eyelids) {
+        ctx2.eyelids.visible = true;
+        ctx2.eyelids.children.forEach((e, i) => {
+          e.visible = lids[i] * k > 0.5;
+        });
+        ctx2.eyelids.userData.mats.forEach((m) => {
+          m.opacity = 1;
+        });
+      } else if (ctx2.eyelids) ctx2.eyelids.children.forEach((e) => {
+        e.visible = true;
+      });
     };
   }
   const FACE_CAMERA = Math.PI / 4;
@@ -86988,8 +87824,9 @@ void main() {
         warnings.push(`Unknown action "${a}". Use: ${Object.keys(ACTIONS).join(", ")}, or describe your own.`);
         continue;
       }
-      const d = { label: base ? base[0] : "Something new", icon: base ? base[2] : PLAIN_ICON, at: "center", arms: "rest", move: "sway", hold: "", sit: false, face: "", ...base ? base[1] : {} };
+      const d = { label: base ? base[0] : "Something new", icon: base ? base[2] : PLAIN_ICON, at: "center", arms: "rest", move: "sway", hold: "", sit: false, face: "", use: base ? own ? a.use : a : "", ...base ? base[1] : {} };
       if (own) {
+        if (["at", "arms", "move", "hold", "sit", "face"].some((x) => a[x] !== void 0)) d.use = "";
         if (typeof a.label === "string" && a.label.trim()) d.label = a.label.trim().slice(0, 24);
         const choose = (key, options) => {
           if (a[key] === void 0 || a[key] === "") return;
@@ -87044,6 +87881,24 @@ void main() {
       }
       return best;
     }
+    function comeTo(g, u) {
+      const c = Math.cos(g.turn || 0), n = Math.sin(g.turn || 0), y = g.y || 0, map = ctx2.floorAt(y).collision;
+      const X = g.x + u.pos[0] * c + u.pos[1] * n, Z = g.z - u.pos[0] * n + u.pos[1] * c;
+      let best = null, score = Infinity;
+      for (let r = 0; r <= 1.5; r += 0.1) for (let i = 0; i < (r ? 24 : 1); i++) {
+        const a = i / 24 * Math.PI * 2, x = X + Math.sin(a) * r, z = Z + Math.cos(a) * r, d = map.distanceAt(x, z);
+        if (d < 0.44) continue;
+        let over = 0;
+        for (let k2 = 1; k2 < 10; k2++) over += map.topAt(X + (x - X) * k2 / 10, Z + (z - Z) * k2 / 10) > 0.12 ? r / 10 : 0;
+        const v = r + over * 2.5 - Math.min(d, 0.7) * 0.4;
+        if (v >= score) continue;
+        ctx2.findPath(ctx2.ENTRY.home, [x, z, y]);
+        if (ctx2.routeBlocked || ctx2.routeTight) continue;
+        score = v;
+        best = [x, z, y];
+      }
+      return best && { pos: [X, Z, y], entry: best, heading: ctx2.normAng((g.turn || 0) + (u.turn === void 0 ? Math.PI : u.turn)) };
+    }
     const bar = document.getElementById("activityBar");
     ctx2.style.actions.forEach((d, i) => {
       const name = "extra" + (i + 1), seat = seats[d.at];
@@ -87055,32 +87910,41 @@ void main() {
         ctx2.SETTLE_LIFT[name] = ctx2.SETTLE_LIFT[seat];
       } else {
         let g = things[d.at];
-        pos = standBy(g);
-        if (!pos && d.at === "plants") {
-          g = things.corner;
+        const u = d.use && USES[d.use], close = u && u.pos && comeTo(g, u);
+        if (close) ({ pos, entry, heading } = close);
+        else {
           pos = standBy(g);
+          if (!pos && d.at === "plants") {
+            g = things.corner;
+            pos = standBy(g);
+          }
+          if (!pos && d.at === "plants") {
+            g = things.kitchen;
+            pos = standBy(g);
+          }
+          entry = pos;
+          if (!pos) {
+            ctx2.navWarnings.push(`No room to stand for "${d.label}", so it was left out.`);
+            return;
+          }
+          const roomward = d.face ? d.face === "room" : d.at === "center" || d.at === "camera";
+          heading = roomward ? FACE_CAMERA : Math.atan2(g.x - pos[0], g.z - pos[1]);
+          if (d.at === "window") heading = Math.atan2(g.look[0] - pos[0], g.look[1] - pos[1]);
+          if (u && u.pos) d.use = "";
         }
-        if (!pos && d.at === "plants") {
-          g = things.kitchen;
-          pos = standBy(g);
-        }
-        entry = pos;
-        if (!pos) {
-          ctx2.navWarnings.push(`No room to stand for "${d.label}", so it was left out.`);
-          return;
-        }
-        const roomward = d.face ? d.face === "room" : d.at === "center";
-        heading = roomward ? FACE_CAMERA : Math.atan2(g.x - pos[0], g.z - pos[1]);
-        if (d.at === "window") heading = Math.atan2(g.look[0] - pos[0], g.look[1] - pos[1]);
         base = ctx2.POSES.stand;
-        if (d.sit) base = { ...ctx2.POSES.tv, rootY: -0.1, bodyPY: 0 };
+        const root = u && d.use ? u.root || 0 : 0;
+        if (u && d.use ? u.sit : d.sit) base = { ...ctx2.POSES.tv, rootY: root || -0.1, bodyPY: 0 };
+        else if (root) base = { ...base, rootY: root };
+        if (root) ctx2.SETTLE_LIFT[name] = 0.2;
       }
       const [lx, lz, rx, rz] = ARMS[d.arms];
-      ctx2.POSES[name] = { ...base, armLRX: lx, armLRZ: lz, armRRX: rx, armRRZ: rz };
+      ctx2.POSES[name] = d.use && USES[d.use] ? { ...base } : { ...base, armLRX: lx, armLRZ: lz, armRRX: rx, armRRZ: rz };
       const label = ctx2.t(d.label);
       ctx2.ACT[name] = { node: name, pos, heading, pose: name, label, bubble: "", extra: d };
       ctx2.ENTRY[name] = entry;
       ctx2.extraActs.push(name);
+      if (ctx2.propSpots[d.at]) ctx2.propSpots[d.at].group.userData.act = name;
       const b = document.createElement("button");
       b.className = "ctl";
       b.type = "button";
@@ -87095,12 +87959,13 @@ void main() {
       if (bar && bar.append) bar.append(b);
     });
     for (const [k2, v] of Object.entries(ctx2.style.labels)) {
-      const b = document.querySelector ? document.querySelector(`[data-act="${k2}"]`) || document.getElementById({ hello: "btnGreet", auto: "btnAuto", view: "btnView" }[k2]) : null;
+      const b = document.querySelector ? document.querySelector(`[data-act="${k2}"]`) || document.getElementById({ hello: "btnGreet", view: "btnView" }[k2] || "") : null;
       if (!b || !b.setAttribute) continue;
       b.setAttribute("aria-label", v);
       const text = b.classList.contains("ctl") ? b.lastElementChild : b;
       text.textContent = v;
     }
+    installUses(ctx2);
     const held = {}, k = { move: 0 };
     let lastMove = null;
     function item(name) {
@@ -87122,8 +87987,9 @@ void main() {
       return held[name];
     }
     ctx2.animateExtra = (dt, t) => {
-      const d = ctx2.ACT[ctx2.activity].extra, here = d && ctx2.mode === "idle";
-      const next = ctx2.targetAct && ctx2.ACT[ctx2.targetAct].extra, arriving = ctx2.mode === "settleIn" && next;
+      const plain = (x) => x && !(x.use && USES[x.use]) ? x : null;
+      const d = plain(ctx2.ACT[ctx2.activity].extra), here = d && ctx2.mode === "idle";
+      const next = ctx2.targetAct && plain(ctx2.ACT[ctx2.targetAct].extra), arriving = ctx2.mode === "settleIn" && next;
       const want = here && d.hold || arriving && next.hold || "";
       ctx2.holdingBook = want === "book";
       if (want && want !== "book") item(want);
@@ -87134,11 +88000,12 @@ void main() {
           w.scale.setScalar(Math.max(1e-3, h.k));
         });
       }
-      const g = ctx2.propSpots.guitar;
-      if (g) g.group.children[0].visible = !(held.guitar && held.guitar.k > 0.5);
       if (here) lastMove = d.move;
       k.move += ((here ? ctx2.reduced ? 0.45 : 1 : 0) - k.move) * Math.min(1, dt * 4);
-      if (k.move < 0.01 || !lastMove) return;
+      if (k.move < 0.01 || !lastMove) {
+        ctx2.animateUse(dt, t);
+        return;
+      }
       const o = { lx: 0, lz: 0, rx: 0, rz: 0, bx: 0, bz: 0, hx: 0, hy: 0, hz: 0, y: 0, turn: 0 }, b = ctx2.bones;
       MOVES[lastMove](o, t);
       const look = moment(t, 9, 2.4, 51), joy = moment(t, 16, 1.4, 52, 0.7);
@@ -87157,6 +88024,7 @@ void main() {
       b.head.rotation.y += o.hy * k.move;
       b.head.rotation.z += o.hz * k.move;
       ctx2.mao.rotation.y += o.turn * k.move;
+      ctx2.animateUse(dt, t);
     };
   }
   const LOOKS = [
@@ -88419,7 +89287,7 @@ void main() {
   }
   function cloths(ctx2, rnd) {
     const css = (c) => `#${c.getHexString()}`, C = ctx2.THREE.Color, white = new C(16777215);
-    const accent = ctx2.M.sage.color, soft = css(accent.clone().lerp(white, 0.72)), mid = css(accent.clone().lerp(white, 0.35)), full = css(accent), paper = css(new C(ctx2.style.colors.fabric || 16643040).lerp(white, 0.35));
+    const accent = ctx2.M.sage.color, soft = css(accent.clone().lerp(white, 0.72)), mid = css(accent.clone().lerp(white, 0.35)), full = css(accent), paper2 = css(new C(ctx2.style.colors.fabric || 16643040).lerp(white, 0.35));
     const draw = {
       stripes: (g, w, h) => {
         g.fillStyle = mid;
@@ -88475,7 +89343,7 @@ void main() {
       g.fillRect(0, 0, w, h);
       draw[name](g, w, h);
     }, rep, rep) });
-    return { make, pick, soft, mid, full, paper };
+    return { make, pick, soft, mid, full, paper: paper2 };
   }
   function rug(ctx2, rnd, k) {
     const { THREE: THREE2 } = ctx2, z = ctx2.zone("living"), kind = ["round", "oval", "square", "square", "hide"][Math.floor(rnd() * 5)], base = new THREE2.Color(ctx2.style.colors.rug || 15523010);
@@ -88707,6 +89575,41 @@ void main() {
     return o;
   };
   const legs = (ctx2, g, x, z, h, m, r = 0.03) => [[-x, -z], [x, -z], [-x, z], [x, z]].forEach(([a, b]) => ctx2.cyl(g, r, r * 0.8, h, m, a, h / 2, b, 12));
+  const game = (tex) => {
+    const c = tex.image, g = c.getContext("2d"), w = c.width, h = c.height;
+    let last = -9, gone = {}, shots = [];
+    return (t, x, fire) => {
+      if (abs(t - last) < 0.08) return;
+      last = t;
+      const me = w / 2 + x * 95, wave = Math.floor(t / 12);
+      if (gone.wave !== wave) gone = { wave };
+      g.fillStyle = "#141a33";
+      g.fillRect(0, 0, w, h);
+      g.fillStyle = "rgba(255,255,255,.5)";
+      for (let i = 0; i < 16; i++) g.fillRect(i * 53 % w, (i * 37 + t * 24) % h, 2, 2);
+      if (fire > 0.6) shots.push([me, 160]);
+      shots = shots.map(([a, b]) => [a, b - 16]).filter((s2) => s2[1] > 0);
+      ["#ff6b6b", "#ffd166", "#5ad1a0", "#6bb0ff"].forEach((q, i) => {
+        for (let k = 0; k < 7; k++) {
+          const id = i * 7 + k, a = 18 + k * 32 + 12 * Math.sin(t * 1.5), b = 18 + i * 21 + t % 12 * 2;
+          if (gone[id]) continue;
+          if (shots.some((s2) => s2[0] > a - 4 && s2[0] < a + 26 && s2[1] > b - 8 && s2[1] < b + 14)) gone[id] = 1;
+          g.fillStyle = q;
+          g.fillRect(a, b, 22, 11);
+          g.fillStyle = "#141a33";
+          g.fillRect(a + 5, b + 3, 3, 3);
+          g.fillRect(a + 14, b + 3, 3, 3);
+        }
+      });
+      g.fillStyle = "#ffe08a";
+      shots.forEach(([a, b]) => g.fillRect(a - 2, b, 4, 9));
+      g.fillStyle = "#fff";
+      g.fillRect(me - 22, 174, 44, 8);
+      g.fillRect(me - 4, 164, 8, 10);
+      tex.needsUpdate = true;
+    };
+  };
+  const abs = Math.abs;
   const PIECES = {
     piano(ctx2, g) {
       const w = ctx2.M.woodDark;
@@ -88799,10 +89702,15 @@ void main() {
       [-0.12, 0.05, 0.18].forEach((x, i) => ctx2.sph(g, 0.12, [ctx2.M.sage, ctx2.M.white, ctx2.M.knit][i], x, 1.1, 0, 1, 0.6, 1));
     },
     bicycle(ctx2, g) {
-      const f = ctx2.M.sage, k = ctx2.M.black, y = 0.34;
+      const f = ctx2.M.sage, k = ctx2.M.black, y = 0.34, wheels = [];
+      g.userData.parts = { wheels };
       [-0.52, 0.52].forEach((x) => {
-        ring(ctx2, g, 0.31, 0.028, k, x, y, 0);
-        for (let i = 0; i < 6; i++) rod(ctx2, g, 4e-3, 0.6, ctx2.M.metal, x, y, 0).rotation.z = i * PI$1 / 6;
+        const w = new ctx2.THREE.Group();
+        w.position.set(x, y, 0);
+        g.add(w);
+        wheels.push(w);
+        ring(ctx2, w, 0.31, 0.028, k, 0, 0, 0);
+        for (let i = 0; i < 6; i++) rod(ctx2, w, 4e-3, 0.6, ctx2.M.metal, 0, 0, 0).rotation.z = i * PI$1 / 6;
       });
       const bar = (a, b, r = 0.022) => {
         const p = new ctx2.THREE.Vector3(...a), q = new ctx2.THREE.Vector3(...b), m = ctx2.cyl(g, r, r, p.distanceTo(q), f, (p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2, 12);
@@ -88843,8 +89751,12 @@ void main() {
       s2.rotation.x = -0.12;
       g.add(s2);
       ctx2.box(g, 0.68, 0.06, 0.34, ctx2.M.black, 0, 1.03, 0.2);
-      ctx2.cyl(g, 0.012, 0.012, 0.14, ctx2.M.metal, -0.18, 1.12, 0.22);
-      ctx2.sph(g, 0.04, ctx2.std(15026253, 0.4), -0.18, 1.2, 0.22);
+      const stick = new ctx2.THREE.Group();
+      stick.position.set(-0.18, 1.05, 0.22);
+      g.add(stick);
+      ctx2.cyl(stick, 0.012, 0.012, 0.14, ctx2.M.metal, 0, 0.07, 0);
+      ctx2.sph(stick, 0.04, ctx2.std(15026253, 0.4), 0, 0.15, 0);
+      g.userData.parts = { stick, play: game(t) };
       [0.08, 0.18].forEach((x, i) => ctx2.cyl(g, 0.035, 0.035, 0.03, ctx2.std(i ? 16765286 : 5951904, 0.4), x, 1.07, 0.22));
       ctx2.box(g, 0.66, 0.2, 0.36, ctx2.std(16769696, 0.6, { emissive: 16761946, emissiveIntensity: 0.5 }), 0, 1.74, -0.1);
     },
@@ -88932,8 +89844,13 @@ void main() {
       ctx2.cyl(g, 0.24, 0.26, 0.08, ctx2.M.knit, 0, 0.08, 0.36, 24);
       for (let i = 0; i < 6; i++) ctx2.sph(g, 0.028, ctx2.bulbMat, -0.4 + i * 0.16, 0.42 + Math.abs(i - 2.5) * -0.08 + 0.35, 0.36);
     },
-    drums(ctx2, g) {
+    drums(ctx2, all) {
+      const g = new ctx2.THREE.Group();
+      g.position.z = 0.15;
+      all.add(g);
       const r = ctx2.M.sage, m = ctx2.M.metal, w = ctx2.M.white;
+      const toms = [], cymbals = [];
+      all.userData.parts = { toms, cymbals };
       const drum = (a, h, x, y, z, tilt = 0) => {
         const q = new ctx2.THREE.Group();
         q.position.set(x, y, z);
@@ -88944,16 +89861,17 @@ void main() {
         return q;
       };
       drum(0.32, 0.36, 0, 0.36, 0.1, PI$1 / 2);
-      drum(0.17, 0.2, -0.2, 0.84, 0.02, -0.25);
-      drum(0.17, 0.2, 0.2, 0.84, 0.02, -0.25);
+      toms.push(drum(0.17, 0.2, -0.2, 0.84, 0.02, -0.25), drum(0.17, 0.2, 0.2, 0.84, 0.02, -0.25));
       drum(0.21, 0.4, 0.46, 0.4, -0.12);
       drum(0.2, 0.16, -0.42, 0.58, -0.14);
       [[-0.56, 1.06, 0.12], [0.58, 1.2, 0.1]].forEach(([x, y, z]) => {
         ctx2.cyl(g, 0.012, 0.012, y, m, x, y / 2, z);
-        ctx2.cyl(g, 0.21, 0.21, 0.012, ctx2.std(14267466, 0.25, { metalness: 0.8 }), x, y, z, 30).rotation.z = 0.12;
+        const c = ctx2.cyl(g, 0.21, 0.21, 0.012, ctx2.std(14267466, 0.25, { metalness: 0.8 }), x, y, z, 30);
+        c.rotation.z = 0.12;
+        cymbals.push(c);
       });
-      ctx2.cyl(g, 0.17, 0.15, 0.08, ctx2.M.black, 0, 0.44, -0.42, 24);
-      ctx2.cyl(g, 0.02, 0.12, 0.4, m, 0, 0.2, -0.42);
+      ctx2.cyl(all, 0.17, 0.15, 0.08, ctx2.M.black, 0, 0.44, -0.42, 24);
+      ctx2.cyl(all, 0.02, 0.12, 0.4, m, 0, 0.2, -0.42);
     },
     surfboard(ctx2, g) {
       ctx2.box(g, 0.6, 0.12, 0.36, ctx2.M.wood, 0, 0.07, 0);
@@ -88995,9 +89913,12 @@ void main() {
       b.position.y = 0.668;
       g.add(b);
       [[-0.2, -0.2, 0], [-0.04, -0.27, 0], [0.19, -0.12, 0], [0.12, 0.2, 1], [-0.12, 0.12, 1], [0.27, 0.27, 1], [-0.27, 0.27, 1]].forEach(([x, z, q], i) => {
-        const m = q ? ctx2.M.white : ctx2.M.black;
-        ctx2.cyl(g, 0.014, 0.032, 0.09 + i % 3 * 0.03, m, x, 0.72, z);
-        ctx2.sph(g, 0.022, m, x, 0.78 + i % 3 * 0.03, z);
+        const m = q ? ctx2.M.white : ctx2.M.black, p = new ctx2.THREE.Group();
+        p.position.set(x, 0, z);
+        g.add(p);
+        if (i === 3) g.userData.parts = { piece: p };
+        ctx2.cyl(p, 0.014, 0.032, 0.09 + i % 3 * 0.03, m, 0, 0.72, 0);
+        ctx2.sph(p, 0.022, m, 0, 0.78 + i % 3 * 0.03, 0);
       });
     },
     sewing(ctx2, g) {
@@ -89008,7 +89929,11 @@ void main() {
       ctx2.box(g, 0.4, 0.1, 0.13, ctx2.M.sage, 0, 1.08, -0.08);
       ctx2.box(g, 0.07, 0.14, 0.09, ctx2.M.sage, -0.16, 0.97, -0.08);
       ctx2.cyl(g, 0.03, 0.03, 0.08, ctx2.std(15305376), 0.05, 1.17, -0.08);
-      ctx2.box(g, 0.4, 0.015, 0.34, ctx2.M.knit, -0.18, 0.735, 0.08);
+      const needle2 = ctx2.cyl(g, 7e-3, 4e-3, 0.12, ctx2.M.metal, -0.16, 0.88, -0.08), wheel = ctx2.cyl(g, 0.07, 0.07, 0.025, ctx2.M.metal, 0.235, 0.98, -0.08);
+      wheel.rotation.order = "ZXY";
+      wheel.rotation.z = PI$1 / 2;
+      const cloth = ctx2.box(g, 0.4, 0.015, 0.34, ctx2.M.knit, -0.18, 0.8, 0.08);
+      g.userData.parts = { needle: needle2, wheel, cloth };
       [15033675, 15909198, 7317949].forEach((c, i) => ctx2.cyl(g, 0.03, 0.03, 0.07, ctx2.std(c), 0.34 + i % 2 * 0.07, 0.76, -0.2 + i * 0.08));
     },
     workbench(ctx2, g) {
@@ -89023,6 +89948,7 @@ void main() {
       ring(ctx2, g, 0.1, 0.012, ctx2.M.metal, 0.38, 1.3, -0.23);
       ctx2.box(g, 0.3, 0.16, 0.2, ctx2.std(15033675, 0.5), -0.35, 0.91, 0);
       ctx2.box(g, 0.34, 0.1, 0.1, ctx2.M.woodLight, 0.2, 0.87, 0.06, 0.3);
+      g.userData.parts = { nail: ctx2.cyl(g, 7e-3, 7e-3, 0.07, ctx2.M.metal, 0.27, 0.95, 0.06) };
       ctx2.box(g, 0.5, 0.26, 0.34, ctx2.std(14268812), 0.1, 0.4, 0);
     },
     divider(ctx2, g) {
@@ -89068,6 +89994,7 @@ void main() {
       r.rotation.x = PI$1 / 2;
       r.scale.x = 1.6;
       const cars = [];
+      g.userData.parts = { cars };
       g.userData.alive = (t, near, dt) => {
         const w = g.userData.way = (g.userData.way || 0) + dt * (0.5 + near * 0.7);
         cars.forEach((c, i) => {
@@ -89169,9 +90096,7 @@ void main() {
       ctx2.box(g, 0.045, 1.4, 0.045, ctx2.M.woodDark, 0, 0.7, -0.17).rotation.x = 0.22;
       ctx2.box(g, 0.66, 0.05, 0.12, ctx2.M.wood, 0, 0.6, 0.05);
       ctx2.box(g, 0.62, 0.62, 0.04, ctx2.M.white, 0, 0.94, 0.05);
-      const art = ctx2.canvasTex(256, 256, (c, w, h) => {
-        c.fillStyle = "#fdf6e8";
-        c.fillRect(0, 0, w, h);
+      const art = paper(ctx2, 256, (c) => {
         [["#e8a56b", 80, 90, 44], ["#7fa9bd", 160, 110, 58], ["#a9bf9b", 110, 175, 50], ["#e3bf62", 195, 190, 26]].forEach(([col, x, y, r]) => {
           c.fillStyle = col;
           c.beginPath();
@@ -89181,25 +90106,27 @@ void main() {
       });
       const m = new ctx2.THREE.Mesh(
         new ctx2.THREE.PlaneGeometry(0.56, 0.56),
-        new ctx2.THREE.MeshStandardMaterial({ map: art, roughness: 0.95 })
+        new ctx2.THREE.MeshStandardMaterial({ map: art.tex, roughness: 0.95 })
       );
+      g.userData.parts = art;
       m.position.set(0, 0.94, 0.075);
       g.add(m);
     },
     telescope(ctx2, g) {
       const tube = ctx2.std(16052714, 0.4);
       for (let i = 0; i < 3; i++) {
-        const a = i / 3 * Math.PI * 2, leg = ctx2.cyl(g, 0.02, 0.025, 0.95, ctx2.M.woodDark, Math.sin(a) * 0.15, 0.45, Math.cos(a) * 0.15);
-        leg.rotation.set(-Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3);
+        const a = i / 3 * Math.PI * 2, leg = ctx2.cyl(g, 0.02, 0.025, 1.4, ctx2.M.woodDark, Math.sin(a + Math.PI) * 0.15, 0.68, Math.cos(a + Math.PI) * 0.15);
+        leg.rotation.set(Math.cos(a) * 0.21, 0, -Math.sin(a) * 0.21);
       }
       const t = new ctx2.THREE.Group();
-      t.position.set(0, 1, 0);
-      t.rotation.x = 1.05;
+      t.position.set(0, 1.42, -0.02);
+      t.rotation.x = -1.05;
       g.add(t);
+      g.userData.parts = { tube: t };
       ctx2.cyl(t, 0.09, 0.075, 0.62, tube, 0, 0.06, 0);
       ctx2.cyl(t, 0.105, 0.105, 0.08, ctx2.M.darkMetal, 0, 0.36, 0);
       ctx2.cyl(t, 0.035, 0.035, 0.14, ctx2.M.darkMetal, 0, -0.3, 0);
-      ctx2.sph(g, 0.07, ctx2.M.darkMetal, 0, 0.92, 0);
+      ctx2.sph(g, 0.07, ctx2.M.darkMetal, 0, 1.36, 0);
     },
     globe(ctx2, g) {
       ctx2.cyl(g, 0.2, 0.26, 0.05, ctx2.M.woodDark, 0, 0.03, 0);
@@ -89217,7 +90144,7 @@ void main() {
       const ball = ctx2.sph(g, 0.27, new ctx2.THREE.MeshStandardMaterial({ map, roughness: 0.5 }), 0, 0.84, 0);
       ball.rotation.set(0, 0.6, 0.4);
       g.userData.alive = (t, near, dt) => {
-        ball.rotation.y += dt * (0.12 + near * 1.6 * Math.max(0, Math.sin(t * 0.9)));
+        ball.rotation.y += dt * (near && g.userData.spin !== void 0 ? g.userData.spin : 0.12);
       };
       const ring2 = new ctx2.THREE.Mesh(new ctx2.THREE.TorusGeometry(0.31, 0.015, 8, 40), ctx2.M.woodDark);
       ring2.position.set(0, 0.84, 0);
@@ -89273,10 +90200,13 @@ void main() {
         const a = i / 3 * Math.PI * 2, leg = ctx2.cyl(g, 0.018, 0.022, 1, ctx2.M.darkMetal, Math.sin(a) * 0.15, 0.48, Math.cos(a) * 0.15);
         leg.rotation.set(-Math.cos(a) * 0.28, 0, Math.sin(a) * 0.28);
       }
-      ctx2.box(g, 0.34, 0.22, 0.16, ctx2.M.black, 0, 1.1, 0);
-      ctx2.box(g, 0.12, 0.06, 0.1, ctx2.M.black, 0, 1.24, 0);
-      ctx2.cyl(g, 0.08, 0.085, 0.16, ctx2.M.darkMetal, 0, 1.1, 0.15).rotation.x = Math.PI / 2;
-      ctx2.cyl(g, 0.06, 0.06, 0.02, ctx2.std(9418188, 0.15), 0, 1.1, 0.235).rotation.x = Math.PI / 2;
+      const top = new ctx2.THREE.Group();
+      g.add(top);
+      g.userData.parts = { top };
+      ctx2.box(top, 0.34, 0.22, 0.16, ctx2.M.black, 0, 1.1, 0);
+      ctx2.box(top, 0.12, 0.06, 0.1, ctx2.M.black, 0, 1.24, 0);
+      ctx2.cyl(top, 0.08, 0.085, 0.16, ctx2.M.darkMetal, 0, 1.1, 0.15).rotation.x = Math.PI / 2;
+      ctx2.cyl(top, 0.06, 0.06, 0.02, ctx2.std(9418188, 0.15), 0, 1.1, 0.235).rotation.x = Math.PI / 2;
     },
     records(ctx2, g) {
       ctx2.box(g, 0.68, 0.5, 0.42, ctx2.M.wood, 0, 0.27, 0);
@@ -89289,9 +90219,15 @@ void main() {
       const label = ctx2.cyl(g, 0.055, 0.055, 0.024, ctx2.std(15239482, 0.7), -0.06, 0.632, 0);
       ctx2.box(label, 0.2, 2e-3, 0.012, ctx2.std(5592412, 0.3), 0, 0.013, 0);
       g.userData.alive = (t, near, dt) => {
-        label.rotation.y -= dt * (0.6 + near * 2.9);
+        label.rotation.y -= dt * (near && g.userData.spin !== void 0 ? g.userData.spin : 0.6);
       };
-      ctx2.box(g, 0.02, 0.02, 0.22, ctx2.M.metal, 0.17, 0.65, 0.02).rotation.y = 0.35;
+      const arm = new ctx2.THREE.Group();
+      arm.position.set(0.2, 0.65, -0.09);
+      arm.rotation.y = 0.35;
+      g.add(arm);
+      g.userData.parts = { arm };
+      ctx2.box(arm, 0.02, 0.02, 0.22, ctx2.M.metal, 0, 0, 0.11);
+      ctx2.sph(arm, 0.02, ctx2.M.metal, 0, 0, 0);
     }
   };
   Object.assign(PROPS, PIECES);
@@ -89493,9 +90429,9 @@ void main() {
     ctx2.floorTop = boards(RW, RD);
     ctx2.floorTop.position.y = 0.03;
     ctx2.room.add(ctx2.floorTop);
-    const paper = PAPER[style.wallpaper], wallMat = M.wall.clone();
-    if (paper) {
-      wallMat.map = paint(paper);
+    const paper2 = PAPER[style.wallpaper], wallMat = M.wall.clone();
+    if (paper2) {
+      wallMat.map = paint(paper2);
       wallMat.map.repeat.set(0.5, 0.5);
     }
     const low = style.wallpaper === "twotone" || style.wallpaper === "panels";
@@ -89981,23 +90917,23 @@ void main() {
   }
   function applyColors(ctx2) {
     const c = ctx2.style.colors, M = ctx2.M, Color2 = ctx2.THREE.Color;
-    const mix = (hex, to, k) => new Color2(hex).lerp(new Color2(to), k);
+    const mix2 = (hex, to, k) => new Color2(hex).lerp(new Color2(to), k);
     const tint = (mat, average, hex) => {
       const a = new Color2(average), t = new Color2(hex);
       mat.color.setRGB(t.r / a.r, t.g / a.g, t.b / a.b);
     };
     if (c.wall) {
       M.wall.color.set(c.wall);
-      M.wallSide.color.copy(mix(c.wall, "#000000", 0.06));
+      M.wallSide.color.copy(mix2(c.wall, "#000000", 0.06));
     }
     if (c.floor) {
       tint(M.floor, "#eec794", c.floor);
-      M.slab.color.copy(mix(c.floor, "#000000", 0.08));
+      M.slab.color.copy(mix2(c.floor, "#000000", 0.08));
     }
     if (c.wood) {
       M.wood.color.set(c.wood);
-      M.woodLight.color.copy(mix(c.wood, "#ffffff", 0.14));
-      M.woodDark.color.copy(mix(c.wood, "#000000", 0.28));
+      M.woodLight.color.copy(mix2(c.wood, "#ffffff", 0.14));
+      M.woodDark.color.copy(mix2(c.wood, "#000000", 0.28));
     }
     if (c.fabric) {
       tint(M.boucle, "#f1e2cb", c.fabric);
@@ -91271,6 +92207,12 @@ void main() {
       return g;
     };
     plan.props.forEach((p) => {
+      if (p.name === "drums") {
+        const s2 = Math.sin(p.turn), c = Math.cos(p.turn), lv = plan.levels.find((l) => l.y === (p.y || 0)), [x0, z0, x1, z1] = lv && lv.rect ? lv.rect : [-ctx2.RW / 2, -ctx2.RD / 2, ctx2.RW / 2, ctx2.RD / 2];
+        const behind = Math.abs(s2) > 0.7 ? s2 > 0 ? p.x - x0 : x1 - p.x : c > 0 ? p.z - z0 : z1 - p.z, out = Math.max(0, 0.94 - behind);
+        p.x += s2 * out;
+        p.z += c * out;
+      }
       const g = at(p.x, p.y, p.z, p.turn);
       if (style.custom[p.name]) buildPiece(ctx2, g, style.custom[p.name]);
       else PROPS[p.name](ctx2, g);
@@ -93292,7 +94234,10 @@ void main() {
       "Greens in the kitchen — noodles today?"
     ];
     ctx2.greetIdx = Math.random() * ctx2.greetLines.length | 0;
-    ctx2.MANUAL_HOLD = 15e4;
+    ctx2.MANUAL_HOLD = 12e3;
+    ctx2.stillHere = function stillHere() {
+      if (ctx2.manualUntil !== Infinity) ctx2.manualUntil = Math.max(ctx2.manualUntil, performance.now() + ctx2.MANUAL_HOLD);
+    };
     ctx2.manualUntil = Infinity;
     ctx2.autoMode = true, ctx2.lampManual = null, ctx2.manualAct = null;
     ctx2.weather = ctx2.style.weather || "sunny";
@@ -93304,11 +94249,6 @@ void main() {
       for (var i = 0; i < btns.length; i++)
         btns[i].classList.toggle("active", btns[i].getAttribute("data-act") === cur);
       document.body.setAttribute("data-activity", cur);
-      var ab = document.getElementById("btnAuto");
-      if (ab) {
-        ab.classList.toggle("on", !!ctx2.autoMode);
-        ab.setAttribute("aria-pressed", ctx2.autoMode ? "true" : "false");
-      }
     };
     ctx2.ease = function ease(k) {
       return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
@@ -93587,10 +94527,6 @@ void main() {
         ctx2.lifeUntil = ctx2.targetAct ? Infinity : 0;
       }
     };
-    document.getElementById("btnAuto").addEventListener("click", function() {
-      ctx2.AudioEngine.unlock();
-      ctx2.resumeAuto();
-    });
     ctx2.greet = function greet() {
       ctx2.AudioEngine.unlock();
       ctx2.greetUntil = performance.now() + 1600;
@@ -93695,13 +94631,32 @@ void main() {
       if (e.touches.length >= 2) e.preventDefault();
     }, { passive: false });
     document.getElementById("btnFocus").addEventListener("click", function() {
-      if (!ctx2.focusMode) {
-        ctx2.focusReturnAz = ctx2.controls.getAzimuthalAngle();
-        ctx2.focusReturnPol = ctx2.controls.getPolarAngle();
-      }
-      ctx2.focusMode = !ctx2.focusMode;
-      this.textContent = ctx2.t(ctx2.focusMode ? "Back to panorama" : "Close-up");
-      this.classList.toggle("on", ctx2.focusMode);
+      ctx2.AudioEngine.unlock();
+      ctx2.focusReturnAz = ctx2.controls.getAzimuthalAngle();
+      ctx2.focusReturnPol = Math.min(ctx2.controls.getPolarAngle(), 1.2);
+      ctx2.focusMode = true;
+      ctx2.camUserHold = false;
+      ctx2.camKey = "";
+      ctx2.markFocus();
+    });
+    ctx2.markFocus = function markFocus() {
+      document.getElementById("btnFocus").classList.toggle("on", ctx2.focusMode);
+    };
+    ctx2.leaveFocus = function leaveFocus() {
+      ctx2.focusMode = false;
+      ctx2.camCookFocus = false;
+      ctx2.camKey = "pano";
+      ctx2.camFollowAct = null;
+      ctx2.camTween = null;
+      ctx2.camUserHold = true;
+      ctx2.camWasZoomed = true;
+      ctx2.markFocus();
+    };
+    ctx2.watchZoomOut = function watchZoomOut() {
+      if (ctx2.focusMode && ctx2.camUserHold && !ctx2.camTween && ctx2.camera.zoom < (ctx2.camCookFocus ? 3.5 : 2.6) * 0.88) ctx2.leaveFocus();
+    };
+    ["pointerdown", "wheel", "keydown", "touchmove"].forEach(function(n) {
+      window.addEventListener(n, ctx2.stillHere, { capture: true, passive: true });
     });
     [["btnTurnL", -1], ["btnTurnR", 1]].forEach(function(b) {
       document.getElementById(b[0]).addEventListener("click", function() {
@@ -93728,17 +94683,20 @@ void main() {
     document.getElementById("btnView").addEventListener("click", function() {
       ctx2.AudioEngine.unlock();
       ctx2.focusMode = false;
-      var fb = document.getElementById("btnFocus");
-      fb.textContent = ctx2.t("Close-up");
-      fb.classList.remove("on");
+      ctx2.markFocus();
       ctx2.focusReturnAz = ctx2.PANO_AZ;
       ctx2.focusReturnPol = ctx2.PANO_POL;
-      if (ctx2.camKey === "pano")
-        ctx2.startCamTween(ctx2.PANO_AZ, ctx2.PANO_POL, ctx2.CAM_TARGET, null, ctx2.fitZoom, 1.2);
+      ctx2.camKey = "pano";
+      ctx2.camFollowAct = null;
+      ctx2.startCamTween(ctx2.PANO_AZ, ctx2.PANO_POL, ctx2.CAM_TARGET, null, ctx2.fitZoom, 1.2);
       ctx2.showBubble("View reset");
     });
     ctx2.ray = new ctx2.THREE.Raycaster(), ctx2.ndc = new ctx2.THREE.Vector2();
-    ctx2.tapTargets = [ctx2.sofaGroup, ctx2.deskGroup, ctx2.chairGroup, ctx2.kitchenGroup, ctx2.bedGroup, ctx2.tvGroup, ctx2.mao];
+    ctx2.tapTargets = [ctx2.sofaGroup, ctx2.deskGroup, ctx2.chairGroup, ctx2.kitchenGroup, ctx2.bedGroup, ctx2.tvGroup, ctx2.mao].concat(Object.values(ctx2.propSpots).filter(function(p) {
+      return p.group.userData.act;
+    }).map(function(p) {
+      return p.group;
+    }));
     ctx2.downX = 0, ctx2.downY = 0;
     ctx2.renderer.domElement.addEventListener("pointerdown", function(e) {
       ctx2.downX = e.clientX;
@@ -94353,7 +95311,7 @@ void main() {
     } catch (e) {
     }
     ctx2.tickClock();
-    setInterval(ctx2.tickClock, 5e3);
+    setInterval(ctx2.tickClock, 1e3);
     setTimeout(function() {
       ctx2.showBubble(ctx2.activity === "sleep" ? "Fast asleep, good night" : ctx2.greetLines[ctx2.greetIdx % ctx2.greetLines.length]);
       ctx2.greetIdx++;
@@ -94620,7 +95578,7 @@ void main() {
         fill: ph2.fill,
         lamp: ctx2.cachedLamp ? Math.max(ph2.lamp, 0.8) : 0.04,
         bulb: ctx2.cachedLamp ? ph2.bulb : 0.12,
-        tv: ctx2.activity === "tv" && ctx2.mode === "idle" ? 1 : 0,
+        tv: ctx2.activity === "tv" && ctx2.mode === "idle" || ctx2.gaming ? 1 : 0,
         lap: ctx2.activity === "work" && ctx2.mode === "idle" ? 1 : 0,
         night: ph2.night,
         p: ctx2.weather === "sunny" || ctx2.weather === "cloudy" ? 0 : 0.85
@@ -94690,6 +95648,7 @@ void main() {
         zs.scale.set(sc, sc, 1);
         zs.material.opacity = 0.9 * Math.sin(p2 * Math.PI);
       });
+      ctx2.watchZoomOut();
       ctx2.updateCamKey();
       var wantTouch = ctx2.focusMode || ctx2.camera.zoom > 1.05 ? "none" : "pan-y";
       if (ctx2.container.style.touchAction !== wantTouch)

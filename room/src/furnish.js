@@ -62,6 +62,8 @@ export function furnish(ctx) {
   ctx.propSpots = {}; ctx.propMaker = (name, g) => PROPS[name](ctx, g);
   const at = (x, y, z, turn, parent) => { const g = new ctx.THREE.Group(); g.position.set(x, y, z); g.rotation.y = turn || 0; (parent || ctx.room).add(g); return g; };
   plan.props.forEach((p) => {
+    // who plays the drums sits behind them, so they stand clear of the wall
+    if (p.name === 'drums') { const s = Math.sin(p.turn), c = Math.cos(p.turn), lv = plan.levels.find((l) => l.y === (p.y || 0)), [x0, z0, x1, z1] = lv && lv.rect ? lv.rect : [-ctx.RW / 2, -ctx.RD / 2, ctx.RW / 2, ctx.RD / 2]; const behind = Math.abs(s) > 0.7 ? (s > 0 ? p.x - x0 : x1 - p.x) : (c > 0 ? p.z - z0 : z1 - p.z), out = Math.max(0, 0.94 - behind); p.x += s * out; p.z += c * out; }
     const g = at(p.x, p.y, p.z, p.turn); if (style.custom[p.name]) buildPiece(ctx, g, style.custom[p.name]); else PROPS[p.name](ctx, g);
     const i = item['prop:' + p.name], w = i.solid[0] || i.area[0]; ctx.contactShadow(p.x, p.z, (w[2] - w[0]) * 1.25, (w[3] - w[1]) * 1.3, 0.24).position.y += p.y;
     ctx.propSpots[p.name] = { x: p.x, z: p.z, y: p.y, turn: p.turn, group: g, deep: Math.min(i.solid.length ? 9 : 0, depthOf(i, p.turn)) };

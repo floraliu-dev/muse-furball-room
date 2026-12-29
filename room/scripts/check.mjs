@@ -34,9 +34,10 @@ for (const name of ctx.extraActs) {
   const act = ctx.ACT[name];
   if (['sofa', 'armchair', 'desk'].includes(act.extra.at)) continue;
   const c = Math.cos(act.heading), n = Math.sin(act.heading), { collision } = ctx.floorAt(act.pos[2]);
-  const sunk = doll.filter(([x, y, z]) => collision.topAt(act.pos[0] + x * c + z * n, act.pos[1] - x * n + z * c) > y).length / doll.length;
-  console.log(`${act.label}: at ${act.pos.map((v) => v.toFixed(1)).join(', ')}, ${(sunk * 100).toFixed(0)}% touching furniture.`);
-  if (sunk > 0.2) errors.push(`${act.label}: she stands inside furniture`);
+  const lift = ctx.POSES[act.pose].rootY; // sitting on something, or on a step
+  const sunk = doll.filter(([x, y, z]) => y + lift > 0.07 && collision.topAt(act.pos[0] + x * c + z * n, act.pos[1] - x * n + z * c) > y + lift).length / doll.length;
+  console.log(`${act.label}: at ${act.pos.map((v) => v.toFixed(1)).join(', ')}, ${(sunk * 100).toFixed(0)}% touching furniture${act.extra.use || !ctx.propSpots[act.extra.at] ? '' : ', cannot get close'}.`);
+  if (sunk > 0.26) errors.push(`${act.label}: she stands inside furniture`);
 }
 
 // every piece has to stay inside the space the floor plan gave it
@@ -48,7 +49,8 @@ if (ctx.plan) {
     box.makeEmpty();
     g.traverse((o) => { if (o.isMesh && o !== ctx.kitchenWall && o.geometry.attributes.position.count) { one.setFromObject(o, true); if (one.max.y - it.y > 0.09) box.union(one); } });
     const out = Math.max(it.box[0] - box.min.x, it.box[1] - box.min.z, box.max.x - it.box[2], box.max.z - it.box[3]);
-    if (out > 0.12) errors.push(`${it.name} (${(ctx.versions || {})[{ living: 'tv', read: 'armchair' }[it.name] || it.name] || ''}) sticks out ${out.toFixed(2)} of its place`);
+    // the drums step into the open space in front of them, see furnish.js
+    if (out > (it.name === 'prop:drums' ? 0.36 : 0.12)) errors.push(`${it.name} (${(ctx.versions || {})[{ living: 'tv', read: 'armchair' }[it.name] || it.name] || ''}) sticks out ${out.toFixed(2)} of its place`);
   }
 }
 

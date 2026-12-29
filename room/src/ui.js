@@ -101,13 +101,28 @@ ctx.container.addEventListener('touchstart',function(e){
   if(e.touches.length>=2)e.preventDefault();
 },{passive:false});
 document.getElementById('btnFocus').addEventListener('click',function(){
-  if(!ctx.focusMode){
-    ctx.focusReturnAz=ctx.controls.getAzimuthalAngle();
-    ctx.focusReturnPol=ctx.controls.getPolarAngle();
-  }
-  ctx.focusMode=!ctx.focusMode;
-  this.textContent=ctx.t(ctx.focusMode?'Back to panorama':'Close-up');
-  this.classList.toggle('on',ctx.focusMode);
+  ctx.AudioEngine.unlock();
+  ctx.focusReturnAz=ctx.controls.getAzimuthalAngle();
+  ctx.focusReturnPol=Math.min(ctx.controls.getPolarAngle(),1.2);
+  /* pressed again: back to her, wherever the view had been moved to */
+  ctx.focusMode=true;ctx.camUserHold=false;ctx.camKey='';ctx.markFocus();
+});
+/* The close-up is not a switch. It ends by itself as soon as somebody zooms
+   out by hand (the view stays just as they leave it) or resets the view. */
+ctx.markFocus=function markFocus(){
+  document.getElementById('btnFocus').classList.toggle('on',ctx.focusMode);
+};
+ctx.leaveFocus=function leaveFocus(){
+  ctx.focusMode=false;ctx.camCookFocus=false;ctx.camKey='pano';ctx.camFollowAct=null;
+  ctx.camTween=null;ctx.camUserHold=true;ctx.camWasZoomed=true;ctx.markFocus();
+};
+ctx.watchZoomOut=function watchZoomOut(){
+  if(ctx.focusMode&&ctx.camUserHold&&!ctx.camTween&&
+     ctx.camera.zoom<(ctx.camCookFocus?3.5:2.6)*0.88)ctx.leaveFocus();
+};
+/* any touch of the page means somebody is here: her own plans wait a little */
+['pointerdown','wheel','keydown','touchmove'].forEach(function(n){
+  window.addEventListener(n,ctx.stillHere,{capture:true,passive:true});
 });
 /* the turn buttons: an eighth of a full turn each, at any zoom, around
    whatever is in the middle of the view */
@@ -130,17 +145,17 @@ ctx.syncWeatherBtn();
    connects to any external service. */
 document.getElementById('btnView').addEventListener('click',function(){
   ctx.AudioEngine.unlock();ctx.focusMode=false;
-  var fb=document.getElementById('btnFocus');
-  fb.textContent=ctx.t('Close-up');fb.classList.remove('on');
+  ctx.markFocus();
   ctx.focusReturnAz=ctx.PANO_AZ;ctx.focusReturnPol=ctx.PANO_POL;
-  if(ctx.camKey==='pano') /* already panorama: glide to the default angle */
-    ctx.startCamTween(ctx.PANO_AZ,ctx.PANO_POL,ctx.CAM_TARGET,null,ctx.fitZoom,1.2);
+  ctx.camKey='pano';ctx.camFollowAct=null;
+  ctx.startCamTween(ctx.PANO_AZ,ctx.PANO_POL,ctx.CAM_TARGET,null,ctx.fitZoom,1.2);
   ctx.showBubble('View reset');
 });
 
 /* tap furniture (small pointer movement, OrbitControls handles drag) */
 ctx.ray=new ctx.THREE.Raycaster(),ctx.ndc=new ctx.THREE.Vector2();
-ctx.tapTargets=[ctx.sofaGroup,ctx.deskGroup,ctx.chairGroup,ctx.kitchenGroup,ctx.bedGroup,ctx.tvGroup,ctx.mao];
+ctx.tapTargets=[ctx.sofaGroup,ctx.deskGroup,ctx.chairGroup,ctx.kitchenGroup,ctx.bedGroup,ctx.tvGroup,ctx.mao]
+  .concat(Object.values(ctx.propSpots).filter(function(p){return p.group.userData.act;}).map(function(p){return p.group;}));
 ctx.downX=0,ctx.downY=0;
 ctx.renderer.domElement.addEventListener('pointerdown',function(e){
   ctx.downX=e.clientX;ctx.downY=e.clientY;ctx.AudioEngine.unlock();

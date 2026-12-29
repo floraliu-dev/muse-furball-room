@@ -51,7 +51,13 @@ export function installLively(ctx) {
     },
   ];
   const first = floor(Math.random() * films.length);
-  const tv = screen(384, 216, ctx.tvScreenMat, 14, (g, w, h, t) => { g.globalAlpha = 1; films[(first + floor(t / 24)) % films.length](g, w, h, t); const cut = (t % 24) / 0.5; if (cut < 1 && t > 1) { g.fillStyle = `rgba(20,24,29,${1 - cut})`; g.fillRect(0, 0, w, h); } });
+  const race = (g, w, h, t) => { // her own game: a kart on a winding road
+    g.fillStyle = '#8fd3ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#7cc27a'; g.fillRect(0, h * 0.42, w, h); const x = sin(t * 2.1) * sin(t * 0.8);
+    for (let i = 0; i < 26; i++) { const u = i / 26, y = h * (0.42 + 0.58 * u * u), c = w / 2 + (1 - u) ** 2 * 120 * sin(t * 0.6) - x * 60 * u, r = 10 + 190 * u * u, on = floor(u * u * 9 - t * 7) % 2; g.fillStyle = on ? '#6d7078' : '#777b84'; g.fillRect(c - r, y, r * 2, h * 0.06); g.fillStyle = on ? '#fff' : '#e56b6b'; g.fillRect(c - r - 5 * u - 2, y, 6 * u + 2, h * 0.06); g.fillRect(c + r, y, 6 * u + 2, h * 0.06); }
+    [0, 1, 2].forEach((i) => { const u = (t * 0.45 + i / 3) % 1, y = h * (0.42 + 0.5 * u * u); ball(g, w / 2 + (1 - u) ** 2 * 120 * sin(t * 0.6) + (i - 1) * 150 * u * u, y - 20 * u, 3 + 12 * u, '#ffd84d'); });
+    const k = w / 2 + x * 70; g.save(); g.translate(k, h * 0.85); g.rotate(x * 0.16); g.fillStyle = '#23323c'; g.fillRect(-34, 4, 16, 20); g.fillRect(18, 4, 16, 20); g.fillStyle = '#e8893a'; g.fillRect(-26, -8, 52, 24); ball(g, 0, -20, 14, '#e6cfa4'); g.restore();
+  };
+  const tv = screen(384, 216, ctx.tvScreenMat, 14, (g, w, h, t) => { if (ctx.gaming) { g.globalAlpha = 1; race(g, w, h, t); return; } g.globalAlpha = 1; films[(first + floor(t / 24)) % films.length](g, w, h, t); const cut = (t % 24) / 0.5; if (cut < 1 && t > 1) { g.fillStyle = `rgba(20,24,29,${1 - cut})`; g.fillRect(0, 0, w, h); } });
   const lap = screen(256, 176, ctx.laptopScreenMat, 10, (g, w, h, t) => {
     g.fillStyle = '#f3f8f6'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8893a'; g.fillRect(0, 0, w, 22);
     const chars = t * 9, per = 26, line = floor(chars / per), top = max(0, line - 6);
@@ -116,6 +122,7 @@ export function installLively(ctx) {
       add('body', 'z', 0.03 * k.read * sin(t * 0.9)); b.body.position.y += 0.014 * k.read * laugh * abs(sin(t * 11));
       kick(0.09 * k.read, 1.7);
     }
+    if (k.tv <= 0.01 && ctx.gaming) tv(t);
     if (k.tv > 0.01) {
       const laugh = moment(t, 12, 2.2, 8), lean = moment(t, 17, 4, 9), cheer = moment(t, 29, 2, 10, 0.7);
       add('body', 'z', k.tv * (0.05 * sin(t * 1.4) + 0.07 * lean)); add('body', 'x', 0.09 * k.tv * lean);

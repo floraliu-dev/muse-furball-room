@@ -9,6 +9,7 @@
 //    "move": "knit", "hold": "yarn"}  one of your own
 
 import { moment } from './lively.js';
+import { USES, installUses } from './use.js';
 
 const FACE_CAMERA = Math.PI / 4;
 
@@ -112,8 +113,9 @@ export function readActions(list, props, warnings) {
     const own = a && typeof a === 'object';
     const base = ACTIONS[own ? a.use : a];
     if (!own && !Object.hasOwn(ACTIONS, a)) { warnings.push(`Unknown action "${a}". Use: ${Object.keys(ACTIONS).join(', ')}, or describe your own.`); continue; }
-    const d = { label: base ? base[0] : 'Something new', icon: base ? base[2] : PLAIN_ICON, at: 'center', arms: 'rest', move: 'sway', hold: '', sit: false, face: '', ...(base ? base[1] : {}) };
+    const d = { label: base ? base[0] : 'Something new', icon: base ? base[2] : PLAIN_ICON, at: 'center', arms: 'rest', move: 'sway', hold: '', sit: false, face: '', use: base ? (own ? a.use : a) : '', ...(base ? base[1] : {}) };
     if (own) {
+      if (['at', 'arms', 'move', 'hold', 'sit', 'face'].some((x) => a[x] !== undefined)) d.use = ''; // her own way of doing it
       if (typeof a.label === 'string' && a.label.trim()) d.label = a.label.trim().slice(0, 24);
       const choose = (key, options) => {
         if (a[key] === undefined || a[key] === '') return;
@@ -161,6 +163,25 @@ export function installExtras(ctx) {
     return best;
   }
 
+  // Right up to the thing (or onto its seat), by way of the nearest open spot.
+  // The last step is a short one, over nothing but the thing itself.
+  function comeTo(g, u) {
+    const c = Math.cos(g.turn || 0), n = Math.sin(g.turn || 0), y = g.y || 0, map = ctx.floorAt(y).collision;
+    const X = g.x + u.pos[0] * c + u.pos[1] * n, Z = g.z - u.pos[0] * n + u.pos[1] * c;
+    let best = null, score = Infinity;
+    for (let r = 0; r <= 1.5; r += 0.1) for (let i = 0; i < (r ? 24 : 1); i++) {
+      const a = i / 24 * Math.PI * 2, x = X + Math.sin(a) * r, z = Z + Math.cos(a) * r, d = map.distanceAt(x, z);
+      if (d < 0.44) continue;
+      let over = 0; for (let k = 1; k < 10; k++) over += map.topAt(X + (x - X) * k / 10, Z + (z - Z) * k / 10) > 0.12 ? r / 10 : 0;
+      const v = r + over * 2.5 - Math.min(d, 0.7) * 0.4;
+      if (v >= score) continue;
+      ctx.findPath(ctx.ENTRY.home, [x, z, y]);
+      if (ctx.routeBlocked || ctx.routeTight) continue;
+      score = v; best = [x, z, y];
+    }
+    return best && { pos: [X, Z, y], entry: best, heading: ctx.normAng((g.turn || 0) + (u.turn === undefined ? Math.PI : u.turn)) };
+  }
+
   const bar = document.getElementById('activityBar');
   ctx.style.actions.forEach((d, i) => {
     const name = 'extra' + (i + 1), seat = seats[d.at];
@@ -170,23 +191,31 @@ export function installExtras(ctx) {
       ctx.SETTLE_LIFT[name] = ctx.SETTLE_LIFT[seat];
     } else {
       let g = things[d.at];
-      pos = standBy(g);
-      if (!pos && d.at === 'plants') { g = things.corner; pos = standBy(g); } // the other plants
-      if (!pos && d.at === 'plants') { g = things.kitchen; pos = standBy(g); }
-      entry = pos;
-      if (!pos) { ctx.navWarnings.push(`No room to stand for "${d.label}", so it was left out.`); return; }
-      const roomward = d.face ? d.face === 'room' : d.at === 'center';
-      heading = roomward ? FACE_CAMERA : Math.atan2(g.x - pos[0], g.z - pos[1]);
-      if (d.at === 'window') heading = Math.atan2(g.look[0] - pos[0], g.look[1] - pos[1]);
+      const u = d.use && USES[d.use], close = u && u.pos && comeTo(g, u);
+      if (close) ({ pos, entry, heading } = close);
+      else {
+        pos = standBy(g);
+        if (!pos && d.at === 'plants') { g = things.corner; pos = standBy(g); } // the other plants
+        if (!pos && d.at === 'plants') { g = things.kitchen; pos = standBy(g); }
+        entry = pos;
+        if (!pos) { ctx.navWarnings.push(`No room to stand for "${d.label}", so it was left out.`); return; }
+        const roomward = d.face ? d.face === 'room' : d.at === 'center' || d.at === 'camera';
+        heading = roomward ? FACE_CAMERA : Math.atan2(g.x - pos[0], g.z - pos[1]);
+        if (d.at === 'window') heading = Math.atan2(g.look[0] - pos[0], g.look[1] - pos[1]);
+        if (u && u.pos) d.use = ''; // cannot get close: does it from where she stands
+      }
       base = ctx.POSES.stand;
-      if (d.sit) base = { ...ctx.POSES.tv, rootY: -0.1, bodyPY: 0 };
+      const root = u && d.use ? u.root || 0 : 0;
+      if (u && d.use ? u.sit : d.sit) base = { ...ctx.POSES.tv, rootY: root || -0.1, bodyPY: 0 }; else if (root) base = { ...base, rootY: root };
+      if (root) ctx.SETTLE_LIFT[name] = 0.2;
     }
     const [lx, lz, rx, rz] = ARMS[d.arms];
-    ctx.POSES[name] = { ...base, armLRX: lx, armLRZ: lz, armRRX: rx, armRRZ: rz };
+    ctx.POSES[name] = d.use && USES[d.use] ? { ...base } : { ...base, armLRX: lx, armLRZ: lz, armRRX: rx, armRRZ: rz };
     const label = ctx.t(d.label);
     ctx.ACT[name] = { node: name, pos, heading, pose: name, label, bubble: '', extra: d };
     ctx.ENTRY[name] = entry;
     ctx.extraActs.push(name);
+    if (ctx.propSpots[d.at]) ctx.propSpots[d.at].group.userData.act = name;
 
     const b = document.createElement('button');
     b.className = 'ctl'; b.type = 'button';
@@ -199,13 +228,14 @@ export function installExtras(ctx) {
 
   // names in the person's own language
   for (const [k, v] of Object.entries(ctx.style.labels)) {
-    const b = document.querySelector ? document.querySelector(`[data-act="${k}"]`) || document.getElementById({ hello: 'btnGreet', auto: 'btnAuto', view: 'btnView' }[k]) : null;
+    const b = document.querySelector ? document.querySelector(`[data-act="${k}"]`) || document.getElementById({ hello: 'btnGreet', view: 'btnView' }[k] || '') : null;
     if (!b || !b.setAttribute) continue;
     b.setAttribute('aria-label', v);
     const text = b.classList.contains('ctl') ? b.lastElementChild : b;
     text.textContent = v;
   }
 
+  installUses(ctx);
   const held = {}, k = { move: 0 };
   let lastMove = null;
   function item(name) {
@@ -220,8 +250,9 @@ export function installExtras(ctx) {
   }
   // called every frame after the basic pose is set
   ctx.animateExtra = (dt, t) => {
-    const d = ctx.ACT[ctx.activity].extra, here = d && ctx.mode === 'idle';
-    const next = ctx.targetAct && ctx.ACT[ctx.targetAct].extra, arriving = ctx.mode === 'settleIn' && next;
+    const plain = (x) => (x && !(x.use && USES[x.use]) ? x : null);
+    const d = plain(ctx.ACT[ctx.activity].extra), here = d && ctx.mode === 'idle';
+    const next = ctx.targetAct && plain(ctx.ACT[ctx.targetAct].extra), arriving = ctx.mode === 'settleIn' && next;
     const want = (here && d.hold) || (arriving && next.hold) || '';
     ctx.holdingBook = want === 'book';
     if (want && want !== 'book') item(want);
@@ -229,12 +260,9 @@ export function installExtras(ctx) {
       h.k += ((n === want ? 1 : 0) - h.k) * Math.min(1, dt * 6);
       h.parts.forEach((w) => { w.visible = h.k > 0.03; w.scale.setScalar(Math.max(0.001, h.k)); });
     }
-    // the guitar on its stand is the one she plays
-    const g = ctx.propSpots.guitar;
-    if (g) g.group.children[0].visible = !(held.guitar && held.guitar.k > 0.5);
     if (here) lastMove = d.move;
     k.move += ((here ? (ctx.reduced ? 0.45 : 1) : 0) - k.move) * Math.min(1, dt * 4);
-    if (k.move < 0.01 || !lastMove) return;
+    if (k.move < 0.01 || !lastMove) { ctx.animateUse(dt, t); return; }
     const o = { lx: 0, lz: 0, rx: 0, rz: 0, bx: 0, bz: 0, hx: 0, hy: 0, hz: 0, y: 0, turn: 0 }, b = ctx.bones;
     MOVES[lastMove](o, t);
     // small moments of her own, whatever she is doing: a look around, a sway, a happy bounce
@@ -245,5 +273,6 @@ export function installExtras(ctx) {
     b.body.rotation.x += o.bx * k.move; b.body.rotation.z += o.bz * k.move; b.body.position.y += o.y * k.move;
     b.head.rotation.x += o.hx * k.move; b.head.rotation.y += o.hy * k.move; b.head.rotation.z += o.hz * k.move;
     ctx.mao.rotation.y += o.turn * k.move;
+    ctx.animateUse(dt, t);
   };
 }
