@@ -9,9 +9,9 @@ nudge it. Built with [three.js](https://threejs.org/) and
 no accounts, no tracking, no network calls beyond loading the page's
 own files.
 
-[![Different homes, the loft, activities, turning the room, day to night](../docs/demo.webp)](../docs/demo.mp4)
+[![Different homes, the loft, activities, turning the room, day to night](../docs/demo.webp)](https://cdn.jsdelivr.net/gh/floraliu-dev/muse-furball-room@2ab003f818ffe3e79d529bfea7b2242faedf8968/docs/demo.mp4)
 
-**[Watch the film with sound (52 seconds)](../docs/demo.mp4)**
+**[Watch the film with sound (52 seconds)](https://cdn.jsdelivr.net/gh/floraliu-dev/muse-furball-room@2ab003f818ffe3e79d529bfea7b2242faedf8968/docs/demo.mp4)**
 
 What the room can do, with pictures of every kind of home and activity, is in
 the [main README](../README.md#2-what-it-can-do). Building
