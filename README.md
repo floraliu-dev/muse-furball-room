@@ -27,7 +27,7 @@ Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個
 
 - **所在地**：時鐘、白天黑夜和作息都跟著當地時區走。
 - **窗外**：城市、小鎮、海、森林、雪山、沙漠或田野，再加上鐵塔、寶塔、橋、城堡等地標。每個城市的天際線都不同。
-- **格局**：床、沙發電視、廚房、書桌、閱讀角的位置每間都不同，房間大小和走路的路線也跟著變。有的家有閣樓和樓梯，有的有架高的角落。
+- **格局**：床、沙發電視、廚房、書桌、閱讀角的位置每間都不同，房間大小和走路的路線也跟著變。大約七成是一層的套房（寬、方、縱深、長條都有），三成有閣樓和樓梯。
 - **家具和裝潢**：溫馨、北歐、日式、工業風、復古、浪漫、現代、鄉村八種家具，加上不同的牆面、地板、窗型，以及屋外的花園、海、雪地或雲。
 - **獨一無二**：就算 Muse 還不了解你，每間房間也會自動不同。
 - **風格**：牆面、地板、家具、背景的顏色，以及天氣。
@@ -46,7 +46,7 @@ Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個
 
 ### 每個家都不一樣
 
-![九個不同的家：格局、樓層、家具和背景都不同](docs/homes.webp)
+![九個例子，每個人的家都會另外生成：格局、樓層、家具和背景都不同](docs/homes.webp)
 
 ### 它會做什麼
 
@@ -134,7 +134,7 @@ Every room can be different:
 
 - **Place:** the clock, daylight and daily routine follow the local time zone.
 - **Window:** a city, town, sea, forest, mountains, desert or fields, with a landmark such as an iron tower, pagoda, bridge or castle. Every city gets its own skyline.
-- **Floor plan:** bed, sofa and TV, kitchen, desk and reading chair stand somewhere else in every home. Room size and walking routes change with them, and some homes have a loft with stairs or a raised corner.
+- **Floor plan:** bed, sofa and TV, kitchen, desk and reading chair stand somewhere else in every home. Room size and walking routes change with them, and so does the shape of the room. About seven in ten homes are on one floor, three have a loft with stairs.
 - **Furniture and finish:** cosy, nordic, Japanese, industrial, retro, romantic, modern or rustic furniture, with different walls, floors and windows, and a garden, sea, snow or clouds outside.
 - **One of a kind:** even when Muse does not know you yet, every home comes out different.
 - **Style:** colours of the walls, floor, furniture and background, and the weather.
@@ -153,7 +153,7 @@ If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://g
 
 ### No two homes are alike
 
-![Nine different homes, each with its own floor plan, floors, furniture and surroundings](docs/homes.webp)
+![Nine examples; every person gets a new one, each with its own floor plan, floors, furniture and surroundings](docs/homes.webp)
 
 ### What it can do
 

@@ -12,7 +12,7 @@
 //     "window":   "sea",
 //     "landmark": "bridge",
 //     "weather":  "sunny",
-//     "floors":   "loft",  "size": "medium",  "furniture": "nordic",
+//     "floors":   "loft",  "size": "medium",  "shape": "square",  "furniture": "nordic",
 //     "wallpaper": "boards", "flooring": "planks", "windowShape": "arch", "ground": "sea",
 //     "arrange":  {"bed":"upstairs","desk":"window"},
 //     "routine":  "late",
@@ -34,7 +34,7 @@ import { deviceZone, placeFor } from './places.js';
 import { LANGUAGES, pickLanguage } from './i18n.js';
 import { ACTIONS, MAX_ACTIONS, readActions } from './extras.js';
 import { LAYOUTS, ROUTINES, lookFor, ownSeed, randomFrom } from './looks.js';
-import { CORE, FLOORS, SIZES as ROOM_SIZES, SPOTS, WINDOW_SHAPES } from './plan.js';
+import { CORE, FLOORS, SHAPES, SIZES as ROOM_SIZES, SPOTS, WINDOW_SHAPES } from './plan.js';
 import { FURNITURE } from './restyle.js';
 import { readPiece } from './custom.js';
 import { FLOORINGS, GROUNDS, WALLPAPERS } from './shell.js';
@@ -43,9 +43,9 @@ export const COLOR_KEYS = ['wall', 'floor', 'wood', 'fabric', 'accent', 'rug', '
 export const WINDOWS = ['taipei', 'city', 'town', 'sea', 'forest', 'mountains', 'desert', 'fields'];
 export const WEATHER = ['sunny', 'cloudy', 'rain', 'snow'];
 const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weather', 'layout', 'routine', 'props', 'actions', 'labels', 'language', 'seed',
-  'floors', 'size', 'furniture', 'wallpaper', 'flooring', 'ground', 'windowShape', 'arrange'];
+  'floors', 'size', 'shape', 'furniture', 'wallpaper', 'flooring', 'ground', 'windowShape', 'arrange'];
 // the home itself: what can be chosen, and what goes well with the view
-const HOME = { floors: FLOORS, size: ROOM_SIZES, furniture: Object.keys(FURNITURE), wallpaper: WALLPAPERS, flooring: FLOORINGS, ground: GROUNDS, windowShape: WINDOW_SHAPES };
+const HOME = { floors: FLOORS, size: ROOM_SIZES, shape: SHAPES, furniture: Object.keys(FURNITURE), wallpaper: WALLPAPERS, flooring: FLOORINGS, ground: GROUNDS, windowShape: WINDOW_SHAPES };
 const GROUND_FOR = { sea: ['sea', 'sand', 'deck'], forest: ['garden', 'pond', 'deck'], mountains: ['snow', 'garden', 'clouds'], desert: ['sand', 'deck'], fields: ['garden', 'pond'], town: ['garden', 'deck', 'plain'], city: ['deck', 'plain', 'clouds', 'garden'], taipei: ['deck', 'garden', 'plain', 'clouds'] };
 // where a piece of furniture should stand; "tv" and "sofa" are one corner
 const PIECE_NAMES = { bed: 'bed', tv: 'living', sofa: 'living', living: 'living', kitchen: 'kitchen', desk: 'desk', armchair: 'read', read: 'read' };
@@ -55,7 +55,7 @@ export const MAX_PROPS = 6;
 export function readStyle(text, propNames) {
   const out = { name: '', place: '', timezone: deviceZone(), colors: {}, window: '',
     landmark: '', weather: '', layout: '', routine: '', seed: '', props: [], actions: [], labels: {}, language: 'en', warnings: [],
-    floors: '', size: '', furniture: '', wallpaper: '', flooring: '', ground: '', windowShape: '', arrange: {}, custom: {}, asked: { props: [] } };
+    floors: '', size: '', shape: '', furniture: '', wallpaper: '', flooring: '', ground: '', windowShape: '', arrange: {}, custom: {}, asked: { props: [] } };
   let raw = {};
   try {
     raw = JSON.parse(text || '{}');

@@ -47,7 +47,7 @@ No two rooms should come out the same, and a page that was only copied is not fi
 
 - **Place and time:** use the city, region or country the person has mentioned in earlier conversations. There is no need to ask. If nothing is known, leave `place`, `timezone` and `window` on `auto`: the room then follows the clock of the device it is opened on and picks a matching city name and view.
 - **Style:** use hobbies, favourite places, colours and moods they have mentioned. Use at least three things they really said, spread over the kind of home, furniture, colours, window, props and routine.
-- **The home itself:** every room has its own floor plan. Bed, sofa and TV, kitchen, desk and reading chair stand somewhere else each time, some homes have a loft with stairs or a raised corner, and the walks between them are planned for that home. Say what fits the person (`floors`, `furniture`, `arrange`, ...) and the page works out the rest.
+- **The home itself:** every room has its own floor plan. Bed, sofa and TV, kitchen, desk and reading chair stand somewhere else each time, some homes have a loft with stairs or a raised corner, and the walks between them are planned for that home. A loft is only one of the possibilities, not the standard: choose `floors` from what is known about the person (a loft for someone who likes a hideaway or high places, `raised` for a tea or reading corner, `one` for someone who likes it open and simple), and leave it out when nothing points either way: about seven in ten homes are then on one floor and three have a loft. Say what fits the person (`floors`, `furniture`, `arrange`, ...) and the page works out the rest.
 - **Seed:** always set `seed` to a random word made up for this room. Whatever is left out is then filled in from it, so the room is one of a kind even when little is known, and it stays the same for every visitor.
 
 ### How it goes for the person
@@ -100,6 +100,7 @@ Keep private things out. The place is a city or larger, never an address or neig
 | `weather` | `sunny`, `cloudy`, `rain`, `snow`. It stays as set; the page does not look up live weather. |
 | `floors` | `one`, `raised` (a corner a few steps up), `loft` (a second floor with stairs) |
 | `size` | `small`, `medium`, `large` |
+| `shape` | `wide`, `square`, `deep`, `long`: the outline of the room |
 | `furniture` | `cozy`, `nordic`, `japanese`, `industrial`, `retro`, `romantic`, `modern`, `rustic`. Changes the bed, sofa, armchair, tables, TV, desk, kitchen, shelves and lamp. |
 | `arrange` | Where things stand. `bed`, `tv`, `kitchen`, `desk`, `armchair`, each `left`, `right`, `back`, `front`, `center`, `window` or `upstairs` (not the kitchen). For example `{"bed": "window", "desk": "upstairs"}`. Two or three wishes work best. |
 | `wallpaper` | `plain`, `stripes`, `panels`, `brick`, `dots`, `tiles`, `boards`, `twotone`, `leaves`, `checks` |

@@ -89,7 +89,7 @@ for (const [a, from] of Object.entries(spots)) for (const [b, to] of Object.entr
 
 if (ctx.plan) {
   const p = ctx.plan, s = ctx.style;
-  console.log(`Home: ${p.RW.toFixed(1)} x ${p.RD.toFixed(1)}, ${p.floors}${p.deck ? ` with ${p.deck.upstairs.join(' and ')} upstairs` : ''}, ${s.furniture} furniture, ${s.wallpaper} walls, ${s.flooring} floor, ${s.ground} outside.`);
+  console.log(`Home: ${p.RW.toFixed(1)} x ${p.RD.toFixed(1)} (${p.shape}), ${p.floors}${p.deck ? ` with ${p.deck.upstairs.join(' and ')} upstairs` : ''}, ${s.furniture} furniture, ${s.wallpaper} walls, ${s.flooring} floor, ${s.ground} outside.`);
   if (p.wishesMissed) console.log(`${p.wishesMissed} of ${p.asked} wishes in "arrange" did not work out in this floor plan. Try another seed.`);
 }
 console.log(`Room: ${ctx.style.place}, ${ctx.style.window}, layout ${ctx.style.layout || 'own floor plan'}, props ${ctx.style.props.join(' ') || 'none'}, seed ${ctx.style.seed}.`);

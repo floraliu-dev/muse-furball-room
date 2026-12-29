@@ -12,7 +12,7 @@ const VIEWS = { auto: 'My area', city: 'City', town: 'Town', sea: 'Sea', forest:
 const HOMES = { one: 'One floor', raised: 'A raised corner', loft: 'Two floors' };
 const KINDS = { cozy: 'Cosy', nordic: 'Nordic', japanese: 'Japanese', industrial: 'Industrial', retro: 'Retro', romantic: 'Romantic', modern: 'Modern', rustic: 'Rustic' };
 const ROUTINE = { early: 'Morning', usual: 'In between', late: 'Night' };
-const PERSONAL = ['name', 'colors', 'window', 'landmark', 'props', 'actions', 'layout', 'routine', 'floors', 'size', 'furniture', 'wallpaper', 'flooring', 'ground', 'windowShape', 'arrange'];
+const PERSONAL = ['name', 'colors', 'window', 'landmark', 'props', 'actions', 'layout', 'routine', 'floors', 'size', 'shape', 'furniture', 'wallpaper', 'flooring', 'ground', 'windowShape', 'arrange'];
 
 // The page's own style block, plus what this visitor picked before.
 export function personalStyle(text) {

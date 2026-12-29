@@ -42,6 +42,7 @@ export const ZONES = {
 export const CORE = ['living', 'bed', 'kitchen', 'desk', 'read'];
 export const FLOORS = ['one', 'raised', 'loft'];
 export const SIZES = ['small', 'medium', 'large'];
+export const SHAPES = ['wide', 'square', 'deep', 'long'];
 export const SPOTS = ['left', 'right', 'back', 'front', 'center', 'window', 'upstairs'];
 export const WINDOW_SHAPES = ['wide', 'grid', 'arch', 'round', 'panels'];
 
@@ -70,8 +71,10 @@ export function makePlan(style, sizes) {
   const rnd = randomFrom('home:' + style.seed);
   const pick = (list) => list[Math.floor(rnd() * list.length)];
   const up = Object.keys(style.arrange).filter((k) => style.arrange[k] === 'upstairs' && k !== 'kitchen');
-  let floors = style.floors || (up.length ? 'loft' : pick(['one', 'one', 'one', 'raised', 'raised', 'loft', 'loft', 'loft']));
+  // seven in ten homes are on one floor (two of those with a raised corner), three have a loft
+  let floors = style.floors || (up.length ? 'loft' : pick(['one', 'one', 'one', 'one', 'one', 'raised', 'raised', 'loft', 'loft', 'loft']));
   let upstairs = up, best = null, found = 0, right = false, kitchen = 'back', since = 0;
+  let shape = style.shape || (floors === 'loft' ? 'wide' : pick(SHAPES));
   // a home grows when what was asked for does not fit
   const sizesUp = [...SIZES, 'grand'], wanted = style.asked ? style.asked.props : [];
   let size = style.size;
@@ -79,14 +82,14 @@ export function makePlan(style, sizes) {
   const lacks = (p) => p.missing.filter((n) => wanted.includes(n)).length;
   for (let round = 0; round < 1300; round++) {
     if (found >= 4) { if (lacks(best) && round < 1100 && grow()) found = 0; else break; }
-    if (round % 170 === 169 && !best) grow();
+    if (round % 170 === 169 && !best) { grow(); if (!style.shape) shape = floors === 'loft' ? 'wide' : pick(SHAPES); }
     // The main choices stay for a while, so that the kinds of homes that are
     // easy to furnish do not crowd out the others. After many misses, one floor.
     if (since++ % 170 === 0 && !found) { right = rnd() < 0.45; kitchen = pick(['left', 'back']); }
     if (!up.length && round % 170 === 0 && round < 850 && !found) upstairs = pick([['bed'], ['bed'], ['desk'], ['read'], ['desk', 'read'], ['living']]);
     if (round === 850 && !best) { if (style.floors && !up.length) { upstairs = ['bed']; right = true; kitchen = 'left'; since = 1; } else floors = 'one'; }
     if (round === 1050 && !best) floors = 'one';
-    const p = attempt(style, sizes, rnd, floors, floors === 'one' ? [] : upstairs, right, kitchen, size);
+    const p = attempt(style, sizes, rnd, floors, floors === 'one' ? [] : upstairs, right, kitchen, size, shape);
     if (!p) continue;
     found++;
     if (!best || lacks(p) < lacks(best) || (lacks(p) === lacks(best) && p.score > best.score)) best = p;
@@ -95,14 +98,18 @@ export function makePlan(style, sizes) {
   return best;
 }
 
-function attempt(style, sizes, rnd, floors, upstairs, right, kitchen, wantedSize) {
+function attempt(style, sizes, rnd, floors, upstairs, right, kitchen, wantedSize, shape) {
   const pick = (list) => list[Math.floor(rnd() * list.length)], between = (a, b) => a + rnd() * (b - a);
   const wishes = style.arrange;
   const size = wantedSize || pick(SIZES);
-  const RW = { small: between(10.7, 11.2), medium: between(11.2, 11.9), large: between(12, 13), grand: between(13, 14) }[size] + (floors === 'loft' ? 0.5 : 0);
-  const RD = { small: between(8, 8.4), medium: between(8.3, 8.9), large: between(9, 9.7), grand: between(9.8, 10.6) }[size] + (floors === 'loft' ? 0.5 : 0);
+  let RW = { small: between(10.7, 11.2), medium: between(11.2, 11.9), large: between(12, 13), grand: between(13, 14) }[size] + (floors === 'loft' ? 0.5 : 0);
+  let RD = { small: between(8, 8.4), medium: between(8.3, 8.9), large: between(9, 9.7), grand: between(9.8, 10.6) }[size] + (floors === 'loft' ? 0.5 : 0);
+  // the same floor space in another shape
+  if (shape === 'square') RW = RD = (RW + RD) / 2;
+  if (shape === 'deep') [RW, RD] = [RD, RW];
+  if (shape === 'long') [RW, RD] = [RW * 1.13, Math.max(7.4, RD * 0.9)];
   const room = [-RW / 2, -RD / 2, RW / 2, RD / 2];
-  const plan = { RW, RD, WH: between(3.55, 4), floors, size, deck: null, zones: {}, props: [], windows: [], items: [], missing: [], wishes: 0, asked: 0 };
+  const plan = { RW, RD, WH: between(3.55, 4), floors, size, shape, deck: null, zones: {}, props: [], windows: [], items: [], missing: [], wishes: 0, asked: 0 };
   const ground = { y: 0, rect: room, left: true, back: true, items: [] }, levels = [ground];
 
   // ---- the second floor: a loft you can walk under, or a raised part ----
@@ -167,7 +174,7 @@ function attempt(style, sizes, rnd, floors, upstairs, right, kitchen, wantedSize
   const low = deck && deck.loft && deck.left ? [] : spans.filter((s) => s.b - s.a >= 3.7 && s.level === 0);
   const main = pick(low) || pick(spans.filter((s) => s.b - s.a >= 3.2 && (low.length || s.level === 1))) || pick(spans.filter((s) => s.b - s.a >= 3.2));
   if (!main) return null;
-  const shape = style.windowShape || pick(WINDOW_SHAPES);
+  const pane = style.windowShape || pick(WINDOW_SHAPES);
   const addWindow = (s, form) => {
     const w = { wide: 3.3, grid: 3, arch: 2.6, round: 2.1, panels: 3.1 }[form] * (s.h < 2 ? 0.8 : 1), at = between(s.a + w / 2 + 0.1, s.b - w / 2 - 0.1);
     const win = { wall: s.wall, at, w, h: form === 'round' ? Math.min(s.h > 3 ? 2.5 : 2.1, s.h) : s.h, y: s.y, shape: form, level: s.level };
@@ -175,10 +182,10 @@ function attempt(style, sizes, rnd, floors, upstairs, right, kitchen, wantedSize
     plan.windows.push(win);
     return win;
   };
-  const view = addWindow(main, shape);
+  const view = addWindow(main, pane);
   if (rnd() < 0.55 || floors === 'loft') {
     const s = pick(spans.filter((o) => o !== main && (low.length || o.level === 1) && o.b - o.a >= 2.9 && !(o.wall === main.wall && o.level === main.level)));
-    if (s) addWindow(s, rnd() < 0.6 ? shape : pick(['round', 'arch', 'grid']));
+    if (s) addWindow(s, rnd() < 0.6 ? pane : pick(['round', 'arch', 'grid']));
   }
   // floor to stand on and look out of it
   {
