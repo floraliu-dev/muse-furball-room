@@ -18,7 +18,7 @@
 ### 目錄
 
 1. [開始使用](#1-開始使用)
-2. [看看它會什麼](#2-看看它會什麼)：[房間](#21-每個家都不一樣)、[家具](#22-八種家具風格)、[窗外和周圍](#23-窗外和周圍)、[生活](#24-自己過日子)、[動作](#25-三十多種動作)
+2. [看看它會什麼](#2-看看它會什麼)：[房間](#21-每個家都不一樣)、[家具](#22-八種家具風格)、[窗外和周圍](#23-窗外和周圍)、[生活](#24-自己過日子)、[動作](#25-三十多種動作)、[毛球的建模和動態](#26-毛球是怎麼做的)
 3. [操作方式](#3-操作方式)
 4. [改成你想要的樣子](#4-改成你想要的樣子)
 5. [更新到最新版](#5-更新到最新版)
@@ -74,7 +74,7 @@ Muse 會依你們之前的對話決定所在地和風格，用這個專案的原
 
 #### 2.5 三十多種動作
 
-五個基本動作（看電視、工作、煮飯、睡覺、看書）每間房間都有，另外還有 32 種，每間最多加四種。牠會走到或坐到東西前面，手真的放在上面：按琴鍵、轉唱片、下棋、倒咖啡。下面是其中十六種：
+五個基本動作（看電視、工作、煮飯、睡覺、看書）每間房間都有，另外還有 32 種，每間最多加四種。牠會走到或坐到東西前面，手真的放在上面：按琴鍵、轉唱片、下棋、倒咖啡。下面是其中二十種：
 
 | 工作 | 煮飯 | 看書 | 看電視 |
 |:---:|:---:|:---:|:---:|
@@ -85,8 +85,41 @@ Muse 會依你們之前的對話決定所在地和風格，用這個專案的原
 | ![跳舞](docs/actions/dance.webp) | ![運動](docs/actions/exercise.webp) | ![做瑜伽](docs/actions/yogamat.webp) | ![看星星](docs/actions/telescope.webp) |
 | **摸貓** | **摸狗** | **烤火** | **玩街機** |
 | ![摸貓](docs/actions/cattree.webp) | ![摸狗](docs/actions/petbed.webp) | ![烤火](docs/actions/fireplace.webp) | ![玩街機](docs/actions/arcade.webp) |
+| **放唱片** | **下棋** | **泡咖啡** | **餵魚** |
+| ![放唱片](docs/actions/records.webp) | ![下棋](docs/actions/chess.webp) | ![泡咖啡](docs/actions/coffeebar.webp) | ![餵魚](docs/actions/aquarium.webp) |
 
-其他還有：畫畫、看地球儀、餵魚、拍照、放唱片、修腳踏車、做木工、縫紉、泡咖啡、玩火車、下棋、照顧生態缸、伸展、冥想、澆花、看窗外、織毛線、打電動、喝茶、畫圖。
+其他還有：畫畫、看地球儀、拍照、修腳踏車、做木工、縫紉、玩火車、照顧生態缸、伸展、冥想、澆花、看窗外、織毛線、打電動、喝茶、畫圖。
+
+#### 2.6 毛球是怎麼做的
+
+毛球是真正的 3D 模型，每個動作用的都是同一隻，沒有用平面圖片代替。
+
+![從模型、骨架、上色到長出二十層毛](docs/doll-build.webp)
+
+| 部分 | 做了什麼 |
+|---|---|
+| 模型 | 42,784 個三角形。臉完全固定在頭骨上，轉頭和彎腰時五官不會變形 |
+| 骨架 | 六根骨頭：身體、頭、雙手、雙腳。腳和肚子的交界收得很窄，走路時肚子不會跟著腿晃 |
+| 毛 | 二十層毛疊在身體外面，跟著骨架一起動，毛尖會自然下垂。臉上不長毛 |
+| 手 | 做動作時，手會對準物品上的實際位置，所以房間怎麼擺都碰得到 |
+| 被子 | 1,681 個點，每一格畫面都依牠當下的身體重新計算，會蓋上，也會滑下來 |
+
+![毛髮特寫：沒有毛、七層、二十層](docs/doll-fur.webp)
+
+**走路**
+
+<img src="docs/doll-walk.webp" width="300" alt="毛球走路的側面慢動作">
+
+- 前進速度由步伐大小算出來，腳踩下去不會在地上滑。上圖是慢動作，實際走完左右兩步約 0.35 秒。
+- 小步快走，重心只輕輕左右移，身體傾斜不到一度，看起來不會搖搖晃晃。
+- 起步會慢慢加速，快到時會減速，並提早轉向要面對的東西。
+- 路線會繞開家具、走在通道中間，再把轉角修圓。
+
+**3D 渲染**
+
+- 光線有太陽、天空光、正面補光和背光，再加上室內的燈，整體會跟著白天和晚上變化。
+- 陰影是柔邊的，顏色用電影常見的 ACES 曲線處理，亮部不會死白。
+- 在較慢的裝置上，會先把毛減到十四層或十層，不會降低畫面解析度。
 
 ### 3. 操作方式
 
@@ -205,7 +238,7 @@ A long-haired furball that lives its own life in a small 3D room. Paste the link
 ### Contents
 
 1. [Get started](#1-get-started)
-2. [What it can do](#2-what-it-can-do): [homes](#21-no-two-homes-are-alike), [furniture](#22-eight-furniture-styles), [views](#23-views-and-surroundings), [daily life](#24-a-life-of-its-own), [activities](#25-more-than-thirty-activities)
+2. [What it can do](#2-what-it-can-do): [homes](#21-no-two-homes-are-alike), [furniture](#22-eight-furniture-styles), [views](#23-views-and-surroundings), [daily life](#24-a-life-of-its-own), [activities](#25-more-than-thirty-activities), [the furball itself](#26-how-the-furball-is-made)
 3. [Controls](#3-controls)
 4. [Make it yours](#4-make-it-yours)
 5. [Get the newest version](#5-get-the-newest-version)
@@ -261,7 +294,7 @@ It is doing something different each time you open the room. Left alone, it find
 
 #### 2.5 More than thirty activities
 
-Every room has the five basic ones (watch TV, work, cook, sleep, read). There are 32 more, up to four per room. It goes right up to each thing and puts its paws on it: pressing piano keys, turning a record, moving a chess piece, pouring coffee. Sixteen examples:
+Every room has the five basic ones (watch TV, work, cook, sleep, read). There are 32 more, up to four per room. It goes right up to each thing and puts its paws on it: pressing piano keys, turning a record, moving a chess piece, pouring coffee. Twenty examples:
 
 | Work | Cook | Read | Watch TV |
 |:---:|:---:|:---:|:---:|
@@ -272,8 +305,41 @@ Every room has the five basic ones (watch TV, work, cook, sleep, read). There ar
 | ![Dance](docs/actions/dance.webp) | ![Exercise](docs/actions/exercise.webp) | ![Yoga](docs/actions/yogamat.webp) | ![Stargaze](docs/actions/telescope.webp) |
 | **Pet the cat** | **Pet the dog** | **Warm up by the fire** | **Arcade** |
 | ![Pet the cat](docs/actions/cattree.webp) | ![Pet the dog](docs/actions/petbed.webp) | ![Warm up by the fire](docs/actions/fireplace.webp) | ![Arcade](docs/actions/arcade.webp) |
+| **Play records** | **Chess** | **Make coffee** | **Feed the fish** |
+| ![Play records](docs/actions/records.webp) | ![Chess](docs/actions/chess.webp) | ![Make coffee](docs/actions/coffeebar.webp) | ![Feed the fish](docs/actions/aquarium.webp) |
 
-Also: paint, explore the globe, feed the fish, take photos, play records, fix the bike, build something, sew, make coffee, play with trains, play chess, tend the terrarium, stretch, meditate, water the plants, look outside, knit, play games, drink tea, draw.
+Also: paint, explore the globe, take photos, fix the bike, build something, sew, play with trains, tend the terrarium, stretch, meditate, water the plants, look outside, knit, play games, drink tea, draw.
+
+#### 2.6 How the furball is made
+
+It is a real 3D model, and the same one in every activity. No flat pictures stand in for it.
+
+![From model, bones and texture to twenty layers of fur](docs/doll-build.webp)
+
+| Part | What was done |
+|---|---|
+| Model | 42,784 triangles. The face is fixed to the head bone, so its features keep their shape when it turns or bends |
+| Bones | Six: body, head, arms and legs. Legs and belly meet in a very narrow band, so the belly does not swing along with each step |
+| Fur | Twenty layers over the body that move with the bones, with tips that hang down a little. None on the face |
+| Paws | Aimed at real points on each thing, so they reach it however the room is laid out |
+| Blanket | 1,681 points, worked out again in every frame from where its body is. It pulls up, and slides down |
+
+![Fur up close: none, seven layers, twenty layers](docs/doll-fur.webp)
+
+**Walking**
+
+<img src="docs/doll-walk.webp" width="300" alt="The furball walking, from the side, in slow motion">
+
+- Its speed comes from the length of its stride, so its feet do not slide over the floor. The picture is slowed down; two steps really take about 0.35 seconds.
+- Small quick steps with a light shift of weight. The body leans less than one degree, so it does not wobble.
+- It speeds up gently, slows down before it arrives and starts turning early toward what it is going to use.
+- Routes go around the furniture, through the middle of gaps, with rounded corners.
+
+**Rendering**
+
+- Sunlight, light from the sky, a front light and a back light, plus the lamps in the room. All of it changes from day to night.
+- Shadows have soft edges, and colours go through the ACES curve known from film, so bright areas keep their detail.
+- On slower devices the fur drops to fourteen or ten layers first. The resolution of the picture is not lowered.
 
 ### 3. Controls
 
