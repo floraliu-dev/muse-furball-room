@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="furball-room-version" content="20261229-0727">
+<meta name="furball-room-version" content="20261229-0808">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
@@ -93769,6 +93769,29 @@ void main() {
         ctx2.manualGo(act);
       }
     });
+    var bar = document.getElementById("activityBar");
+    ctx2.evenRows = function evenRows() {
+      var list = bar && bar.querySelectorAll ? Array.prototype.slice.call(bar.querySelectorAll(".ctl")) : [];
+      if (!list.length || !bar.clientWidth) return;
+      list.forEach(function(b) {
+        b.style.width = "";
+      });
+      bar.style.paddingLeft = bar.style.paddingRight = "0px";
+      var gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
+      var w = Math.ceil(Math.max.apply(null, list.map(function(b) {
+        return b.getBoundingClientRect().width;
+      })));
+      var fit = Math.max(1, Math.min(5, Math.floor((bar.clientWidth + gap) / (w + gap))));
+      var perRow = Math.ceil(list.length / Math.ceil(list.length / fit));
+      var side = Math.max(0, (bar.clientWidth - perRow * w - (perRow - 1) * gap) / 2 - 1);
+      list.forEach(function(b) {
+        b.style.width = w + "px";
+      });
+      bar.style.paddingLeft = bar.style.paddingRight = side + "px";
+    };
+    window.addEventListener("resize", ctx2.evenRows);
+    ctx2.evenRows();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ctx2.evenRows);
   }
   function installAudio(ctx2) {
     ctx2.AudioEngine = /* @__PURE__ */ (function() {

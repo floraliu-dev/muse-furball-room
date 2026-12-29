@@ -163,7 +163,7 @@ Everyone gets the five basic activities. Extra ones are where a room really beco
 | `label` | Name on the button, up to 24 characters |
 | `at` | `center`, `window`, `plants`, `sofa`, `armchair`, `desk`, or any prop in the room |
 | `arms` | `rest`, `together`, `forward`, `up`, `out`, `onehand`, `sing` |
-| `move` | `still`, `sway`, `dance`, `spin`, `strum`, `paint`, `pour`, `pet`, `peer`, `stretch`, `nod`, `knit`, `wave`, `lift` |
+| `move` | `still`, `sway`, `dance`, `spin`, `strum`, `paint`, `pour`, `pet`, `peer`, `stretch`, `nod`, `knit`, `wave`, `lift`, `tap`, `drum`, `hammer`, `think` |
 | `hold` | `guitar`, `yarn`, `gamepad`, `cup`, `flower`, `ball`, `brush`, `microphone`, `dumbbells`, `wateringcan`, `book`, or leave it out |
 | `sit` | `true` to sit on the floor |
 | `use` | Start from a ready-made one and change parts of it |
@@ -187,7 +187,7 @@ For something that is not listed, use the next section.
 
 Newest first, in words that can be passed on:
 
-- **29 December 2026:** She lives her own day: a different start each time the room opens, and something new about once a minute. Every activity moves: typing, stirring, turning pages, playing. The room turns all the way round. Updates keep the person's own changes.
+- **29 December 2026:** She lives her own day: a different start each time the room opens, and something new about once a minute. Every activity moves: typing, stirring, turning pages, playing. The room turns all the way round. The activity buttons stand in even rows. Updates keep the person's own changes.
 - **29 December 2026, earlier:** Every home has its own floor plan, some with a loft and stairs. Eight furniture styles, window views, grounds around the house, and more than thirty activities.
 
 ## Bringing a room up to date

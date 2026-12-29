@@ -159,5 +159,23 @@ ctx.renderer.domElement.addEventListener('pointerup',function(e){
   else if(act&&ctx.ACT[act]){ctx.manualGo(act);}
 });
 
+
+/* ============ activity buttons in even rows: 8 = 4 + 4, 9 = 5 + 4, 6 = 3 + 3 ============ */
+var bar=document.getElementById('activityBar');
+ctx.evenRows=function evenRows(){
+  var list=bar&&bar.querySelectorAll?Array.prototype.slice.call(bar.querySelectorAll('.ctl')):[];
+  if(!list.length||!bar.clientWidth)return;
+  list.forEach(function(b){b.style.width='';});
+  bar.style.paddingLeft=bar.style.paddingRight='0px';
+  var gap=parseFloat(getComputedStyle(bar).columnGap)||0;
+  var w=Math.ceil(Math.max.apply(null,list.map(function(b){return b.getBoundingClientRect().width;})));
+  var fit=Math.max(1,Math.min(5,Math.floor((bar.clientWidth+gap)/(w+gap))));
+  var perRow=Math.ceil(list.length/Math.ceil(list.length/fit));
+  var side=Math.max(0,(bar.clientWidth-perRow*w-(perRow-1)*gap)/2-1);
+  list.forEach(function(b){b.style.width=w+'px';});
+  bar.style.paddingLeft=bar.style.paddingRight=side+'px';
+};
+window.addEventListener('resize',ctx.evenRows);ctx.evenRows();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ctx.evenRows);
 }
 
