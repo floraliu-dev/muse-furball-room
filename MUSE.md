@@ -56,7 +56,7 @@ The page is tested before it is published here, so an unchanged copy with new st
 - [ ] The clock shows the right place and time, and the window is light by day and lit up at night.
 - [ ] Music starts after the first tap. Browsers block sound before that.
 
-The GIFs in [`docs/actions/`](docs/actions) show how it should look. Muse's own preview may use software rendering, which makes the fur look rough, so check it in a normal browser too.
+The short clips in [`docs/actions/`](docs/actions) show how it should look. Muse's own preview may use software rendering, which makes the fur look rough, so check it in a normal browser too.
 
 ## 2. Make it personal
 
@@ -273,4 +273,4 @@ This runs the check first, then writes `room/dist-single/muse-furball-room.html`
 
 ## Before you share it
 
-Read [Rights](README.md#rights). Publishing or sharing is always the person's own decision.
+Read [Rights](README.md#9-rights). Publishing or sharing is always the person's own decision.

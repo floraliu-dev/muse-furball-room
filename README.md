@@ -1,6 +1,8 @@
 # Muse Furball Room · Muse 毛球小房間
 
-![One day in the room: work, cook, TV at dusk, reading, sleep and waking up](docs/demo.webp)
+[![Different homes, the loft, activities, turning the room, day to night](docs/demo.webp)](docs/demo.mp4)
+
+**[▶ 看完整影片，有聲音（52 秒）· Watch the film with sound (52 seconds)](docs/demo.mp4)**
 
 **已經有房間了？** 再貼一次連結，Muse 會先看有沒有新版本，有的話給你一個選項：**好，幫我更新** · **先不要**。你的擺設和自己改過的地方都會保留。
 
@@ -9,120 +11,183 @@
 <details name="lang">
 <summary><img src="https://img.shields.io/badge/繁體中文-5b8a5b?style=for-the-badge" alt="繁體中文"></summary>
 
-一隻長毛的毛球，住在自己的 3D 小房間裡，會走路、煮飯、看書、睡覺。把這個連結貼給你的 Muse，就能得到同一隻，再換成你喜歡的房間、加上新動作。
+一隻長毛的毛球，住在自己的 3D 小房間裡，自己過日子。把這個專案的連結貼給你的 Muse，就能得到一間只屬於你的房間。
 
 *非官方粉絲作品，與 Meta 無關。*
 
-[看有聲音的版本（48 秒）](docs/demo.mp4)
+### 目錄
 
-### 做一間你自己的
+1. [開始使用](#1-開始使用)
+2. [看看它會什麼](#2-看看它會什麼)：[房間](#21-每個家都不一樣)、[家具](#22-八種家具風格)、[窗外和周圍](#23-窗外和周圍)、[生活](#24-自己過日子)、[動作](#25-三十多種動作)
+3. [操作方式](#3-操作方式)
+4. [改成你想要的樣子](#4-改成你想要的樣子)
+5. [更新到最新版](#5-更新到最新版)
+6. [安全和隱私](#6-安全和隱私)
+7. [常見問題](#7-常見問題)
+8. [給開發者](#8-給開發者)
+9. [權利說明](#9-權利說明)
 
-把這個連結貼給你的 Muse，它問你要不要做房間時，回答「好」就可以：
+### 1. 開始使用
 
-```text
-https://github.com/floraliu-dev/muse-furball-room
-```
-
-答應後，預設會用專案提供的 HTML 和原程式建立新的 Space，不再另外詢問要用原程式還是重新製作。Muse 會依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
-
-**做的時候 Muse 可能會問你**
-
-- **能不能讀取 GitHub**：這個專案放在 GitHub，允許後 Muse 才拿得到房間。
-- **要不要用這個檔案**：房間是網頁程式，平台的安全檢查可能會請你確認。用這個檔案，得到的就是圖片裡這隻毛球；讓 Muse 自己做，會是另一隻類似的。要不要用由你決定。
-
-這個房間在瀏覽器裡執行，不會讀你的檔案，不會要你登入，也不會連到其他網站。程式碼全部公開，沒有壓縮，可以請 Muse 先看過再決定。GitHub 只會統計下載次數，不會顯示是誰下載的。
-
-每個人的房間都可以不一樣：
-
-- **所在地**：時鐘、白天黑夜和作息都跟著當地時區走。
-- **窗外**：城市、小鎮、海、森林、雪山、沙漠或田野，再加上鐵塔、寶塔、橋、城堡等地標。每個城市的天際線都不同。
-- **格局**：床、沙發電視、廚房、書桌、閱讀角的位置每間都不同，房間大小和走路的路線也跟著變。大約七成是一層的套房（寬、方、縱深、長條都有），三成有閣樓和樓梯。
-- **家具和裝潢**：溫馨、北歐、日式、工業風、復古、浪漫、現代、鄉村八種家具，加上不同的牆面、地板、窗型，以及屋外的花園、海、雪地或雲。
-- **獨一無二**：就算 Muse 還不了解你，每間房間也會自動不同。
-- **風格**：牆面、地板、家具、背景的顏色，以及天氣。
-- **動作**：除了五個基本動作，還能彈吉他、畫畫、看星星、餵魚、摸貓、跳舞、澆花、織毛線等，也能請 Muse 組出你自己的動作。
-- **自己過日子**：每次打開，牠在做的事都不一樣。放著不管，牠大約每分鐘會自己換一件事；做事時會打字、翻書、攪拌、偶爾伸懶腰，不會停著不動。
-- **轉動視角**：拖曳畫面，或按左右兩個轉動按鈕，可以把房間轉一整圈。
-- **語言**：按鈕會跟著你的語言（繁中、簡中、英、日、韓、西）。
-- **剛開始用 Muse 也可以**：按房間下方的「打造成我的」，點幾下就有自己的房間。
-- **自己的東西**：鋼琴、壁爐、腳踏車、街機、浴缸、吊床、畫架、望遠鏡等三十多種。清單上沒有的，也可以請 Muse 描述給房間，讓它蓋出來。
-
-也可以用平常說話的方式請它改：
-
-- 「把房間換成有壁爐的小書房。」
-- 「窗外改成海景。」
-- 「加一個澆花的動作。」
-
-如果 Muse 打不開連結，就下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，再附加到聊天室給它。
-
-### 更新到最新版
-
-已經有房間了？**把同一個連結再貼給你的 Muse 一次**，有新版本時選「好，幫我更新」就可以。你的設定和自己改過的地方（包括換過的角色）都會保留；新功能跟你的設定衝突時，以你的為準：
+| 你的情況 | 怎麼做 |
+|---|---|
+| 還沒有房間 | 把下面的連結貼給 Muse，它問你要不要做房間時選「好，幫我打造」 |
+| 已經有房間 | 貼同一個連結，有新版本時選「好，幫我更新」（見[第 5 節](#5-更新到最新版)） |
+| Muse 打不開連結 | 下載[房間檔案](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，附加到聊天室給它 |
+| 沒有 Muse | 下載[同一個檔案](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，用瀏覽器打開就能玩 |
 
 ```text
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-如果 Muse 只說你已經有房間了，回它「幫我更新到最新版」就可以。
+Muse 會依你們之前的對話決定所在地和風格，用這個專案的原程式做好房間，說明為什麼這間適合你，再問你想改哪裡。它還不了解你也沒關係，房間會跟著你裝置的時區走，而且每一間都不同。
 
-### 每個家都不一樣
+### 2. 看看它會什麼
 
-![九個例子，每個人的家都會另外生成：格局、樓層、家具和背景都不同](docs/homes.webp)
+#### 2.1 每個家都不一樣
 
-### 它會做什麼
+床、沙發電視、廚房、書桌和閱讀椅的位置，每間都重新安排，走路的路線也跟著重新計算。沒有特別指定時，大約七成是一層樓，三成有閣樓和樓梯。
 
-| 轉一圈 | 走路 | 打招呼 |
+![六種格局：寬、方、縱深、長條、架高一角、閣樓](docs/floor-plans.webp)
+
+#### 2.2 八種家具風格
+
+下面是同一個格局換上不同家具。床、沙發、單人椅、桌子、電視、書桌、廚房、架子和燈都會跟著換。
+
+![同一個格局的八種家具：溫馨、北歐、日式、工業風、復古、浪漫、現代、鄉村](docs/furniture.webp)
+
+#### 2.3 窗外和周圍
+
+窗外有八種景色，可以再加上鐵塔、寶塔、橋、城堡等十一種地標。房子周圍有八種環境，可以自由搭配。
+
+![八種窗景，搭配八種周圍環境](docs/views.webp)
+
+#### 2.4 自己過日子
+
+每次打開，牠在做的事都不一樣。放著不管，牠大約每分鐘會自己換一件事，也會看當地時間決定想做什麼。
+
+| 打招呼 | 走路 | 爬樓梯到閣樓 |
 |:---:|:---:|:---:|
-| ![轉一圈](docs/actions/turnaround.gif) | ![走路](docs/actions/walk.gif) | ![打招呼](docs/actions/hello.gif) |
+| ![打招呼](docs/actions/hello.webp) | ![走路](docs/actions/walk.webp) | ![爬樓梯到閣樓](docs/actions/stairs.webp) |
+| **房間轉一圈** | **白天到晚上** | **睡覺** |
+| ![房間轉一圈](docs/actions/turn.webp) | ![白天到晚上](docs/actions/daynight.webp) | ![睡覺](docs/actions/sleep.webp) |
 
-| 看電視 | 工作 |
-|:---:|:---:|
-| ![看電視](docs/actions/tv.gif) | ![工作](docs/actions/work.gif) |
-| **煮飯** | **看書** |
-| ![煮飯](docs/actions/cook.gif) | ![看書](docs/actions/read.gif) |
-| **上床睡覺** | **睡著了** |
-| ![上床睡覺](docs/actions/bedtime.gif) | ![睡著了](docs/actions/sleep.gif) |
-| **起床** | **白天到晚上** |
-| ![起床](docs/actions/wake.gif) | ![白天到晚上](docs/actions/daynight.gif) |
+#### 2.5 三十多種動作
 
-### 沒有 Muse 也能玩
+五個基本動作（看電視、工作、煮飯、睡覺、看書）每間房間都有，另外還有 32 種，每間最多加四種。下面是其中十六種：
 
-下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，用瀏覽器打開就好，整個房間都在這一個檔案裡。
+| 工作 | 煮飯 | 看書 | 看電視 |
+|:---:|:---:|:---:|:---:|
+| ![工作](docs/actions/work.webp) | ![煮飯](docs/actions/cook.webp) | ![看書](docs/actions/read.webp) | ![看電視](docs/actions/tv.webp) |
+| **彈鋼琴** | **彈吉他** | **打鼓** | **唱歌** |
+| ![彈鋼琴](docs/actions/piano.webp) | ![彈吉他](docs/actions/guitar.webp) | ![打鼓](docs/actions/drums.webp) | ![唱歌](docs/actions/sing.webp) |
+| **跳舞** | **運動** | **做瑜伽** | **看星星** |
+| ![跳舞](docs/actions/dance.webp) | ![運動](docs/actions/exercise.webp) | ![做瑜伽](docs/actions/yogamat.webp) | ![看星星](docs/actions/telescope.webp) |
+| **摸貓** | **摸狗** | **烤火** | **玩街機** |
+| ![摸貓](docs/actions/cattree.webp) | ![摸狗](docs/actions/petbed.webp) | ![烤火](docs/actions/fireplace.webp) | ![玩街機](docs/actions/arcade.webp) |
 
-想改程式的話，先安裝 [Node.js](https://nodejs.org/) 18 以上的版本：
+其他還有：畫畫、看地球儀、餵魚、拍照、放唱片、修腳踏車、做木工、縫紉、泡咖啡、玩火車、下棋、照顧生態缸、伸展、冥想、澆花、看窗外、織毛線、打電動、喝茶、畫圖。
+
+### 3. 操作方式
+
+<img src="docs/controls-zh.webp" width="520" alt="房間和下方的動作按鈕，每行數量平均">
+
+| 想做什麼 | 怎麼做 |
+|---|---|
+| 轉動房間 | 拖曳畫面，或按左右兩個轉動按鈕，可以轉一整圈 |
+| 放大縮小 | 滾輪或兩指縮放 |
+| 請牠做一件事 | 按房間下方的動作按鈕，或直接點家具 |
+| 近看牠 | 「靠近看」，再按一次回到全景 |
+| 讓牠自己過日子 | 「讓她自由活動」 |
+| 打招呼 | 「打招呼」 |
+| 音樂和音效 | 先點一下畫面，再用「音樂與音效」開關和音量調整 |
+| 不靠 Muse 自己設計 | 「打造成我的」，點幾下喜歡的東西（房間還沒有個人設定時才會出現） |
+
+### 4. 改成你想要的樣子
+
+用平常說話的方式告訴 Muse 就可以，例如「換成有壁爐的小書房」「窗外改成海景」「加一個澆花的動作」。
+
+| 可以改的 | 選擇 |
+|---|---|
+| 所在地和時區 | 任何城市。時鐘、日夜和作息都跟著走 |
+| 樓層 | 一層、架高一角、閣樓加樓梯 |
+| 大小和形狀 | 小、中、大；寬、方、縱深、長條 |
+| 家具風格 | 溫馨、北歐、日式、工業風、復古、浪漫、現代、鄉村 |
+| 家具位置 | 床、電視、廚房、書桌、單人椅各自想放哪裡 |
+| 牆面、地板、窗型 | 10 種牆面、7 種地板、5 種窗型 |
+| 顏色 | 牆、地板、木頭、布料、重點色、地毯、背景 |
+| 窗外 | 台北、城市、小鎮、海、森林、雪山、沙漠、田野，加上 11 種地標 |
+| 周圍 | 簡潔、花園、池塘、海、沙灘、雪地、雲、木平台 |
+| 天氣 | 晴、多雲、雨、雪 |
+| 自己的東西 | 鋼琴、壁爐、腳踏車、浴缸、吊床、望遠鏡等 32 種，最多放六件 |
+| 作息 | 早睡、一般、晚睡 |
+| 語言 | 繁中、簡中、英、日、韓、西，預設跟著你的裝置 |
+
+清單上沒有的家具和動作，也可以請 Muse 描述給房間，房間會照著做出來。所有設定的寫法在 [`MUSE.md`](MUSE.md#2-make-it-personal)（英文）。
+
+### 5. 更新到最新版
+
+房間不會自己更新。**再貼一次連結**，Muse 會比對版本，有新的就給你選項：**好，幫我更新** · **先不要**。
+
+- **會保留：** 你的擺設、顏色、設定，還有自己改過的地方，包括換過的角色。
+- **有衝突時：** 以你的為準，不會要你處理。
+- **Muse 只說你已經有房間：** 回它「幫我更新到最新版」。
+
+每一版更新了什麼，寫在 [What is new](MUSE.md#what-is-new)（英文）。
+
+### 6. 安全和隱私
+
+- 房間在你的瀏覽器裡執行，不會讀你的檔案、不用登入，也不會連到其他網站。
+- 程式碼全部公開而且沒有壓縮，可以請 Muse 先看過再決定要不要用。
+- GitHub 只會統計下載次數，不會顯示是誰下載的。
+- 畫面上會顯示城市名稱，分享給別人之前可以先看一下。
+
+製作時，Muse 可能會請你確認兩件事，要不要同意由你決定：
+
+- **能不能讀取 GitHub：** 這個專案放在 GitHub，允許後 Muse 才拿得到房間。
+- **要不要用這個檔案：** 房間是網頁程式，所以平台的安全檢查可能會問。用這個檔案，得到的就是圖片裡這隻毛球；讓 Muse 自己做，會是另一隻類似的。
+
+### 7. 常見問題
+
+| 問題 | 說明 |
+|---|---|
+| 沒有聲音 | 瀏覽器要先點一下畫面才能播放聲音 |
+| 天氣和外面不一樣 | 天氣是固定的設定，不是即時天氣。可以請 Muse 改 |
+| 分享出去的房間沒有更新 | 用 Share link 分享的是另一份，更新後要再分享一次 |
+| 想要另一間完全不同的 | 跟 Muse 說「再做一間新的」 |
+
+### 8. 給開發者
+
+需要 [Node.js](https://nodejs.org/) 18 以上的版本：
 
 ```sh
 cd room
 npm install
-npm run dev
+npm run dev            # 開發
+npm run check          # 檢查每條路線會不會卡住或穿過家具
+npm run build:single   # 檢查後打包成單一 HTML
 ```
-
-程式說明、換角色和加動作的方法在 [`room/README.md`](room/README.md)（英文）。
-
-### 怎麼做出來的
 
 ```mermaid
 flowchart LR
-  A[正面、側面、背面圖] --> B[3D 模型]
-  B --> C[20 層薄薄的毛]
-  B --> D[6 根骨頭：身體、頭、手、腳]
-  C --> E[毛球]
-  D --> E
-  E --> F[姿勢和走路]
-  G[用程式蓋的房間] --> H[Muse 毛球小房間]
-  F --> H
+  S[設定和 seed] --> P[格局產生器]
+  P --> R[牆、地板、家具]
+  R --> N[量出空位，規劃路線]
+  M[3D 模型] --> F[20 層毛和 6 根骨頭]
+  F --> A[姿勢、走路、小動作]
+  N --> A
+  A --> H[Muse 毛球小房間]
+  R --> H
 ```
-
-### 專案裡有什麼
 
 | 位置 | 內容 |
 |---|---|
-| [`MUSE.md`](MUSE.md) | 給 Muse 照著做的說明 |
-| [`muse/`](muse) | 整個房間的單一 HTML 檔 |
-| [`room/`](room) | 程式碼和 3D 模型 |
-| [`docs/`](docs) | 展示影片和動作 GIF |
+| [`MUSE.md`](MUSE.md) | 給 Muse 的說明：製作、設定、更新、加動作 |
+| [`muse/`](muse) | 整個房間的單一 HTML 檔和版本號 |
+| [`room/`](room) | 程式碼和 3D 模型，[`room/README.md`](room/README.md) 有每個檔案的說明 |
+| [`docs/`](docs) | 影片和圖片 |
 
-### 權利說明
+### 9. 權利說明
 
 - **角色：** 以 Meta Muse 的吉祥物 Jolly 為原型的粉絲作品。角色權利屬於原權利人，目前沒有確認可以散布的授權。
 - **窗景、家具、音樂和音效：** 全部用程式做的，沒有用照片或音檔。
@@ -133,123 +198,186 @@ flowchart LR
 <details open name="lang">
 <summary><img src="https://img.shields.io/badge/English-e8893a?style=for-the-badge" alt="English"></summary>
 
-A long-haired furball that lives in its own 3D room, where it walks, cooks, reads and sleeps. Paste this link to your Muse to get the same one, then change the room and add actions.
+A long-haired furball that lives its own life in a small 3D room. Paste the link to this project to your Muse and get a room that is yours alone.
 
 *Unofficial fan project. Not made or endorsed by Meta.*
 
-[Watch it with sound (48 seconds)](docs/demo.mp4)
+### Contents
 
-### Get your own
+1. [Get started](#1-get-started)
+2. [What it can do](#2-what-it-can-do): [homes](#21-no-two-homes-are-alike), [furniture](#22-eight-furniture-styles), [views](#23-views-and-surroundings), [daily life](#24-a-life-of-its-own), [activities](#25-more-than-thirty-activities)
+3. [Controls](#3-controls)
+4. [Make it yours](#4-make-it-yours)
+5. [Get the newest version](#5-get-the-newest-version)
+6. [Safety and privacy](#6-safety-and-privacy)
+7. [Questions](#7-questions)
+8. [For developers](#8-for-developers)
+9. [Rights](#9-rights)
 
-Paste this link to your Muse, and say yes when it asks whether to make your room:
+### 1. Get started
+
+| You | Do this |
+|---|---|
+| have no room yet | Paste the link below to Muse and choose "Yes, make my room" |
+| already have a room | Paste the same link and choose "Yes, update my room" when there is a newer version ([section 5](#5-get-the-newest-version)) |
+| see that Muse cannot open the link | Download the [room file](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and attach it to the chat |
+| do not use Muse | Download the [same file](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and open it in a browser |
 
 ```text
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-After you agree, Muse uses the project's HTML and original code to build a new Space by default, without a separate choice to recreate it. It picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
+Muse picks a place and style from your earlier conversations, builds the room from this project's own code, explains why it suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone, and it is still one of a kind.
 
-**What Muse may ask along the way**
+### 2. What it can do
+
+#### 2.1 No two homes are alike
+
+Bed, sofa and TV, kitchen, desk and reading chair stand somewhere else in every home, and the walking routes are worked out again for each. When nothing else is asked for, about seven in ten homes are on one floor and three have a loft with stairs.
+
+![Six floor plans: wide, square, deep, long, raised corner, loft](docs/floor-plans.webp)
+
+#### 2.2 Eight furniture styles
+
+The same floor plan with different furniture. Bed, sofa, armchair, tables, TV, desk, kitchen, shelves and lamp all change.
+
+![One floor plan in eight styles: cozy, nordic, Japanese, industrial, retro, romantic, modern, rustic](docs/furniture.webp)
+
+#### 2.3 Views and surroundings
+
+Eight views from the window, with eleven landmarks to add, such as an iron tower, pagoda, bridge or castle. Eight kinds of ground around the home. Mix them as you like.
+
+![Eight window views, each with a different ground around the home](docs/views.webp)
+
+#### 2.4 A life of its own
+
+It is doing something different each time you open the room. Left alone, it finds something new to do about once a minute, with the local time in mind.
+
+| Say hello | Walk | Up to the loft |
+|:---:|:---:|:---:|
+| ![Say hello](docs/actions/hello.webp) | ![Walk](docs/actions/walk.webp) | ![Up to the loft](docs/actions/stairs.webp) |
+| **All the way round** | **Day to night** | **Sleep** |
+| ![All the way round](docs/actions/turn.webp) | ![Day to night](docs/actions/daynight.webp) | ![Sleep](docs/actions/sleep.webp) |
+
+#### 2.5 More than thirty activities
+
+Every room has the five basic ones (watch TV, work, cook, sleep, read). There are 32 more, up to four per room. Sixteen examples:
+
+| Work | Cook | Read | Watch TV |
+|:---:|:---:|:---:|:---:|
+| ![Work](docs/actions/work.webp) | ![Cook](docs/actions/cook.webp) | ![Read](docs/actions/read.webp) | ![Watch TV](docs/actions/tv.webp) |
+| **Piano** | **Guitar** | **Drums** | **Sing** |
+| ![Piano](docs/actions/piano.webp) | ![Guitar](docs/actions/guitar.webp) | ![Drums](docs/actions/drums.webp) | ![Sing](docs/actions/sing.webp) |
+| **Dance** | **Exercise** | **Yoga** | **Stargaze** |
+| ![Dance](docs/actions/dance.webp) | ![Exercise](docs/actions/exercise.webp) | ![Yoga](docs/actions/yogamat.webp) | ![Stargaze](docs/actions/telescope.webp) |
+| **Pet the cat** | **Pet the dog** | **Warm up by the fire** | **Arcade** |
+| ![Pet the cat](docs/actions/cattree.webp) | ![Pet the dog](docs/actions/petbed.webp) | ![Warm up by the fire](docs/actions/fireplace.webp) | ![Arcade](docs/actions/arcade.webp) |
+
+Also: paint, explore the globe, feed the fish, take photos, play records, fix the bike, build something, sew, make coffee, play with trains, play chess, tend the terrarium, stretch, meditate, water the plants, look outside, knit, play games, drink tea, draw.
+
+### 3. Controls
+
+<img src="docs/controls-en.webp" width="520" alt="The room with its activity buttons in even rows below">
+
+| To | Do this |
+|---|---|
+| turn the room | Drag it, or use the two turn buttons, all the way round |
+| zoom | Scroll or pinch |
+| ask for an activity | Press a button under the room, or tap the furniture |
+| see it up close | **Close-up**; press again for the whole room |
+| let it live its own life | **Her own day** |
+| say hello | **Say hello** |
+| hear music and sounds | Tap the page once, then use **Music & sound** and the volume slider |
+| design it without Muse | **Make it mine**, then pick a few things you like (shown while the room has no personal settings) |
+
+### 4. Make it yours
+
+Tell Muse in your own words, for example "make it a small library with a fireplace", "let the window look out on the sea" or "add watering the plants".
+
+| What | Choices |
+|---|---|
+| Place and time zone | Any city. Clock, daylight and routine follow it |
+| Floors | One floor, a raised corner, a loft with stairs |
+| Size and shape | Small, medium, large; wide, square, deep, long |
+| Furniture | Cozy, nordic, Japanese, industrial, retro, romantic, modern, rustic |
+| Where things stand | A wish each for the bed, TV, kitchen, desk and armchair |
+| Walls, floors, windows | 10 wall finishes, 7 floorings, 5 window shapes |
+| Colours | Walls, floor, wood, fabric, accent, rug, background |
+| View | Taipei, city, town, sea, forest, mountains, desert, fields, plus 11 landmarks |
+| Ground | Plain, garden, pond, sea, sand, snow, clouds, deck |
+| Weather | Sunny, cloudy, rain, snow |
+| Things of your own | 32, such as a piano, fireplace, bicycle, bathtub, hammock or telescope; up to six per room |
+| Routine | Early, usual, late |
+| Language | English, Traditional and Simplified Chinese, Japanese, Korean, Spanish; follows your device |
+
+For furniture and activities that are not listed, Muse can describe them and the room builds them. [`MUSE.md`](MUSE.md#2-make-it-personal) explains every setting.
+
+### 5. Get the newest version
+
+A room does not update by itself. **Paste the link once more**: Muse compares versions and, if there is a newer one, offers **Yes, update my room** · **Not now**.
+
+- **What stays:** your layout, colours and settings, and your own changes, a different character included.
+- **If something does not go together:** yours wins, and you do not have to sort it out.
+- **If Muse only says that you already have a room:** answer "update it to the newest version".
+
+[What is new](MUSE.md#what-is-new) lists the changes.
+
+### 6. Safety and privacy
+
+- The room runs in your browser. It does not read your files, ask you to sign in or connect to other sites.
+- All of the code is public and readable, so you can have Muse look through it before you decide.
+- GitHub counts downloads as a number and does not show who made them.
+- The page shows the name of the city, so have a look before you share it.
+
+Muse may ask you to confirm two things along the way. Both are your choice:
 
 - **Whether it may read GitHub:** the project is kept there, and Muse needs it to get the room.
-- **Whether to use this file:** the room is a web page with code in it, so the platform's safety check may ask you to confirm. Using the file gives you the furball in the pictures; if Muse makes its own, it will be a different, similar one. The choice is yours.
+- **Whether to use this file:** the room is a web page with code in it, so the platform's safety check may ask. Using the file gives you the furball in the pictures; if Muse makes its own, it will be a different, similar one.
 
-The room runs in your browser. It does not read your files, ask you to sign in or connect to other sites. All of the code is public and readable, so you can have Muse look through it before you decide. GitHub counts downloads as a number and does not show who made them.
+### 7. Questions
 
-Every room can be different:
+| Question | Answer |
+|---|---|
+| No sound | Browsers need one tap on the page before they play sound |
+| The weather is not the weather outside | It is a setting, not live weather. Ask Muse to change it |
+| A room I shared did not update | Share link makes a separate copy, so share it again after an update |
+| I want a completely different one | Ask Muse to make another room |
 
-- **Place:** the clock, daylight and daily routine follow the local time zone.
-- **Window:** a city, town, sea, forest, mountains, desert or fields, with a landmark such as an iron tower, pagoda, bridge or castle. Every city gets its own skyline.
-- **Floor plan:** bed, sofa and TV, kitchen, desk and reading chair stand somewhere else in every home. Room size and walking routes change with them, and so does the shape of the room. About seven in ten homes are on one floor, three have a loft with stairs.
-- **Furniture and finish:** cosy, nordic, Japanese, industrial, retro, romantic, modern or rustic furniture, with different walls, floors and windows, and a garden, sea, snow or clouds outside.
-- **One of a kind:** even when Muse does not know you yet, every home comes out different.
-- **Style:** colours of the walls, floor, furniture and background, and the weather.
-- **Activities:** besides the five basic ones it can play guitar, paint, stargaze, feed fish, pet a cat, dance, water plants, knit and more, or do something Muse puts together just for you.
-- **Language:** buttons follow yours (English, Chinese, Japanese, Korean, Spanish).
-- **New to Muse?** Press **Make it mine** under the room and pick a few things you like.
-- **A life of its own:** it is doing something different each time you open the room. Left alone, it finds something new to do about once a minute, and it types, turns pages, stirs and stretches while it does.
-- **Turn the room:** drag it, or use the two turn buttons, to go all the way round.
-- **Your own things:** piano, fireplace, bicycle, arcade machine, bathtub, hammock, easel, telescope and more than twenty others. For anything else, Muse can describe it and the room builds it.
+### 8. For developers
 
- You can also ask in your own words:
-
-- "Change the room to a small library with a fireplace."
-- "Make the window look out on the sea."
-- "Add an action: watering the plants."
-
-If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and attach it to the chat.
-
-### Getting the newest version
-
-Already have a room? **Paste the same link to your Muse once more** and choose "Yes, update my room" when there is a newer version. It keeps your settings and your own changes, a different character included. Where something new does not go together with yours, yours stays:
-
-```text
-https://github.com/floraliu-dev/muse-furball-room
-```
-
-If Muse only says that you already have a room, answer "update it to the newest version".
-
-### No two homes are alike
-
-![Nine examples; every person gets a new one, each with its own floor plan, floors, furniture and surroundings](docs/homes.webp)
-
-### What it can do
-
-| All the way round | Walk | Say hello |
-|:---:|:---:|:---:|
-| ![All the way round](docs/actions/turnaround.gif) | ![Walk](docs/actions/walk.gif) | ![Say hello](docs/actions/hello.gif) |
-
-| Watch TV | Work |
-|:---:|:---:|
-| ![Watch TV](docs/actions/tv.gif) | ![Work](docs/actions/work.gif) |
-| **Cook** | **Read** |
-| ![Cook](docs/actions/cook.gif) | ![Read](docs/actions/read.gif) |
-| **Go to bed** | **Sleep** |
-| ![Go to bed](docs/actions/bedtime.gif) | ![Sleep](docs/actions/sleep.gif) |
-| **Wake up** | **Day to night** |
-| ![Wake up](docs/actions/wake.gif) | ![Day to night](docs/actions/daynight.gif) |
-
-### Without Muse
-
-Download [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and open it in a browser. The whole room is in that one file.
-
-To change the code, install [Node.js](https://nodejs.org/) 18 or newer:
+You need [Node.js](https://nodejs.org/) 18 or newer:
 
 ```sh
 cd room
 npm install
-npm run dev
+npm run dev            # develop
+npm run check          # walk every route: blocked ways, walking through furniture
+npm run build:single   # check, then pack everything into one HTML file
 ```
-
-[`room/README.md`](room/README.md) explains the code, how to swap the character and how to add an action.
-
-### How it works
 
 ```mermaid
 flowchart LR
-  A[Front, side and back pictures] --> B[3D model]
-  B --> C[20 thin layers of fur]
-  B --> D[6 bones: body, head, arms, legs]
-  C --> E[Furball]
-  D --> E
-  E --> F[Poses and walking]
-  G[Room built in code] --> H[Muse Furball Room]
-  F --> H
+  S[Settings and seed] --> P[Floor plan]
+  P --> R[Walls, floor, furniture]
+  R --> N[Free space and routes]
+  M[3D model] --> F[20 layers of fur, 6 bones]
+  F --> A[Poses, walking, small movements]
+  N --> A
+  A --> H[Muse Furball Room]
+  R --> H
 ```
-
-### What's here
 
 | Path | What it is |
 |---|---|
-| [`MUSE.md`](MUSE.md) | Instructions your Muse follows |
-| [`muse/`](muse) | The whole room in one HTML file |
-| [`room/`](room) | Source code and the 3D model |
-| [`docs/`](docs) | Demo video and action GIFs |
+| [`MUSE.md`](MUSE.md) | Guide for Muse: making, settings, updating, new actions |
+| [`muse/`](muse) | The whole room in one HTML file, and its version |
+| [`room/`](room) | Source code and 3D model; [`room/README.md`](room/README.md) explains every file |
+| [`docs/`](docs) | Video and pictures |
 
-### Rights
+### 9. Rights
 
 - **Character:** fan work based on Jolly, the mascot of Meta's Muse. Rights to the character belong to its owner, and no permission to redistribute it has been confirmed.
-- **Window view, furniture, music and sounds:** all made in code, with no photos or audio files.
+- **Window views, furniture, music and sounds:** all made in code, with no photos or audio files.
 - **Code licence:** not chosen yet. The libraries it uses are listed in [`room/THIRD-PARTY-LICENSES.md`](room/THIRD-PARTY-LICENSES.md).
 
 </details>

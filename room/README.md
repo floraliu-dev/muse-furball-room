@@ -2,24 +2,19 @@
 
 A tiny isometric 3D room where a fluffy doll lives its own daily life:
 watching TV, working at a laptop, cooking noodles, sleeping under a
-blanket, and reading on a small sofa. It decides
+blanket, reading, and up to four of 32 other activities. It decides
 what to do on its own, with your local time in mind; the buttons (**Watch TV / Work / Cook / Sleep / Read**) just
 nudge it. Built with [three.js](https://threejs.org/) and
 [Vite](https://vitejs.dev/). Everything runs locally in the browser —
 no accounts, no tracking, no network calls beyond loading the page's
 own files.
 
-![One day in the room: work, cook, TV, reading, sleep and waking up](../docs/demo.webp)
+[![Different homes, the loft, activities, turning the room, day to night](../docs/demo.webp)](../docs/demo.mp4)
 
-**[Watch the demo with sound (48 seconds)](../docs/demo.mp4)**
+**[Watch the film with sound (52 seconds)](../docs/demo.mp4)**
 
-| Watch TV | Work | Cook |
-|:---:|:---:|:---:|
-| ![Sitting on the sofa](../docs/actions/tv.gif) | ![Typing at the desk](../docs/actions/work.gif) | ![Stirring a pot on a step stool](../docs/actions/cook.gif) |
-| **Read** | **Go to bed** | **Wake up** |
-| ![Reading in the armchair](../docs/actions/read.gif) | ![Climbing into bed](../docs/actions/bedtime.gif) | ![Getting out of bed](../docs/actions/wake.gif) |
-
-More GIFs are in the [main README](../README.md). Building
+What the room can do, with pictures of every kind of home and activity, is in
+the [main README](../README.md#2-what-it-can-do). Building
 this with Muse? Give it [`MUSE.md`](../MUSE.md).
 
 > **Rights.** This is unofficial fan work. The doll model
@@ -28,6 +23,17 @@ this with Muse? Give it [`MUSE.md`](../MUSE.md).
 > No permission to redistribute the likeness has been confirmed, so do
 > not use it commercially. The furniture, textures, window view, music
 > and sound effects are all made in code, with no photos or audio files.
+
+## Contents
+
+1. [Run it](#run-it)
+2. [Controls](#controls)
+3. [Project layout](#project-layout)
+4. [Swap the doll](#swap-the-doll)
+5. [Add an activity](#add-an-activity)
+6. [Sound](#sound)
+7. [Debug API](#debug-api)
+8. [Third-party licences](#third-party-licences)
 
 ## Run it
 
@@ -81,7 +87,7 @@ the viewer's own time unless another `timezone` is set. The weather is a fixed s
 | --- | --- |
 | `index.html` | Page shell: canvas mount, clock chip, activity buttons, sound/volume/view controls, now-playing line. |
 | `src/main.js` | Entry point. Imports three.js from npm, builds the shared `ctx` object, runs every `install*` module in order. |
-| `src/style.js` | The look of the room, read from the `room-style` JSON in `index.html`: place, time zone, colours, window view, weather, props. Choices are listed in [`MUSE.md`](../MUSE.md#2-make-it-theirs). |
+| `src/style.js` | The look of the room, read from the `room-style` JSON in `index.html`: place, time zone, colours, window view, weather, props. Choices are listed in [`MUSE.md`](../MUSE.md#2-make-it-personal). |
 | `src/plan.js` | Draws the floor plan from the seed: room size, loft or raised floor, windows, and where every piece stands. Tries several and keeps the one with the best walks. |
 | `src/zones.js` | Furniture zones that can be moved, turned and put upstairs, and how to find a point in them. |
 | `src/shell.js` | Walls, windows, wallpaper, flooring, loft, stairs, railing and what the home stands on. |
@@ -129,7 +135,7 @@ from.
 
 ## Swap the doll
 
-![The furball from every side](../docs/actions/turnaround.gif)
+![The furball from every side](../docs/actions/turn.webp)
 
 Replace `public/assets/maoqiu-3d.glb` with your own model. The loader
 in `src/character.js` expects:
@@ -168,7 +174,7 @@ Every activity is the same sequence: walk to the entry point, settle into
 the pose, then move a little so it looks alive. The walk itself never
 changes:
 
-![The furball walking](../docs/actions/walk.gif)
+![The furball walking](../docs/actions/walk.webp)
 
 1. **Pose** — add an entry to `POSES` in `src/actions.js` (root
    height, body/head/arm/leg rotations). Poses blend smoothly, so a
