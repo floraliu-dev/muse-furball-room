@@ -7,7 +7,7 @@
 // Initial state, the animation loop and the window.__room debug handle.
 export function installLoop(ctx) {
 /* ============ initial state ============ */
-ctx.goActivity(ctx.scheduledActivity(),true);
+ctx.goActivity(ctx.firstActivity(),true);
 document.addEventListener('visibilitychange',function(){
   if(!document.hidden)ctx.tickClock();
 });
@@ -159,10 +159,10 @@ ctx.frame=function frame(now){
   if(ctx.spoonGroup){
     ctx.spoonGroup.visible=ctx.spoonK>0.02;
     if(ctx.spoonGroup.visible&&ctx.bones){
-      var stirA=ctx.reduced?0.6:t*1.7;
+      var stirA=t*(ctx.reduced?1.2:2.6);
       /* bowl stays in the soup, circling slowly */
-      ctx.spoonGroup.position.copy(ctx.at('kitchen',-5.12+0.055*Math.cos(stirA),1.16,
-        2.55+0.055*Math.sin(stirA)));
+      ctx.spoonGroup.position.copy(ctx.at('kitchen',-5.12+0.075*Math.cos(stirA),1.16,
+        2.55+0.075*Math.sin(stirA)));
       /* palm anchor inside her raised camera-side hand */
       var paw=new ctx.THREE.Vector3(0.08,-0.27,0);
       ctx.bones.armL.localToWorld(paw);
@@ -234,15 +234,13 @@ ctx.frame=function frame(now){
       p.headRY+ctx.cookFaceK*0.42*ctx.COOK_SIDE-amp*0.01*Math.sin(ctx.gaitPhase)+idleK*0.05*Math.sin(t*0.98),
       p.headRZ-amp*0.012*Math.sin(ctx.gaitPhase)+idleK*0.015*Math.sin(t*1.96+1.88));
     var cookK=(ctx.activity==='cook'&&ctx.mode==='idle'&&!ctx.reduced)?1:0;
-    var workK=(ctx.activity==='work'&&ctx.mode==='idle'&&!ctx.reduced)?1:0;
     ctx.bones.armL.rotation.set(
       p.armLRX+amp*0.12*ctx.tri(cyc+0.5)+idleK*0.035*Math.sin(t*1.96+0.63)
-        +cookK*0.13*Math.sin(t*1.7)+workK*0.06*Math.sin(t*9),
+        +cookK*0.05*Math.sin(t*2.6),
       0,p.armLRZ+amp*0.03*Math.sin(ctx.gaitPhase)+idleK*0.02*Math.sin(t*1.96)
-        -cookK*0.1*Math.cos(t*1.7));
+        -cookK*0.04*Math.cos(t*2.6));
     ctx.bones.armR.rotation.set(
-      p.armRRX+amp*0.12*ctx.tri(cyc)+idleK*0.035*Math.sin(t*1.96+3.77)
-        +workK*0.06*Math.sin(t*9+Math.PI),
+      p.armRRX+amp*0.12*ctx.tri(cyc)+idleK*0.035*Math.sin(t*1.96+3.77),
       0,p.armRRZ-amp*0.03*Math.sin(ctx.gaitPhase)-idleK*0.02*Math.sin(t*1.96+3.14));
     ctx.bones.legL.rotation.set(p.legLRX+amp*ctx.LEG_A*ctx.tri(cyc),0,p.legLRZ);
     ctx.bones.legR.rotation.set(p.legRRX+amp*ctx.LEG_A*ctx.tri(cyc+0.5),0,p.legRRZ);
@@ -252,15 +250,15 @@ ctx.frame=function frame(now){
     ctx.bones.legL.position.set(rl[0],rl[1]+liftL,rl[2]);
     ctx.bones.legR.position.set(rr[0],rr[1]+liftR,rr[2]);
   }
-  if(ctx.bones)ctx.animateExtra(dt,t);
+  if(ctx.bones){ctx.animateLively(dt,t);ctx.animateExtra(dt,t);}
   /* blanket recomputed from her current body every frame */
   ctx.updateBlanket(dt);
-  /* autonomous wander: idle at home -> toddle to a clear spot, pause,
-     toddle on; the schedule still brings her to the sofa to read */
+  /* strolling: toddle to a clear spot, pause, sometimes hop, toddle on */
   if(ctx.autoMode&&!ctx.manualAct&&ctx.mode==='idle'&&ctx.activity==='home'&&
-     ctx.maoLoaded&&now>ctx.nextWanderAt&&ctx.scheduledActivity()==='home'){
+     ctx.maoLoaded&&now>ctx.nextWanderAt&&ctx.lifeAct==='home'){
     var opts=ctx.WANDER.filter(function(w){
       return Math.hypot(w[0]-ctx.mao.position.x,w[1]-ctx.mao.position.z)>1.3||Math.abs((w[2]||0)-ctx.groundY)>1;});
+    if(!ctx.reduced&&Math.random()<0.35)ctx.jumpStart=now;
     if(opts.length)ctx.walkToPoint(opts[(Math.random()*opts.length)|0]);
   }
 
@@ -359,17 +357,13 @@ ctx.frame=function frame(now){
     if(Math.abs(ctx.camera.zoom-1)<0.01)ctx.camera.zoom=1;
     ctx.camera.updateProjectionMatrix();
   }
-  /* the cook side-front view sits past the panorama azimuth limit
-     and below its polar limit (near eye height); restore both
-     limits once back at a panorama angle */
-  var az0=ctx.controls.getAzimuthalAngle();
-  ctx.controls.minAzimuthAngle=(ctx.focusMode||ctx.camTween||az0<0.24)?-1.45:0.24;
-  ctx.controls.maxAzimuthAngle=ctx.COOK_SIDE<0&&(ctx.focusMode||ctx.camTween||az0>1.33)?3.02:1.33;
+  /* the cooking view sits below the usual limit (near eye height) */
   ctx.controls.maxPolarAngle=(ctx.camCookFocus||ctx.camTween||
-    (ctx.camUserHold&&(az0<0.24||az0>1.33)))?1.42:1.24;
+    (ctx.camUserHold&&ctx.controls.getPolarAngle()>1.25))?1.42:1.24;
   if(!ctx.SOFTWARE_GL&&(ctx.frameCount%2===0||ctx.jumpStart>0||ctx.frameCount<8))ctx.renderer.shadowMap.needsUpdate=true;
   var zoomedPan=ctx.focusMode||ctx.camera.zoom>1.05;
   ctx.controls.touches.ONE=zoomedPan?ctx.THREE.TOUCH.PAN:ctx.THREE.TOUCH.ROTATE;
+  ctx.controls.mouseButtons.RIGHT=zoomedPan?ctx.THREE.MOUSE.ROTATE:ctx.THREE.MOUSE.PAN;
   ctx.controls.mouseButtons.LEFT=zoomedPan?ctx.THREE.MOUSE.PAN:ctx.THREE.MOUSE.ROTATE;
   ctx.controls.update();
   /* pan clamp: wide enough to reach all four room corners
@@ -386,10 +380,11 @@ ctx.frame=function frame(now){
   /* left wall hidden only while the camera is on the kitchen side
      of it (cooking close-up and the glide in/out); the panorama
      and every other view keep the wall */
-  var azNow=ctx.controls.getAzimuthalAngle(),near=ctx.focusMode||ctx.camTween||ctx.camUserHold;
-  ctx.leftWallGroup.visible=!(near&&azNow<0.02);
-  if(ctx.backWallGroup)ctx.backWallGroup.visible=!(near&&azNow>Math.PI/2-0.02);
-  ctx.kitchenWall.visible=ctx.COOK_SIDE<0?!(near&&azNow>Math.PI/2-0.02):ctx.leftWallGroup.visible;
+  /* seen from outside, a wall and everything on it is out of the way */
+  var azNow=ctx.controls.getAzimuthalAngle();
+  ctx.leftWallGroup.visible=Math.sin(azNow)>0.02;
+  ctx.backWallGroup.visible=Math.cos(azNow)>0.02;
+  ctx.kitchenWall.visible=ctx.COOK_SIDE<0?ctx.backWallGroup.visible:ctx.leftWallGroup.visible;
   ctx.renderer.render(ctx.scene,ctx.camera);
 };
 ctx.room.traverse(function(o){
@@ -422,6 +417,8 @@ window.__room={
   },
   setWeather:function(w){ctx.weather=w;ctx.weatherSource='manual';ctx.syncWeatherBtn();},
   auto:function(){return ctx.autoMode;},
+  life:function(){return ctx.lifeLog.slice();},
+  liveOn:function(){ctx.lifeUntil=0;ctx.manualUntil=0;ctx.tickClock();},
   weather:function(){return {cond:ctx.weather,source:ctx.weatherSource};},
   audio:function(){return ctx.AudioEngine.state();},
   roomMusic:function(on){var r=ctx.AudioEngine.setMusic(on);ctx.syncSoundLabels();return r;},

@@ -60,6 +60,7 @@ export const PROPS = {
     });
     const ball = ctx.sph(g, 0.27, new ctx.THREE.MeshStandardMaterial({ map, roughness: 0.5 }), 0, 0.84, 0);
     ball.rotation.set(0, 0.6, 0.4);
+    g.userData.alive = (t, near, dt) => { ball.rotation.y += dt * (0.12 + near * 1.6 * Math.max(0, Math.sin(t * 0.9))); };
     const ring = new ctx.THREE.Mesh(new ctx.THREE.TorusGeometry(0.31, 0.015, 8, 40), ctx.M.woodDark);
     ring.position.set(0, 0.84, 0); ring.rotation.z = 0.4; g.add(ring);
   },
@@ -69,9 +70,15 @@ export const PROPS = {
     ctx.box(g, 0.62, 0.04, 0.34, ctx.std(0xe8d3a4, 1), 0, 0.55, 0);
     ctx.box(g, 0.64, 0.4, 0.36, water, 0, 0.74, 0).castShadow = false;
     ctx.box(g, 0.68, 0.04, 0.4, ctx.M.woodDark, 0, 0.96, 0);
+    const fish = [];
+    g.userData.alive = (t, near) => fish.forEach((f, i) => { // to and fro, and up to the food when she is there
+      const v = (0.5 + i * 0.13) * (1 + near * 0.5), a = t * v + i * 2.1;
+      f.position.set(Math.sin(a) * 0.2, f.userData.y + 0.03 * Math.sin(t * 1.3 + i) + near * 0.05, 0.06 + 0.06 * Math.cos(a)); f.rotation.y = Math.cos(a) > 0 ? 0 : Math.PI;
+    });
     [[-0.18, 0.78, 0xf08a4b], [0.12, 0.7, 0xf2c14e], [0.2, 0.86, 0xf08a4b]].forEach(([x, y, col]) => {
-      ctx.sph(g, 0.05, ctx.std(col, 0.5), x, y, 0.1, 1.5, 0.9, 0.5);
-      ctx.sph(g, 0.03, ctx.std(col, 0.5), x - 0.08, y, 0.1, 0.9, 1.2, 0.4);
+      const f = new ctx.THREE.Group(); f.position.set(x, y, 0.1); f.userData.y = y; g.add(f); fish.push(f);
+      ctx.sph(f, 0.05, ctx.std(col, 0.5), 0, 0, 0, 1.5, 0.9, 0.5);
+      ctx.sph(f, 0.03, ctx.std(col, 0.5), -0.08, 0, 0, 0.9, 1.2, 0.4);
     });
     [-0.24, 0, 0.26].forEach((x) => { ctx.cyl(g, 0.01, 0.025, 0.24, ctx.M.green, x, 0.68, -0.08); });
   },
@@ -81,7 +88,9 @@ export const PROPS = {
     ctx.cyl(g, 0.22, 0.22, 0.06, ctx.M.boucle, 0.06, 0.55, 0);
     ctx.cyl(g, 0.27, 0.27, 0.07, ctx.M.boucle, -0.06, 1.07, 0);
     const cat = ctx.std(0x6f6259, 1);
-    ctx.sph(g, 0.17, cat, -0.06, 1.18, 0, 1.15, 0.6, 1);
+    const back = ctx.sph(g, 0.17, cat, -0.06, 1.18, 0, 1.15, 0.6, 1), tail = new ctx.THREE.Group(); tail.position.set(-0.24, 1.14, 0.04); g.add(tail);
+    ctx.capsule(tail, 0.022, 0.2, cat, 0, -0.12, 0);
+    g.userData.alive = (t, near) => { back.scale.y = 0.6 + 0.025 * Math.sin(t * 2.1); tail.rotation.z = (0.18 + near * 0.3) * Math.sin(t * (1.3 + near * 1.5)) - 0.15; };
     ctx.sph(g, 0.09, cat, 0.08, 1.24, 0.1);
     [0.035, 0.125].forEach((x) => { ctx.cyl(g, 0.004, 0.03, 0.07, cat, x, 1.33, 0.1, 8); });
   },
@@ -103,7 +112,9 @@ export const PROPS = {
     });
     ctx.box(g, 0.56, 0.09, 0.38, ctx.M.woodDark, 0, 0.57, 0);
     ctx.cyl(g, 0.16, 0.16, 0.02, ctx.M.black, -0.06, 0.63, 0, 36);
-    ctx.cyl(g, 0.055, 0.055, 0.024, ctx.std(0xe8893a, 0.7), -0.06, 0.632, 0);
+    const label = ctx.cyl(g, 0.055, 0.055, 0.024, ctx.std(0xe8893a, 0.7), -0.06, 0.632, 0);
+    ctx.box(label, 0.2, 0.002, 0.012, ctx.std(0x55555c, 0.3), 0, 0.013, 0); // a glint, so the turning shows
+    g.userData.alive = (t, near, dt) => { label.rotation.y -= dt * (0.6 + near * 2.9); };
     ctx.box(g, 0.02, 0.02, 0.22, ctx.M.metal, 0.17, 0.65, 0.02).rotation.y = 0.35;
   },
 };

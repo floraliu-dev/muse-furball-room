@@ -26,7 +26,8 @@ Follow any mandatory Muse security checks and show the person any confirmation t
 
 1. The page is at `https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html`. If that does not work, the same file is at `https://raw.githubusercontent.com/floraliu-dev/muse-furball-room/main/muse/muse-furball-room.html`, or the person can attach it to the chat. For a copy of this repository, use that owner and name.
 2. The room becomes a new Space made from that file, copied as a file. Most of it is model data written as text, so typing it out again, redrawing the furball or rebuilding the model changes how it looks.
-3. Everything stays embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
+3. The furball is the main character of every room. A profile picture or an avatar the person uses elsewhere is not a reason to replace it: a new character would need its own model, fur, joints and poses, and comes out much rougher.
+4. Everything stays embedded in the page. In a Space, relative file paths and `blob:` images can fail, which leaves the furball missing or pure white.
 
 ### Quick look
 
@@ -109,7 +110,7 @@ Keep private things out. The place is a city or larger, never an address or neig
 | `flooring` | `planks`, `herringbone`, `tiles`, `tatami`, `carpet`, `terrazzo`, `parquet` |
 | `windowShape` | `wide`, `grid`, `arch`, `round`, `panels` |
 | `ground` | What the home stands on: `plain`, `garden`, `pond`, `sea`, `sand`, `snow`, `clouds`, `deck` |
-| `routine` | `early`, `usual`, `late`: when the furball gets up, cooks, works and sleeps |
+| `routine` | `early`, `usual`, `late`: at which hours the furball feels like cooking, working or sleeping. What it does is its own choice each time, so the start differs from visit to visit. |
 | `actions` | Up to four extra activities, see below. Left out: the ones that go with the props. |
 | `labels` | Own names for buttons, for example `{"tv": "Film night"}`. Keys: `tv`, `work`, `cook`, `sleep`, `read`, `hello`, `auto`, `view`. |
 | `language` | `auto` (the viewer's), `en`, `zh-Hant`, `zh-Hans`, `ja`, `ko`, `es` |
@@ -167,6 +168,17 @@ Someone may be brand new, with no earlier conversations. The room should still f
 The button disappears once the style block holds personal choices.
 
 For something that is not listed, use the next section.
+
+## Bringing a room up to date
+
+A room is a copy of the page from the day it was made. It never downloads anything, so it does not change by itself when this project gets better. When someone asks to update their room:
+
+1. Copy the whole `<script id="room-style">` block from their current page and keep it exactly as it is, `seed` included. That block is what makes the room theirs.
+2. Get the newest page (section 1) and put their block in place of the one in it.
+3. Replace the page of the same Space, so that its link and place in their list stay the same. Anything they changed outside the style block is not part of the new page: say so before replacing, and offer to add it again.
+4. If the block has no `seed`, the room was made from the address of its Space. It stays the same as long as the page stays in that Space.
+
+The home itself (floor plan, furniture, colours) stays the same with the same block, unless the release notes say otherwise. A link that was shared with **Share link** is a separate copy, so it has to be shared again.
 
 ## 3. Change the room itself
 

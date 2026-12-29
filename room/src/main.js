@@ -1,7 +1,7 @@
 // Muse Furball Room -- English template.
 //
 // A fluffy 3D doll lives in an isometric miniature room: she follows a
-// daily schedule on her own (Watch TV / Work / Cook / Sleep / Read) and
+// own day (Watch TV / Work / Cook / Sleep / Read) and
 // the buttons simply intervene. Everything runs locally; the page never
 // connects to any external service.
 //
@@ -13,7 +13,8 @@
 //
 //   renderer.js   renderer, orthographic camera, OrbitControls, resize
 //   helpers.js    canvas textures, materials, geometry helpers
-//   day-night.js  lighting rig, local clock, day phases, schedule
+//   day-night.js  lighting rig, local clock, day phases, what she does next
+//   lively.js     how she moves while she does it
 //   style.js      the room's look: colours, window view, props
 //   props.js      small personal things along the walls
 //   room.js       room shell, furniture, particles
@@ -50,6 +51,7 @@ import { personalStyle, installPanel } from './panel.js';
 import { installRenderer, installResize, installView } from './renderer.js';
 import { installHelpers } from './helpers.js';
 import { installLights, installSchedule } from './day-night.js';
+import { installLively } from './lively.js';
 import { installRoomShell, installFurniture, installParticles } from './room.js';
 import {
   installCharacterCore, installCharacterProps, installCharacterLoad,
@@ -110,6 +112,7 @@ installNavigation(ctx);
 installActions(ctx);
 installSafeSpots(ctx);
 installExtras(ctx);
+installLively(ctx);
 installUi(ctx);
 installSchedule(ctx);
 installAudio(ctx);

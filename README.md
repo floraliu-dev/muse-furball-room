@@ -37,6 +37,8 @@ https://github.com/floraliu-dev/muse-furball-room
 - **獨一無二**：就算 Muse 還不了解你，每間房間也會自動不同。
 - **風格**：牆面、地板、家具、背景的顏色，以及天氣。
 - **動作**：除了五個基本動作，還能彈吉他、畫畫、看星星、餵魚、摸貓、跳舞、澆花、織毛線等，也能請 Muse 組出你自己的動作。
+- **自己過日子**：每次打開，牠在做的事都不一樣。放著不管，牠大約每分鐘會自己換一件事；做事時會打字、翻書、攪拌、偶爾伸懶腰，不會停著不動。
+- **轉動視角**：拖曳畫面，或按左右兩個轉動按鈕，可以把房間轉一整圈。
 - **語言**：按鈕會跟著你的語言（繁中、簡中、英、日、韓、西）。
 - **剛開始用 Muse 也可以**：按房間下方的「打造成我的」，點幾下就有自己的房間。
 - **自己的東西**：鋼琴、壁爐、腳踏車、街機、浴缸、吊床、畫架、望遠鏡等三十多種。清單上沒有的，也可以請 Muse 描述給房間，讓它蓋出來。
@@ -48,6 +50,14 @@ https://github.com/floraliu-dev/muse-furball-room
 - 「加一個澆花的動作。」
 
 如果 Muse 打不開連結，就下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，再附加到聊天室給它。
+
+### 更新到最新版
+
+做好的房間不會自動更新。想要新功能時，把這句話貼給你的 Muse：
+
+```text
+請依照這個專案的 MUSE.md，把我的毛球房間更新到最新版，保留我原本的房間設定：https://github.com/floraliu-dev/muse-furball-room
+```
 
 ### 每個家都不一樣
 
@@ -151,6 +161,8 @@ Every room can be different:
 - **Activities:** besides the five basic ones it can play guitar, paint, stargaze, feed fish, pet a cat, dance, water plants, knit and more, or do something Muse puts together just for you.
 - **Language:** buttons follow yours (English, Chinese, Japanese, Korean, Spanish).
 - **New to Muse?** Press **Make it mine** under the room and pick a few things you like.
+- **A life of its own:** it is doing something different each time you open the room. Left alone, it finds something new to do about once a minute, and it types, turns pages, stirs and stretches while it does.
+- **Turn the room:** drag it, or use the two turn buttons, to go all the way round.
 - **Your own things:** piano, fireplace, bicycle, arcade machine, bathtub, hammock, easel, telescope and more than twenty others. For anything else, Muse can describe it and the room builds it.
 
  You can also ask in your own words:
@@ -160,6 +172,14 @@ Every room can be different:
 - "Add an action: watering the plants."
 
 If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and attach it to the chat.
+
+### Getting the newest version
+
+A room that was already made does not update by itself. For new features, paste this to your Muse:
+
+```text
+Please follow MUSE.md in this project to bring my furball room up to date, and keep my own room settings: https://github.com/floraliu-dev/muse-furball-room
+```
 
 ### No two homes are alike
 

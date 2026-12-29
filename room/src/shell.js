@@ -238,9 +238,9 @@ function ground(ctx) {
     m.rotation.x = Math.PI / 2; m.position.y = y; m.receiveShadow = true; g.add(m); return m;
   };
   if (kind !== 'clouds') slab(RW + 2.7, RD + 2.7, kind === 'deck' ? 0.2 : 1.1, 0.35, col, y0, kind === 'sea' ? 0.25 : 0.95);
-  // spots on the two sides the viewer sees
-  const spot = (k) => { const long = rnd() < RW / (RW + RD), out = 0.35 + rnd() * 0.45; return long ? [-X + 0.4 + rnd() * (X * 2 - 0.4), Z + out] : [X + out, -Z + 0.4 + rnd() * (Z * 2 - 0.4)]; };
-  const many = (n, f) => { for (let i = 0; i < n; i++) f(...spot(i), i); };
+  // spots on all four sides, as the room can be turned round
+  const spot = (k) => { const long = rnd() < RW / (RW + RD), out = 0.35 + rnd() * 0.45; const far = rnd() < 0.5 ? -1 : 1; return long ? [-X + 0.4 + rnd() * (X * 2 - 0.4), far * (Z + out)] : [far * (X + out), -Z + 0.4 + rnd() * (Z * 2 - 0.4)]; };
+  const many = (n, f) => { for (let i = 0; i < n * 2; i++) f(...spot(i), i); };
   const small = (m) => { m.castShadow = false; return m; };
   if (kind === 'garden' || kind === 'pond') {
     if (kind === 'pond') { const w = ctx.cyl(g, 0.6, 0.6, 0.02, std(0x7cc3d4, 0.2), X + 0.55, y0 + 0.02, Z * 0.35, 40); w.scale.set(0.8, 1, 2); many(3, (x, z, i) => ctx.cyl(g, 0.12, 0.12, 0.02, M.green, X + 0.4 + i * 0.14, y0 + 0.035, Z * 0.35 - 0.7 + i * 0.6)); }

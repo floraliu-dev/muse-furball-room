@@ -8,6 +8,8 @@
 //   {"label": "Knitting", "at": "sofa", "arms": "together",
 //    "move": "knit", "hold": "yarn"}  one of your own
 
+import { moment } from './lively.js';
+
 const FACE_CAMERA = Math.PI / 4;
 
 // arms: [left x, left z, right x, right z] in radians
@@ -19,22 +21,27 @@ export const ARMS = {
 const s = Math.sin;
 export const MOVES = {
   still() {},
-  sway(o, t) { o.bz += 0.06 * s(t * 1.6); o.hz += 0.05 * s(t * 1.6 + 0.6); },
+  sway(o, t) { o.bz += 0.09 * s(t * 1.6); o.hz += 0.08 * s(t * 1.6 + 0.6); o.lz += 0.08 * s(t * 1.6); o.rz += 0.08 * s(t * 1.6); },
   dance(o, t) {
-    o.y += 0.028 * Math.abs(s(t * 4)); o.bz += 0.1 * s(t * 4); o.turn += 0.3 * s(t * 2);
-    o.lx += 0.45 * s(t * 4); o.rx -= 0.45 * s(t * 4); o.hz -= 0.08 * s(t * 4);
+    o.y += 0.032 * Math.abs(s(t * 4)); o.bz += 0.12 * s(t * 4); o.turn += 0.34 * s(t * 2);
+    o.lx += 0.5 * s(t * 4); o.rx -= 0.5 * s(t * 4); o.hz -= 0.1 * s(t * 4);
   },
-  spin(o, t) { const u = (t % 5) / 1.8; if (u < 1) o.turn += Math.PI * 2 * u * u * (3 - 2 * u); o.y += u < 1 ? 0.03 * s(u * Math.PI) : 0; },
-  strum(o, t) { o.rx += 0.16 * s(t * 7); o.rz += 0.08 * s(t * 7); o.bz += 0.035 * s(t * 1.75); o.hz += 0.06 * s(t * 1.75); },
-  paint(o, t) { o.rx += 0.22 * s(t * 1.9); o.rz += 0.24 * s(t * 1.3); o.hz += 0.05 * s(t * 0.7); },
-  pour(o, t) { o.rx += 0.08 * s(t * 1.4); o.bx += 0.05 + 0.02 * s(t * 1.4); },
-  pet(o, t) { o.rx += 0.12 * s(t * 2.6); o.rz += 0.16 * s(t * 1.3); o.hz += 0.05 * s(t * 1.3); },
-  peer(o, t) { o.bx += 0.07; o.hx += 0.04 * s(t * 0.8); o.hy += 0.12 * s(t * 0.5); },
-  stretch(o, t) { const k = 0.5 - 0.5 * Math.cos(t * 0.9); o.lz += 0.5 * k; o.rz -= 0.5 * k; o.bz += 0.12 * s(t * 0.45); o.y += 0.015 * k; },
-  nod(o, t) { o.hx += 0.1 * s(t * 2.4); },
-  knit(o, t) { o.lx += 0.09 * s(t * 5); o.rx += 0.09 * s(t * 5 + 2); o.rz += 0.06 * s(t * 5); },
-  wave(o, t) { o.rz += 0.4 * s(t * 5); },
-  lift(o, t) { const k = 0.5 - 0.5 * Math.cos(t * 1.7); o.lx -= 0.9 * k; o.rx -= 0.9 * k; o.y -= 0.012 * k; },
+  spin(o, t) { const u = (t % 5) / 1.8; if (u < 1) o.turn += Math.PI * 2 * u * u * (3 - 2 * u); o.y += u < 1 ? 0.03 * s(u * Math.PI) : 0; o.bz += 0.06 * s(t * 2); },
+  strum(o, t) { o.rx += 0.2 * s(t * 7); o.rz += 0.1 * s(t * 7); o.lz += 0.1 * s(t * 1.2); o.bz += 0.06 * s(t * 1.75); o.hz += 0.1 * s(t * 1.75); o.hx += 0.06 * s(t * 3.5); },
+  paint(o, t) { const dip = moment(t, 9, 1.8, 41); o.rx += 0.26 * s(t * 1.9) + 0.6 * dip; o.rz += 0.3 * s(t * 1.3); o.hz += 0.1 * s(t * 0.7); o.bz += 0.03 * s(t * 1.3); },
+  pour(o, t) { o.rx += 0.16 * s(t * 1.4); o.rz += 0.16 * s(t * 0.9); o.bx += 0.06 + 0.04 * s(t * 1.4); o.bz += 0.05 * s(t * 0.9); o.hx += 0.05; },
+  pet(o, t) { o.rx += 0.18 * s(t * 3); o.rz += 0.2 * s(t * 1.5); o.bx += 0.04; o.hz += 0.1 * s(t * 1.5); o.bz += 0.03 * s(t * 1.5); },
+  peer(o, t) { const away = moment(t, 11, 2.2, 42); o.bx += 0.09 * (1 - away); o.hx += 0.06 * s(t * 0.8) - 0.2 * away; o.hy += 0.2 * s(t * 0.6); o.bz += 0.04 * s(t * 0.6); o.rx += 0.1 * s(t * 1.6); },
+  stretch(o, t) { const k = 0.5 - 0.5 * Math.cos(t * 0.9); o.lz += 0.55 * k; o.rz -= 0.55 * k; o.bz += 0.16 * s(t * 0.45); o.y += 0.018 * k; },
+  nod(o, t) { const sip = moment(t, 6, 2.2, 43); o.hx += 0.08 * s(t * 1.8) - 0.12 * sip; o.lx -= 0.3 * sip; o.rx -= 0.3 * sip; o.bz += 0.04 * s(t * 0.9); },
+  knit(o, t) { o.lx += 0.13 * s(t * 5); o.rx += 0.13 * s(t * 5 + 2); o.rz += 0.09 * s(t * 5); o.hz += 0.05 * s(t * 1.2); o.bz += 0.03 * s(t * 1.2); },
+  wave(o, t) { o.rz += 0.45 * s(t * 5); o.bz += 0.06 * s(t * 2.5); o.hz += 0.06 * s(t * 2.5); },
+  lift(o, t) { const k = 0.5 - 0.5 * Math.cos(t * 1.7); o.lx -= 0.95 * k; o.rx -= 0.95 * k; o.y -= 0.014 * k; o.hx -= 0.06 * k; },
+  // hands that alternate: keys, buttons, drumsticks
+  tap(o, t) { o.lx -= 0.24 * Math.max(0, s(t * 6)); o.rx -= 0.24 * Math.max(0, s(t * 6 + 2.2)); o.lz += 0.16 * s(t * 1.1); o.rz += 0.16 * s(t * 0.8 + 1); o.bz += 0.06 * s(t * 1.5); o.hz += 0.09 * s(t * 1.5); o.hx += 0.05 * s(t * 3); },
+  drum(o, t) { o.lx -= 0.75 * Math.max(0, s(t * 7)) ** 2; o.rx -= 0.75 * Math.max(0, s(t * 7 + Math.PI)) ** 2; o.rz += 0.25 * s(t * 1.75); o.hx += 0.12 * s(t * 7); o.bz += 0.07 * s(t * 3.5); o.y += 0.01 * Math.abs(s(t * 7)); },
+  hammer(o, t) { const u = (t * 1.5) % 1, look = moment(t, 8, 2, 44), up = u < 0.65 ? s(u / 0.65 * Math.PI / 2) : Math.cos((u - 0.65) / 0.35 * Math.PI / 2); o.rx -= 1.0 * up * (1 - look); o.bx += 0.05 - 0.05 * up + 0.1 * look; o.hz += 0.16 * look; },
+  think(o, t) { const go = moment(t, 6, 1.8, 45, 1); o.rx += 0.4 * (1 - go) - 0.12 * go; o.rz += 0.25 * go * s(t * 3); o.hz += 0.16 * s(t * 0.7) * (1 - go); o.hx += 0.1 * go; o.bx += 0.06 * go; o.bz += 0.04 * s(t * 0.7); },
 };
 export const PLACES = ['center', 'window', 'plants', 'sofa', 'armchair', 'desk'];
 
@@ -48,17 +55,17 @@ export const ACTIONS = {
   cattree: ['Pet the cat', { at: 'cattree', arms: 'onehand', move: 'pet' }, 'M5 10V4l4 3h6l4-3v6a7 7 0 0 1-14 0zM9.500 11v.1M14.500 11v.1M10.500 14.500h3'],
   camera: ['Take photos', { at: 'camera', arms: 'forward', move: 'peer' }, 'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'],
   records: ['Play records', { at: 'records', face: 'room', arms: 'rest', move: 'dance' }, 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 6a6 6 0 0 1 6 6'],
-  piano: ['Play the piano', { at: 'piano', arms: 'forward', move: 'knit' }, 'M4 5h16v14H4zM9 5v9M15 5v9M9 14v5M15 14v5'],
-  arcade: ['Play arcade games', { at: 'arcade', arms: 'forward', move: 'knit' }, 'M7 3h10v18H7zM9 6h6v5H9zM10 15v.1M14 15h1'],
+  piano: ['Play the piano', { at: 'piano', arms: 'forward', move: 'tap' }, 'M4 5h16v14H4zM9 5v9M15 5v9M9 14v5M15 14v5'],
+  arcade: ['Play arcade games', { at: 'arcade', arms: 'forward', move: 'tap' }, 'M7 3h10v18H7zM9 6h6v5H9zM10 15v.1M14 15h1'],
   fireplace: ['Warm up by the fire', { at: 'fireplace', arms: 'forward', move: 'sway' }, 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z'],
-  drums: ['Play the drums', { at: 'drums', arms: 'forward', move: 'lift' }, 'M4 10c0-2 16-2 16 0v7c0 2-16 2-16 0zM4 10c0 2 16 2 16 0M8 8L4 3M16 8l4-5'],
-  bicycle: ['Fix the bike', { at: 'bicycle', arms: 'forward', move: 'pet' }, 'M6 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM18 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 17l4-8h6l2 8M10 9l3 8M14 6h3'],
-  workbench: ['Build something', { at: 'workbench', arms: 'onehand', move: 'wave' }, 'M4 20L14 10M12 6l3-3 6 6-3 3zM4 20l-1-1 10-10'],
+  drums: ['Play the drums', { at: 'drums', arms: 'forward', move: 'drum' }, 'M4 10c0-2 16-2 16 0v7c0 2-16 2-16 0zM4 10c0 2 16 2 16 0M8 8L4 3M16 8l4-5'],
+  bicycle: ['Fix the bike', { at: 'bicycle', arms: 'forward', move: 'hammer' }, 'M6 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM18 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 17l4-8h6l2 8M10 9l3 8M14 6h3'],
+  workbench: ['Build something', { at: 'workbench', arms: 'onehand', move: 'hammer' }, 'M4 20L14 10M12 6l3-3 6 6-3 3zM4 20l-1-1 10-10'],
   sewing: ['Sew', { at: 'sewing', arms: 'forward', move: 'knit' }, 'M4 19h16M6 19v-9h12v5M6 10V6h12v4M9 15v4'],
   petbed: ['Pet the dog', { at: 'petbed', arms: 'onehand', move: 'pet' }, 'M5 9c-2 0-2 6 0 6M19 9c2 0 2 6 0 6M6 8c2-3 10-3 12 0v6c0 4-3 6-6 6s-6-2-6-6zM10 12v.1M14 12v.1M11 15h2'],
   coffeebar: ['Make coffee', { at: 'coffeebar', arms: 'onehand', move: 'pour', hold: 'cup' }, 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M9 3v3M12 3v3'],
   trainset: ['Play with trains', { at: 'trainset', arms: 'onehand', move: 'pet' }, 'M6 4h12v12H6zM6 10h12M9 13v.1M15 13v.1M8 20l2-4M16 20l-2-4'],
-  chess: ['Play chess', { at: 'chess', arms: 'onehand', move: 'pet' }, 'M9 20h6M10 17h4l-1-6h-2zM12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  chess: ['Play chess', { at: 'chess', arms: 'onehand', move: 'think' }, 'M9 20h6M10 17h4l-1-6h-2zM12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
   terrarium: ['Tend the terrarium', { at: 'terrarium', arms: 'onehand', move: 'pour', hold: 'wateringcan' }, 'M5 20V9l7-5 7 5v11zM12 20v-7M12 14c0-2-1-3-3-3M12 13c0-2 1-3 3-3'],
   yogamat: ['Do yoga', { at: 'yogamat', face: 'room', arms: 'up', move: 'stretch' }, 'M12 5v.1M5 4l7 6 7-6M12 10v6l-3 5M12 16l3 5'],
   dance: ['Dance', { at: 'center', arms: 'out', move: 'dance' }, 'M12 3v.1M12 7l-5 3M12 7l5-3M12 7v6l-4 8M12 13l5 7'],
@@ -69,7 +76,7 @@ export const ACTIONS = {
   plants: ['Water the plants', { at: 'plants', arms: 'onehand', move: 'pour', hold: 'wateringcan' }, 'M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 2-5 6-5 0 3-2 5-6 5z'],
   window: ['Look outside', { at: 'window', arms: 'rest', move: 'sway' }, 'M4 4h16v16H4zM12 4v16M4 12h16'],
   knit: ['Knit', { at: 'sofa', arms: 'together', move: 'knit', hold: 'yarn' }, 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM7 8c4 1 8 5 9 9M6 12c3 1 5 3 6 6M11 5c3 1 6 4 7 7'],
-  games: ['Play games', { at: 'sofa', arms: 'together', move: 'knit', hold: 'gamepad' }, 'M7 8h10a4 4 0 0 1 4 5l-1 4-4-3H8l-4 3-1-4a4 4 0 0 1 4-5zM8 10v3M6.500 11.500h3M16 11v.1'],
+  games: ['Play games', { at: 'sofa', arms: 'together', move: 'tap', hold: 'gamepad' }, 'M7 8h10a4 4 0 0 1 4 5l-1 4-4-3H8l-4 3-1-4a4 4 0 0 1 4-5zM8 10v3M6.500 11.500h3M16 11v.1'],
   tea: ['Drink tea', { at: 'armchair', arms: 'together', move: 'nod', hold: 'cup' }, 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M9 3v3M12 3v3'],
   draw: ['Draw', { at: 'desk', arms: 'onehand', move: 'paint', hold: 'brush' }, 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4'],
 };
@@ -226,10 +233,13 @@ export function installExtras(ctx) {
     const g = ctx.propSpots.guitar;
     if (g) g.group.children[0].visible = !(held.guitar && held.guitar.k > 0.5);
     if (here) lastMove = d.move;
-    k.move += ((here && !ctx.reduced ? 1 : 0) - k.move) * Math.min(1, dt * 4);
+    k.move += ((here ? (ctx.reduced ? 0.45 : 1) : 0) - k.move) * Math.min(1, dt * 4);
     if (k.move < 0.01 || !lastMove) return;
     const o = { lx: 0, lz: 0, rx: 0, rz: 0, bx: 0, bz: 0, hx: 0, hy: 0, hz: 0, y: 0, turn: 0 }, b = ctx.bones;
     MOVES[lastMove](o, t);
+    // small moments of her own, whatever she is doing: a look around, a sway, a happy bounce
+    const look = moment(t, 9, 2.4, 51), joy = moment(t, 16, 1.4, 52, 0.7);
+    o.hy += 0.38 * look * (Math.floor(t / 9) % 2 ? 1 : -1); o.hz += 0.03 * s(t * 1.1); o.bz += 0.02 * s(t * 1.1); o.y += 0.022 * joy * Math.abs(s(t * 9));
     b.armL.rotation.x += o.lx * k.move; b.armL.rotation.z += o.lz * k.move;
     b.armR.rotation.x += o.rx * k.move; b.armR.rotation.z += o.rz * k.move;
     b.body.rotation.x += o.bx * k.move; b.body.rotation.z += o.bz * k.move; b.body.position.y += o.y * k.move;

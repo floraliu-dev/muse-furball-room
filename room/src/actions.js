@@ -71,8 +71,9 @@ ctx.greetLines=['Let us get things done together','The room is tidy. What first?
     'One step at a time, you are doing well',
     'Rest when you are tired, I am right here','Greens in the kitchen — noodles today?'];
 ctx.greetIdx=(Math.random()*ctx.greetLines.length)|0;
-/* manualAct: the user picked an activity -- she keeps doing it until the user
-   picks another. Autonomous schedule/wander never override it. */
+/* manualAct: the user picked an activity -- she stays with it for MANUAL_HOLD
+   after getting there, then goes back to doing her own things. */
+ctx.MANUAL_HOLD=150000;ctx.manualUntil=Infinity;
 ctx.autoMode=true,ctx.lampManual=null,ctx.manualAct=null;
 /* fixed weather from the style settings (the page never fetches live weather);
    sunny when nothing is set */
@@ -122,7 +123,9 @@ ctx.applyArrive=function applyArrive(name,quiet){
   ctx.activity=name;ctx.targetAct=null;ctx.mode='idle';ctx.curNode=ctx.ACT[name].node;
   if(name==='read'||name==='cook'||name==='tv')ctx.headDipStart=performance.now();
   ctx.statusEl.textContent=ctx.ACT[name].label;
-  if(name==='home')ctx.nextWanderAt=performance.now()+14000+Math.random()*14000;
+  if(name==='home')ctx.nextWanderAt=performance.now()+4000+Math.random()*7000;
+  if(ctx.manualAct===name)ctx.manualUntil=performance.now()+ctx.MANUAL_HOLD;
+  else if(ctx.lifeAct===name&&ctx.lifeUntil===Infinity)ctx.lifeUntil=performance.now()+ctx.dwell(name);
   if(!quiet)ctx.showBubble(ctx.ACT[name].bubble);
   ctx.markButtons();
   if(ctx.pendingAct&&ctx.pendingAct!==name){var pn=ctx.pendingAct;ctx.pendingAct=null;ctx.goActivity(pn);}
@@ -157,6 +160,7 @@ ctx.goActivity=function goActivity(name,instant){
   var there=!preemptedTo||(Math.hypot(ctx.mao.position.x-spot[0],ctx.mao.position.z-spot[1])<0.15&&
     Math.abs(ctx.groundY-(spot[2]||0))<0.15);
   if(ctx.activity===name&&ctx.mode==='idle'&&there){
+    if(ctx.manualAct===name)ctx.manualUntil=performance.now()+ctx.MANUAL_HOLD;
     ctx.statusEl.textContent=ctx.ACT[name].label;ctx.markButtons();
     ctx.showBubble(ctx.ACT[name].bubble);return;
   }
@@ -250,9 +254,8 @@ ctx.walkToPoint=function walkToPoint(pt){
 };
 ctx.manualGo=function manualGo(name){
   if(!ctx.ACT[name])return;
-  /* lock onto the user's pick until they pick something else: no expiry,
-     autonomous schedule and wander stay out of the way */
-  ctx.manualAct=name;ctx.autoMode=false;
+  /* the user's pick goes first; her own plans wait (see MANUAL_HOLD) */
+  ctx.manualUntil=Infinity;ctx.manualAct=name;ctx.autoMode=false;
   ctx.goActivity(name);ctx.markButtons();
 };
 ctx.actBtns=document.querySelectorAll('#activityBar .ctl');
@@ -263,16 +266,13 @@ for(ctx.bi=0;ctx.bi<ctx.actBtns.length;ctx.bi++){
     });
   })(ctx.actBtns[ctx.bi]);
 }
-/* back to the autonomous daily routine after a manual pick: clear the
-   lock and, when she is settled, head to whatever the schedule says
-   now (tickClock keeps following it from there) */
+/* back to her own life after a manual pick: when she is settled she picks
+   something else to do right away (tickClock carries on from there) */
 ctx.resumeAuto=function resumeAuto(){
   ctx.autoMode=true;ctx.manualAct=null;ctx.pendingAct=null;
   ctx.markButtons();
-  if(ctx.mode==='idle'){
-    var sched=ctx.scheduledActivity();
-    if(sched!==ctx.activity)ctx.goActivity(sched);
-  }
+  if(ctx.mode==='idle')ctx.liveOn();
+  else{ctx.lifeAct=ctx.targetAct||ctx.lifeAct;ctx.lifeUntil=ctx.targetAct?Infinity:0;}
 };
 document.getElementById('btnAuto').addEventListener('click',function(){
   ctx.AudioEngine.unlock();ctx.resumeAuto();

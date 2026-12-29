@@ -37,8 +37,16 @@ ctx.updateCamKey=function updateCamKey(){
   ctx.camFollowAct=ctx.focusMode?ctx.activity:null;
   if(key==='cook')
     ctx.startCamTween(ctx.COOK_CAM_AZ,ctx.COOK_CAM_POL,ctx.COOK_CAM_TARGET,null,3.5,1.5);
-  else if(key==='head')
-    ctx.startCamTween(ctx.focusReturnAz,ctx.focusReturnPol,null,ctx.camHeadTarget,2.6,1.3);
+  else if(key==='head'){
+    /* from in front and to one side, so that her face and hands show;
+       of the two sides the one nearer to where the viewer already is */
+    var az=ctx.focusReturnAz;
+    if(ctx.mode==='idle'&&ctx.activity!=='sleep'){
+      var a=ctx.heading+0.85,b=ctx.heading-0.85;
+      az=Math.abs(ctx.normAng(a-az))<Math.abs(ctx.normAng(b-az))?a:b;
+    }
+    ctx.startCamTween(az,ctx.focusReturnPol,null,ctx.camHeadTarget,2.6,1.3);
+  }
   else
     ctx.startCamTween(ctx.focusReturnAz,ctx.focusReturnPol,ctx.CAM_TARGET,null,1,1.4);
 };
@@ -100,6 +108,20 @@ document.getElementById('btnFocus').addEventListener('click',function(){
   ctx.focusMode=!ctx.focusMode;
   this.textContent=ctx.t(ctx.focusMode?'Back to panorama':'Close-up');
   this.classList.toggle('on',ctx.focusMode);
+});
+/* the turn buttons: an eighth of a full turn each, at any zoom, around
+   whatever is in the middle of the view */
+[['btnTurnL',-1],['btnTurnR',1]].forEach(function(b){
+  document.getElementById(b[0]).addEventListener('click',function(){
+    ctx.AudioEngine.unlock();
+    var from=ctx.camTween?ctx.camTween.toAz:ctx.controls.getAzimuthalAngle();
+    var to=(Math.round(from/(Math.PI/4))+b[1])*Math.PI/4;
+    var target=ctx.focusMode&&!ctx.camUserHold?ctx.camHeadTarget:null;
+    ctx.startCamTween(to,Math.min(ctx.controls.getPolarAngle(),1.2),
+      ctx.camTween&&ctx.camTween.toTarget||ctx.controls.target,target,ctx.camTween?ctx.camTween.toZoom:ctx.camera.zoom,0.7);
+    ctx.camUserHold=true; /* the view stays where it was turned to */
+    if(ctx.focusMode)ctx.focusReturnAz=ctx.normAng(to);
+  });
 });
 ctx.weatherNames={sunny:'Sunny',cloudy:'Cloudy',rain:'Rain',snow:'Snow'};
 ctx.syncWeatherBtn=function syncWeatherBtn(){};

@@ -18,6 +18,8 @@
 <main>
   <div class="scene-wrap">
     <div id="scene" role="img" aria-label="Muse Furball Room: a 3D fluffy doll lives in a bright isometric miniature room. Drag to look around, tap furniture or the buttons below."></div>
+    <button class="turn turn-left" id="btnTurnL" type="button" aria-label="Turn the room left"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+    <button class="turn turn-right" id="btnTurnR" type="button" aria-label="Turn the room right"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg></button>
     <div class="ui-bar">
       <div class="chip">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e8893a" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
@@ -47,7 +49,7 @@
   <div class="sub-controls">
     <button class="pill sound-start" id="btnSoundStart" type="button">Music &amp; sound</button>
     <button class="pill" id="btnGreet" type="button">Say hello</button>
-    <button class="pill on" id="btnAuto" type="button" aria-pressed="true">Auto routine</button>
+    <button class="pill on" id="btnAuto" type="button" aria-pressed="true">Her own day</button>
     <label class="vol-wrap">Volume<input id="volRange" type="range" min="0" max="100" value="90" aria-label="Volume"></label>
     <button class="pill" id="btnView" type="button">Reset view</button>
     <button class="pill" id="btnFocus" type="button">Close-up</button>

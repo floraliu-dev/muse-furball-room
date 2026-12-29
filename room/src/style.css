@@ -30,6 +30,11 @@
   .ctl.active .disc{background:linear-gradient(180deg,#ffd9a8,#ffc98f);border-color:#e8893a}
   .ctl span{font-size:13.5px;font-weight:700;color:#6b4a33}
   .sub-controls{display:flex;justify-content:center;gap:8px;margin:11px 0 0;flex-wrap:wrap}
+  .turn{position:absolute;bottom:14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    border:1.5px solid rgba(232,180,120,.8);background:rgba(255,250,240,.92);color:#6b4a33;padding:0;touch-action:manipulation}
+  .turn:active{transform:scale(.94)}
+  .turn:focus-visible{outline:3px solid #4a7a9e;outline-offset:2px}
+  .turn-left{left:14px}.turn-right{right:14px}
   .pill{border:1.5px solid rgba(232,180,120,.8);background:rgba(255,250,240,.92);color:#6b4a33;font:inherit;
     font-size:13.5px;font-weight:700;border-radius:999px;padding:8px 15px;cursor:pointer;box-shadow:0 4px 10px rgba(146,96,48,.12)}
   .pill:active{transform:scale(.96)}

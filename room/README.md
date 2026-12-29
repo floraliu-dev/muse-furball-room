@@ -2,8 +2,8 @@
 
 A tiny isometric 3D room where a fluffy doll lives its own daily life:
 watching TV, working at a laptop, cooking noodles, sleeping under a
-blanket, and reading on a small sofa. It follows a daily routine
-on its own (your local time by default); the buttons (**Watch TV / Work / Cook / Sleep / Read**) just
+blanket, and reading on a small sofa. It decides
+what to do on its own, with your local time in mind; the buttons (**Watch TV / Work / Cook / Sleep / Read**) just
 nudge it. Built with [three.js](https://threejs.org/) and
 [Vite](https://vitejs.dev/). Everything runs locally in the browser —
 no accounts, no tracking, no network calls beyond loading the page's
@@ -55,10 +55,13 @@ npm run build:single   # check, then one self-contained HTML file in dist-single
   distance dragging rotates again. Two fingers pinch-zoom and pan at
   the same time; right-drag always pans.
 - **Activity buttons** send the doll to watch TV, work, cook, sleep or
-  read. It walks there on a direct route and stays until you pick
-  something else. Left alone, it follows its daily routine.
-- **Auto routine** goes back to the daily routine after you have picked an
-  activity. It is lit while the routine is running.
+  read. It walks there on a direct route, stays for two and a half
+  minutes and then goes back to its own life.
+- **Her own day** sends it back to its own life right away. Left alone, the
+  doll picks something new to do about once a minute; what it feels like
+  depends on the time of day.
+- **Turn buttons** (or dragging) turn the room all the way round. Walls in
+  the way disappear.
 - **Close-up** moves the camera to the doll (cooking gets a side view
   so you can see its face, paw, spoon and pot); **Back to panorama**
   returns. Panning during a close-up pauses camera follow until you
@@ -90,7 +93,8 @@ the viewer's own time unless another `timezone` is set. The weather is a fixed s
 | `src/style.css` | All page and control styling. |
 | `src/renderer.js` | Renderer, orthographic camera, OrbitControls (rotate / pinch-zoom / pan, zoomed-drag panning), resize handling, quality scaling. |
 | `src/helpers.js` | Canvas textures, materials and small geometry helpers (`box`, `add`, …) shared by the room. |
-| `src/day-night.js` | Day/night lighting rig, local clock, phase calculation, daily routine schedule. |
+| `src/day-night.js` | Day/night lighting rig, local clock, phase calculation, and what the doll does next (`moods`, `dwell`). |
+| `src/lively.js` | How it moves while it stays in one place: typing, page turning, stirring, TV pictures, small moments. |
 | `src/room.js` | Room shell, window with day/night views, curtains, string lights, plants, and all furniture (desk, kitchen, bed, sofas, TV…) built from three.js geometry. |
 | `src/window-view.js` | The view outside the window, drawn on a canvas for day and night. |
 | `src/extras.js` | Activities beyond the basic five: catalogue, arm poses, moves, held items, and finding a free spot for each. |
@@ -178,9 +182,9 @@ changes:
    `npm run check` to confirm she can get there.
 4. **Button** — add a button with `data-act="yourActivity"` in
    `index.html`.
-5. **Routine (optional)** — add the activity to the schedule in
-   `src/day-night.js` (`scheduledActivity`) so the doll does it on
-   its own at certain hours.
+5. **Her own choice (optional)** — add the activity to `moods` in
+   `src/day-night.js` with a number per time of day, so the doll picks it
+   on its own, and give it some motion in `src/lively.js`.
 6. **Props & sound (optional)** — show/hide props in the pose-blend
    code in `src/loop.js`; add any effect in `scheduleSfx` in
    `src/audio.js` (the background music stays the one fixed track).

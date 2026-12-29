@@ -636,6 +636,17 @@ ctx.marked.tvStand=ctx.marked.tvStand.concat(ctx.tvGroup.children.slice(-2));
 
 /* a home of its own: other furniture, at other places */
 if(ctx.plan){furnish(ctx);return;}
+/* the back wall of the original room and what hangs on it, as one group that
+   can be hidden when the room is seen from behind */
+ctx.backWallGroup=new ctx.THREE.Group();ctx.room.add(ctx.backWallGroup);
+ctx.room.updateMatrixWorld(true);
+ctx.room.children.concat(ctx.zone('bits').children).forEach(function(o){
+  if(o===ctx.floor||o===ctx.backWallGroup||o===ctx.leftWallGroup||(o.userData&&o.userData.zone))return;
+  var b=new ctx.THREE.Box3().setFromObject(o);
+  if(b.isEmpty()||b.max.z>-ctx.RD/2+0.75)return;
+  if(o===ctx.backWall||b.min.y>1.4||(b.max.y<0.3&&b.max.x-b.min.x>8))ctx.backWallGroup.attach(o);
+});
+
 /* the personal touches picked in the style settings */
 installProps(ctx);
 installLayout(ctx);

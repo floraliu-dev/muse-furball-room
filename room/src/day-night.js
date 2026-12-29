@@ -41,7 +41,7 @@ ctx.tvLight=ctx.lampLight(1.55,1.3,3.3,0xcfe6ff,5.5);
 
 }
 
-// Local clock (place and timezone from the style settings), day phases and the autonomous daily schedule.
+// Local clock (place and timezone from the style settings), day phases, and what she does when left alone.
 export function installSchedule(ctx) {
 /* ============ local time / phase / schedule ============ */
 ctx.clockEl=document.getElementById('clock'),ctx.phaseEl=document.getElementById('phaseName');
@@ -65,26 +65,52 @@ ctx.localNow=function localNow(){
     return {h:h,m:m};
   }catch(e){var d=new Date();return {h:d.getHours(),m:d.getMinutes()};}
 };
-ctx.scheduledActivity=function scheduledActivity(){
-  /* autonomous daily life by the room's local time (same plan as the original
-     room); only runs while the user has not picked an activity */
+/* ---- a life of her own ----
+   Left alone she does something for a minute or so and then picks something
+   else. What she likes to do depends on the room's local time, but it is a
+   choice, not a timetable, so no two visits are the same. */
+/* how much she feels like each thing; the numbers only count against each other */
+ctx.moods=function moods(){
   var n=ctx.localNow();
   /* early birds run 90 minutes ahead, night owls two hours behind */
-  var mins=(n.h*60+n.m-ROUTINES[ctx.style.routine]+1440)%1440;
-  var plan=[[0,'sleep'],[360,'cook'],[420,'read'],[480,'work'],[570,'read'],
-    [585,'work'],[720,'cook'],[780,'tv'],[840,'work'],[930,'read'],[945,'work'],
-    [1080,'cook'],[1140,'tv'],[1260,'read'],[1320,'tv'],[1350,'read'],[1380,'sleep']];
-  /* her own activities take some of the free time */
-  [[630,660,'work'],[960,1020,'work'],[1200,1260,null],[1020,1050,'work']].forEach(function(slot,i){
-    if(!ctx.extraActs[i])return;
-    plan.push([slot[0],ctx.extraActs[i]]);
-    if(slot[2]&&!(i===1&&ctx.extraActs[3]))plan.push([slot[1],slot[2]]);
-  });
-  plan.sort(function(a,b){return a[0]-b[0];});
-  var act='sleep';
-  for(var i=0;i<plan.length;i++)if(mins>=plan[i][0])act=plan[i][1];
-  if(ctx.weather==='rain'&&act==='work'&&n.m>=50)act='read';
-  return act;
+  var m=(n.h*60+n.m-ROUTINES[ctx.style.routine]+1440)%1440,w,own;
+  if(m>=1380||m<360){w={sleep:6,read:1.2,tv:1.2,cook:0.6,home:0.6};own=0.4;}
+  else if(m<540){w={cook:3,read:1.5,work:1,home:1.2,tv:0.5};own=0.8;}
+  else if(m<1080){w={work:2.6,read:1.6,cook:m>=690&&m<810?3:0.9,tv:1,home:1.2,sleep:0.3};own=1.2;}
+  else{w={cook:m<1170?2.5:0.5,tv:2.4,read:2,home:1.2,work:0.4,sleep:m>=1320?1.5:0.2};own=1.2;}
+  if(ctx.weather==='rain'){w.read*=1.5;w.home*=0.7;}
+  ctx.extraActs.forEach(function(name){w[name]=own;});
+  return w;
+};
+ctx.pickActivity=function pickActivity(avoid){
+  var w=ctx.moods(),names=Object.keys(w).filter(function(k){return ctx.ACT[k]&&avoid.indexOf(k)<0;}),sum=0;
+  names.forEach(function(k){sum+=w[k];});
+  for(var r=Math.random()*sum,i=0;i<names.length;i++)if((r-=w[names[i]])<0)return names[i];
+  return names[names.length-1]||'home';
+};
+/* seconds she stays with it */
+ctx.dwell=function dwell(name){
+  var span=name==='sleep'?[80,150]:name==='home'?[25,45]:[45,90];
+  return (span[0]+Math.random()*(span[1]-span[0]))*1000;
+};
+ctx.lifeAct='home';ctx.lifeUntil=0;ctx.lifeLog=[];
+/* what she is doing when the page opens: not what she did the last two times */
+ctx.firstActivity=function firstActivity(){
+  var key='furball-last-start',seen=[];
+  try{seen=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
+  if(!Array.isArray(seen))seen=[];
+  ctx.lifeAct=ctx.pickActivity(seen);
+  try{localStorage.setItem(key,JSON.stringify([ctx.lifeAct].concat(seen).slice(0,2)));}catch(e){}
+  ctx.lifeLog=[ctx.lifeAct];
+  /* the first change comes a little sooner */
+  ctx.lifeUntil=performance.now()+25000+Math.random()*20000;
+  return ctx.lifeAct;
+};
+ctx.liveOn=function liveOn(){
+  ctx.lifeAct=ctx.pickActivity(ctx.lifeLog.slice(-2).concat(ctx.activity));
+  ctx.lifeLog.push(ctx.lifeAct);if(ctx.lifeLog.length>30)ctx.lifeLog.shift();
+  ctx.lifeUntil=Infinity; /* counts from when she gets there (applyArrive) */
+  ctx.goActivity(ctx.lifeAct);
 };
 ctx.phaseOf=function phaseOf(h,m){
   /* minutes count: 05:30 and 22:30 are real transitions, so callers
@@ -127,10 +153,10 @@ ctx.tickClock=function tickClock(){
   var nowHM=ctx.localNow();
   ctx.phaseEl.textContent=ctx.t((ctx.phaseOverride||ctx.phaseOf(nowHM.h,nowHM.m)).name)+
     (ctx.style.weather?' · '+ctx.t(ctx.weatherNames[ctx.weather]):'');
-  if(ctx.autoMode&&!ctx.manualAct&&ctx.mode==='idle'){
-    var sched=ctx.scheduledActivity();
-    if(sched!==ctx.activity)ctx.goActivity(sched);
-  }
+  if(ctx.mode!=='idle'||!ctx.maoLoaded)return;
+  /* long after somebody picked an activity she goes back to her own life */
+  if(ctx.manualAct&&performance.now()>ctx.manualUntil)ctx.resumeAuto();
+  else if(ctx.autoMode&&!ctx.manualAct&&performance.now()>ctx.lifeUntil)ctx.liveOn();
 };
 
 }

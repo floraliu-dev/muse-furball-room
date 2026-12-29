@@ -79,7 +79,9 @@ ctx.controls.listenToKeyEvents(window); /* arrow keys pan on desktop */
 ctx.controls.keyPanSpeed=18;
 ctx.controls.minZoom=0.6;ctx.controls.maxZoom=3.6;
 ctx.controls.minPolarAngle=0.6;ctx.controls.maxPolarAngle=1.24;
-ctx.controls.minAzimuthAngle=0.24;ctx.controls.maxAzimuthAngle=1.33;
+/* the room turns all the way round; walls between the viewer and the room
+   disappear (loop.js) */
+ctx.controls.minAzimuthAngle=-Infinity;ctx.controls.maxAzimuthAngle=Infinity;
 ctx.controls.rotateSpeed=0.55;
 ctx.controls.update();
 /* focus camera rig: panorama angle is remembered when close-up is
