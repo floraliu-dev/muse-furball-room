@@ -53,11 +53,13 @@ https://github.com/floraliu-dev/muse-furball-room
 
 ### 更新到最新版
 
-做好的房間不會自動更新。想要新功能時，把這句話貼給你的 Muse：
+已經有房間了？**把同一個連結再貼給你的 Muse 一次**，它會幫你更新，格局、家具和配色都會保留：
 
 ```text
-請依照這個專案的 MUSE.md，把我的毛球房間更新到最新版，保留我原本的房間設定：https://github.com/floraliu-dev/muse-furball-room
+https://github.com/floraliu-dev/muse-furball-room
 ```
+
+如果 Muse 問你要不要做一間新的，回答「更新我原本那間」就可以。
 
 ### 每個家都不一樣
 
@@ -175,11 +177,13 @@ If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://g
 
 ### Getting the newest version
 
-A room that was already made does not update by itself. For new features, paste this to your Muse:
+Already have a room? **Paste the same link to your Muse once more.** It brings your room up to date and keeps your floor plan, furniture and colours:
 
 ```text
-Please follow MUSE.md in this project to bring my furball room up to date, and keep my own room settings: https://github.com/floraliu-dev/muse-furball-room
+https://github.com/floraliu-dev/muse-furball-room
 ```
+
+If Muse asks whether to make a new one, answer "update the one I have".
 
 ### No two homes are alike
 

@@ -10,7 +10,9 @@ This guide is for people who want the furball room in their own Muse, and for th
 
 ### When someone shares only the link
 
-A link on its own does not say what the person wants, so one friendly question is enough, in their language and without technical terms:
+**They already have a furball room:** then the link means "bring my room up to date". There is no need to ask whether to make one, and no second room is made. Look through their Spaces for a page that contains `<script id="room-style">` and follow [Bringing a room up to date](#bringing-a-room-up-to-date). If they have several, ask which one. If they say they want another room, make a new one.
+
+**They do not have one yet:** a link on its own does not say what they want, so one friendly question is enough, in their language and without technical terms:
 
 > Would you like me to make a room like this that is yours alone, based on our conversations?
 >
@@ -171,12 +173,16 @@ For something that is not listed, use the next section.
 
 ## Bringing a room up to date
 
-A room is a copy of the page from the day it was made. It never downloads anything, so it does not change by itself when this project gets better. When someone asks to update their room:
+A room is a copy of the page from the day it was made. It never downloads anything, so it does not change by itself when this project gets better. When someone who has a room shares the link again, or asks for an update:
+
+0. Compare versions. Their page has `<meta name="furball-room-version">` near the top; the newest version is in [`muse/version.txt`](muse/version.txt). If they are the same, say the room is already up to date and stop there. A page without that line is older.
 
 1. Copy the whole `<script id="room-style">` block from their current page and keep it exactly as it is, `seed` included. That block is what makes the room theirs.
 2. Get the newest page (section 1) and put their block in place of the one in it.
-3. Replace the page of the same Space, so that its link and place in their list stay the same. Anything they changed outside the style block is not part of the new page: say so before replacing, and offer to add it again.
+3. Replace the page of the same Space, so that its link and place in their list stay the same. If they never changed anything outside the style block, just go ahead. If they did, that change is not part of the new page: say what would be lost and ask before replacing.
 4. If the block has no `seed`, the room was made from the address of its Space. It stays the same as long as the page stays in that Space.
+
+Afterwards, say in a sentence or two what is new and that their room is still the same one. In Traditional Chinese, for example: 「你的毛球房間更新好了，擺設都沒變。現在牠會自己找事做，你也可以轉動房間看看。」
 
 The home itself (floor plan, furniture, colours) stays the same with the same block, unless the release notes say otherwise. A link that was shared with **Share link** is a separate copy, so it has to be shared again.
 

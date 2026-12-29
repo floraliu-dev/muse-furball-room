@@ -26,6 +26,10 @@ const swap = (find, put) => {
   if (!html.includes(find)) throw new Error(`index.html no longer contains ${find}`);
   html = html.replace(find, () => put);
 };
+// Which version this is, in the page and as a small file next to it, so that a
+// room can be compared with the newest one without reading the whole page.
+const version = new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
+swap('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta name="furball-room-version" content="${version}">`);
 swap('</head>', `<style>${css}</style>\n</head>`);
 swap('<script type="module" src="/src/main.js"></script>',
   `<!-- the 3D doll (room/public/assets/maoqiu-3d.glb) as text, data only -->\n<script id="doll-glb" type="text/plain">${doll}</script>\n` +
@@ -33,4 +37,5 @@ swap('<script type="module" src="/src/main.js"></script>',
 
 await mkdir(new URL('.', `file:///${out.replaceAll('\\', '/')}`), { recursive: true });
 await writeFile(out, html);
+await writeFile(new URL('version.txt', `file:///${out.replaceAll('\\', '/')}`), `${version}\n`);
 console.log(`${out} (${(html.length / 1e6).toFixed(1)} MB)`);
