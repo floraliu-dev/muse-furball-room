@@ -46,7 +46,8 @@ The GIFs in [`docs/actions/`](docs/actions) show how it should look. Muse's own 
 No two rooms should come out the same, and a page that was only copied is not finished yet: the person's own choices below are what makes it theirs. The look and the place are a small JSON block near the top of the page, `<script id="room-style">`. Changing it needs no build step and cannot break the furball. It can be filled in while the Space is being made, so the first room is already a personal one.
 
 - **Place and time:** use the city, region or country the person has mentioned in earlier conversations. There is no need to ask. If nothing is known, leave `place`, `timezone` and `window` on `auto`: the room then follows the clock of the device it is opened on and picks a matching city name and view.
-- **Style:** use hobbies, favourite places, colours and moods they have mentioned. Use at least three things they really said, spread over colours, window, props, layout and routine.
+- **Style:** use hobbies, favourite places, colours and moods they have mentioned. Use at least three things they really said, spread over the kind of home, furniture, colours, window, props and routine.
+- **The home itself:** every room has its own floor plan. Bed, sofa and TV, kitchen, desk and reading chair stand somewhere else each time, some homes have a loft with stairs or a raised corner, and the walks between them are planned for that home. Say what fits the person (`floors`, `furniture`, `arrange`, ...) and the page works out the rest.
 - **Seed:** always set `seed` to a random word made up for this room. Whatever is left out is then filled in from it, so the room is one of a kind even when little is known, and it stays the same for every visitor.
 
 ### How it goes for the person
@@ -76,9 +77,13 @@ Keep private things out. The place is a city or larger, never an address or neig
   "window": "sea",
   "landmark": "bridge",
   "weather": "sunny",
-  "layout": "nook",
+  "floors": "loft",
+  "furniture": "nordic",
+  "wallpaper": "boards",
+  "ground": "sea",
+  "arrange": { "bed": "upstairs", "desk": "window" },
   "routine": "late",
-  "props": ["guitar", "telescope"],
+  "props": ["guitar", "telescope", "bicycle", "coffeebar"],
   "actions": ["guitar", "telescope", { "label": "Knit a scarf", "at": "sofa", "arms": "together", "move": "knit", "hold": "yarn" }],
   "seed": "driftwood-lantern-58"
 }
@@ -93,21 +98,45 @@ Keep private things out. The place is a city or larger, never an address or neig
 | `window` | `auto`, `taipei`, `city`, `town`, `sea`, `forest`, `mountains`, `desert`, `fields`. `city` and `town` draw a different skyline for every `place`. |
 | `landmark` | One of `irontower`, `clocktower`, `pagoda`, `dome`, `minarets`, `bridge`, `castle`, `windmill`, `pyramids`, `wheel`, `skyscraper`. Works with every window except `taipei`. Pick one that fits the place, or leave it out. |
 | `weather` | `sunny`, `cloudy`, `rain`, `snow`. It stays as set; the page does not look up live weather. |
-| `layout` | `classic` (everything), `nook` (armchair by the back wall), `open` (no dining set, more floor), `airy` (nook and open) |
+| `floors` | `one`, `raised` (a corner a few steps up), `loft` (a second floor with stairs) |
+| `size` | `small`, `medium`, `large` |
+| `furniture` | `cozy`, `nordic`, `japanese`, `industrial`, `retro`, `romantic`, `modern`, `rustic`. Changes the bed, sofa, armchair, tables, TV, desk, kitchen, shelves and lamp. |
+| `arrange` | Where things stand. `bed`, `tv`, `kitchen`, `desk`, `armchair`, each `left`, `right`, `back`, `front`, `center`, `window` or `upstairs` (not the kitchen). For example `{"bed": "window", "desk": "upstairs"}`. Two or three wishes work best. |
+| `wallpaper` | `plain`, `stripes`, `panels`, `brick`, `dots`, `tiles`, `boards`, `twotone`, `leaves`, `checks` |
+| `flooring` | `planks`, `herringbone`, `tiles`, `tatami`, `carpet`, `terrazzo`, `parquet` |
+| `windowShape` | `wide`, `grid`, `arch`, `round`, `panels` |
+| `ground` | What the home stands on: `plain`, `garden`, `pond`, `sea`, `sand`, `snow`, `clouds`, `deck` |
 | `routine` | `early`, `usual`, `late`: when the furball gets up, cooks, works and sleeps |
 | `actions` | Up to four extra activities, see below. Left out: the ones that go with the props. |
 | `labels` | Own names for buttons, for example `{"tv": "Film night"}`. Keys: `tv`, `work`, `cook`, `sleep`, `read`, `hello`, `auto`, `view`. |
 | `language` | `auto` (the viewer's), `en`, `zh-Hant`, `zh-Hans`, `ja`, `ko`, `es` |
-| `seed` | Any word. Fills in colours, layout, routine, props and actions that are not set. `original` gives the plain cream room from the pictures. |
-| `props` | Up to three of `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` |
+| `seed` | Any word. Draws the floor plan and fills in everything that is not set. Another word gives another home. `original` gives the plain cream room from the pictures. |
+| `props` | Up to six things that say who lives here. Small: `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records`, `petbed`, `chess`, `barcart`, `terrarium`, `surfboard`. Larger: `piano`, `fireplace`, `wardrobe`, `vanity`, `bathtub`, `washer`, `bicycle`, `arcade`, `plantrack`, `yogamat`, `hammock`, `tent`, `drums`, `sewing`, `workbench`, `divider`, `swing`, `trainset`, `coffeebar`. Or a piece of your own, see below. |
 
 Leave out whatever has no reason behind it; the seed takes care of it. An empty `props` list (`[]`) means none. Keep the wall and the floor clearly different, and the furball easy to see. If something does not show up, look at `window.__room.style().warnings` in the page's console: it says what was not understood.
+
+### Furniture of their own
+
+When someone talks about a thing that is not in the list, describe it and put it in `props`. The page builds it, finds a place for it and plans the walks around it:
+
+```json
+{ "name": "cello", "size": [0.8, 0.6], "wall": true, "parts": [
+  { "shape": "ball", "size": [0.5, 0.75, 0.22], "at": [0, 0.5, 0], "color": "#a5633a" },
+  { "shape": "ball", "size": [0.4, 0.5, 0.2], "at": [0, 0.95, 0], "color": "#a5633a" },
+  { "shape": "box", "size": [0.06, 0.75, 0.05], "at": [0, 1.45, 0.05], "color": "darkwood" } ] }
+```
+
+- `size`: the floor it takes, width and depth. For scale: she is 1.65 tall and 1.4 wide, a table is 0.75 high, the bed is 1.85 by 3.15.
+- `wall`: `true` if its back belongs against a wall.
+- `parts`: up to 60 of `box`, `cylinder`, `ball`, `cone`, `ring`, each with `size` [width, height, depth], `at` (its middle: [sideways, up, to the front], 0 is the middle of the piece and the floor), and if needed `turn` in degrees [x, y, z]. Keep them inside `size`.
+- `color`: `#rrggbb`, or a material that follows the room: `wood`, `darkwood`, `lightwood`, `fabric`, `accent`, `metal`, `white`, `black`, `green`, `glass`, `glow`.
+- The `name` then works as a place for an activity: `{"label": "Play the cello", "at": "cello", "arms": "forward", "move": "strum"}`.
 
 ### Activities of their own
 
 Everyone gets the five basic activities. Extra ones are where a room really becomes someone's own, so add two to four that match what the person does.
 
-**Ready-made:** `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records` (each needs the prop of the same name), `dance`, `stretch`, `meditate`, `sing`, `exercise`, `plants`, `window`, `knit`, `games`, `tea`, `draw`.
+**Ready-made:** `guitar`, `easel`, `telescope`, `globe`, `aquarium`, `cattree`, `camera`, `records`, `piano`, `fireplace`, `arcade`, `drums`, `bicycle`, `workbench`, `sewing`, `petbed`, `coffeebar`, `trainset`, `chess`, `terrarium`, `yogamat` (each needs the prop of the same name), `dance`, `stretch`, `meditate`, `sing`, `exercise`, `plants`, `window`, `knit`, `games`, `tea`, `draw`.
 
 **Made up for this person:** describe it in words the page knows, with a `label` in their language:
 
@@ -121,15 +150,15 @@ Everyone gets the five basic activities. Extra ones are where a room really beco
 | `sit` | `true` to sit on the floor |
 | `use` | Start from a ready-made one and change parts of it |
 
-There are no positions to work out. The page finds a free spot she can reach, turns her the right way and plans the walk for this room's layout. If there is no space, the activity is left out and `window.__room.warnings()` says so. Extra activities also join the daily routine.
+There are no positions to work out. The page finds a free spot she can reach, turns her the right way and plans the walk for this home, stairs included. If there is no space, the activity is left out and `window.__room.warnings()` says so. Extra activities also join the daily routine.
 
 ### When Muse does not know the person yet
 
 Someone may be brand new, with no earlier conversations. The room should still feel like theirs, without an interview:
 
-1. Leave the style out and set only a made-up `seed`. Place, time, language and view follow their device; colours, layout, props and activities come from the seed. No two rooms are alike.
+1. Leave the style out and set only a made-up `seed`. Place, time, language and view follow their device; floor plan, furniture, colours, things and activities come from the seed. No two rooms are alike.
 2. Say honestly that it is a first guess, for example "We have only just met, so I made you a surprise. This one is yours alone."
-3. Point to the **Make it mine** button under the room, by the name it has in their language (「打造成我的」, 「自分の部屋にする」, 「내 방으로 꾸미기」, “Hacerla mía”). A few taps on likes, colours, view and rhythm rebuild it in the browser. Muse can also ask one light question instead, such as "Three things you love?", and fill in the style from the answer.
+3. Point to the **Make it mine** button under the room, by the name it has in their language (「打造成我的」, 「自分の部屋にする」, 「내 방으로 꾸미기」, “Hacerla mía”). A few taps on likes, colours, furniture, kind of home, view and rhythm rebuild it in the browser. Muse can also ask one light question instead, such as "Three things you love?", and fill in the style from the answer.
 4. As Muse gets to know them, it can offer to update the room.
 
 The button disappears once the style block holds personal choices.
@@ -142,16 +171,17 @@ Work from the readable source in [`room/`](room), not from the packed HTML. Keep
 
 | They ask for | Edit |
 |---|---|
-| New furniture | `room/src/room.js`, or `room/src/props.js` for a small item along the wall |
+| A new thing for the home | `props` in section 2 may be enough. Otherwise add it to `room/src/pieces.js` with its size. |
+| Another version of the bed, sofa, desk and so on | `room/src/restyle.js` |
+| Rules for floor plans | `room/src/plan.js` |
 | A different window view | `room/src/window-view.js` |
 | Different light or daily routine | `room/src/day-night.js` |
-| Moved furniture | `room/src/room.js` only |
+| Moved furniture | `arrange` in section 2, or another `seed` |
 
 Walking routes are worked out from the furniture itself, so new or moved furniture needs no other change:
 
-- The sofa, desk chair and armchair take their activity with them when you move or turn them.
-- Moving the desk? Move the chair by the same amount.
-- Leave the bed and the kitchen where they are. The blanket, steam, cooking camera and those two activities do not follow them.
+- The furniture stands in zones (`room/src/zones.js`): bed, living, desk, kitchen, read and so on. A zone moves as one piece, and the activity, blanket, steam, light and close-up camera go along.
+- Give a new version of a piece the same seat, bed or worktop height as the original, so she sits and lies right.
 - Leave gaps of at least 0.8 between pieces, better 1.5. She is about 1.4 wide with her arms.
 - For something flat she may walk over, set `mesh.userData.walkable = true`.
 

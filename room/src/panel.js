@@ -6,10 +6,13 @@
 import { lookColors } from './looks.js';
 
 const KEY = 'furball-room-style', MARK = 'furball:';
-const LIKES = { guitar: 'Music', easel: 'Art', telescope: 'Stars', globe: 'Travel', aquarium: 'Fish', cattree: 'Cats', camera: 'Photography', records: 'Vinyl' };
+const LIKES = { guitar: 'Music', easel: 'Art', telescope: 'Stars', globe: 'Travel', aquarium: 'Fish', cattree: 'Cats', camera: 'Photography', records: 'Vinyl',
+  bicycle: 'Cycling', plantrack: 'Plants', arcade: 'Games', petbed: 'Dogs', coffeebar: 'Coffee', workbench: 'Making things', surfboard: 'Surfing', fireplace: 'Cosy evenings' };
 const VIEWS = { auto: 'My area', city: 'City', town: 'Town', sea: 'Sea', forest: 'Forest', mountains: 'Mountains', desert: 'Desert', fields: 'Fields' };
+const HOMES = { one: 'One floor', raised: 'A raised corner', loft: 'Two floors' };
+const KINDS = { cozy: 'Cosy', nordic: 'Nordic', japanese: 'Japanese', industrial: 'Industrial', retro: 'Retro', romantic: 'Romantic', modern: 'Modern', rustic: 'Rustic' };
 const ROUTINE = { early: 'Morning', usual: 'In between', late: 'Night' };
-const PERSONAL = ['name', 'colors', 'window', 'landmark', 'props', 'actions', 'layout', 'routine'];
+const PERSONAL = ['name', 'colors', 'window', 'landmark', 'props', 'actions', 'layout', 'routine', 'floors', 'size', 'furniture', 'wallpaper', 'flooring', 'ground', 'windowShape', 'arrange'];
 
 // The page's own style block, plus what this visitor picked before.
 export function personalStyle(text) {
@@ -55,6 +58,8 @@ export function installPanel(ctx, open) {
     const c = lookColors()[i]; b.classList.add('swatch'); b.setAttribute('aria-label', `${t('Which colours feel right?')} ${i + 1}`);
     [c.wall, c.accent, c.wood].forEach((col) => { const d = make('i'); d.style.background = col; b.append(d); });
   });
+  const kinds = group('What kind of furniture?', Object.entries(KINDS), 1);
+  const homes = group('What kind of home?', Object.entries(HOMES), 1);
   const views = group('What is outside the window?', Object.entries(VIEWS), 1);
   const rhythm = group('When are you most awake?', Object.entries(ROUTINE), 1);
 
@@ -71,6 +76,8 @@ export function installPanel(ctx, open) {
     const s = {};
     if (likes.length) s.props = likes;
     if (looks.length) s.colors = lookColors()[looks[0]];
+    if (kinds.length) s.furniture = kinds[0];
+    if (homes.length) s.floors = homes[0];
     if (views.length) s.window = views[0];
     if (rhythm.length) s.routine = rhythm[0];
     apply(s);

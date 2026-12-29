@@ -81,9 +81,9 @@ ctx.frame=function frame(now){
       if(stepIdx!==ctx.lastStepIdx){ctx.lastStepIdx=stepIdx;if(!ctx.reduced)ctx.AudioEngine.footstep();}
       var u=Math.min(1,ctx.walkS/ctx.walkLen);
       var p=ctx.walkCurve.getPointAt(u);
-      ctx.mao.position.x=p.x;ctx.mao.position.z=p.z;
+      ctx.mao.position.x=p.x;ctx.mao.position.z=p.z;ctx.groundY=Math.max(0,p.y);
       if(ctx.routeStart){
-        var cl=ctx.clearanceAt(p.x,p.z);
+        var cl=ctx.clearanceAt(p.x,p.z,p.y);
         if(cl<ctx.routeStart.minClear)ctx.routeStart.minClear=cl;
       }
       var ahead=ctx.walkCurve.getPointAt(Math.min(1,(ctx.walkS+0.3)/ctx.walkLen));
@@ -121,6 +121,7 @@ ctx.frame=function frame(now){
     ctx.settle.t+=dt/ctx.settle.dur;
     var sk=ctx.ease(Math.min(1,ctx.settle.t));
     ctx.mao.position.lerpVectors(ctx.settle.fromPos,ctx.settle.toPos,sk);
+    ctx.groundY=ctx.settle.fromY+(ctx.settle.toY-ctx.settle.fromY)*sk;
     /* hop arc onto sofa/chair/bed instead of sliding through them */
     settleLiftY=Math.sin(sk*Math.PI)*(ctx.settle.lift||0);
     ctx.heading=ctx.angLerp(ctx.settle.fromHeading,ctx.settle.toHeading,sk);
@@ -144,7 +145,7 @@ ctx.frame=function frame(now){
     var jt=(now-ctx.jumpStart)/650;
     if(jt>=1)ctx.jumpStart=-1;else jump=Math.sin(jt*Math.PI)*0.34;
   }
-  ctx.mao.position.y=ctx.poseCur.rootY+jump+settleLiftY;
+  ctx.mao.position.y=ctx.groundY+ctx.poseCur.rootY+jump+settleLiftY;
   var bookTarget=(ctx.holdingBook||(ctx.activity==='read'&&ctx.mode==='idle')||
     (ctx.targetAct==='read'&&ctx.mode==='settleIn'))?1:0;
   ctx.bookK+=(bookTarget-ctx.bookK)*Math.min(1,dt*5);
@@ -160,8 +161,8 @@ ctx.frame=function frame(now){
     if(ctx.spoonGroup.visible&&ctx.bones){
       var stirA=ctx.reduced?0.6:t*1.7;
       /* bowl stays in the soup, circling slowly */
-      ctx.spoonGroup.position.set(-5.12+0.055*Math.cos(stirA),1.16,
-        2.55+0.055*Math.sin(stirA));
+      ctx.spoonGroup.position.copy(ctx.at('kitchen',-5.12+0.055*Math.cos(stirA),1.16,
+        2.55+0.055*Math.sin(stirA)));
       /* palm anchor inside her raised camera-side hand */
       var paw=new ctx.THREE.Vector3(0.08,-0.27,0);
       ctx.bones.armL.localToWorld(paw);
@@ -194,7 +195,7 @@ ctx.frame=function frame(now){
   var restK=ctx.clamp01(Math.max(-ctx.poseCur.legLRX,-ctx.poseCur.bodyRX));
   var seatK=ctx.clamp01(ctx.poseCur.rootY/0.36)*restK;
   ctx.maoShadow.position.set(ctx.mao.position.x,
-    0.045+seatK*0.575+(1-restK)*ctx.poseCur.rootY,ctx.mao.position.z+seatK*0.05);
+    ctx.groundY+0.045+seatK*0.575+(1-restK)*ctx.poseCur.rootY,ctx.mao.position.z+seatK*0.05);
   ctx.maoShadow.scale.set(1.6-seatK*0.1,1.15-seatK*0.15,1);
   ctx.maoShadow.material.opacity=(0.3-seatK*0.08)*(1-jump*0.7);
   if(ctx.bones){
@@ -230,7 +231,7 @@ ctx.frame=function frame(now){
     ctx.bones.head.rotation.set(
       p.headRX+dipK-ctx.cookFaceK*0.16+amp*0.01*Math.sin(2*ctx.gaitPhase)+idleK*0.02*Math.sin(t*1.96+0.75)
         +readK*0.035*Math.sin(t*0.9),
-      p.headRY+ctx.cookFaceK*0.42-amp*0.01*Math.sin(ctx.gaitPhase)+idleK*0.05*Math.sin(t*0.98),
+      p.headRY+ctx.cookFaceK*0.42*ctx.COOK_SIDE-amp*0.01*Math.sin(ctx.gaitPhase)+idleK*0.05*Math.sin(t*0.98),
       p.headRZ-amp*0.012*Math.sin(ctx.gaitPhase)+idleK*0.015*Math.sin(t*1.96+1.88));
     var cookK=(ctx.activity==='cook'&&ctx.mode==='idle'&&!ctx.reduced)?1:0;
     var workK=(ctx.activity==='work'&&ctx.mode==='idle'&&!ctx.reduced)?1:0;
@@ -259,7 +260,7 @@ ctx.frame=function frame(now){
   if(ctx.autoMode&&!ctx.manualAct&&ctx.mode==='idle'&&ctx.activity==='home'&&
      ctx.maoLoaded&&now>ctx.nextWanderAt&&ctx.scheduledActivity()==='home'){
     var opts=ctx.WANDER.filter(function(w){
-      return Math.hypot(w[0]-ctx.mao.position.x,w[1]-ctx.mao.position.z)>1.3;});
+      return Math.hypot(w[0]-ctx.mao.position.x,w[1]-ctx.mao.position.z)>1.3||Math.abs((w[2]||0)-ctx.groundY)>1;});
     if(opts.length)ctx.walkToPoint(opts[(Math.random()*opts.length)|0]);
   }
 
@@ -315,8 +316,8 @@ ctx.frame=function frame(now){
   var steamAmt=(ctx.activity==='cook'&&ctx.mode==='idle')?0.62:0.05;
   ctx.steamSprites.forEach(function(sp){
     var p=(t*0.15+sp.userData.phase)%1;
-    sp.position.set(-5.12+Math.sin(p*6+sp.userData.phase*9)*0.09,
-      1.34+p*0.8,2.55+Math.cos(p*5)*0.05);
+    sp.position.copy(ctx.at('kitchen',-5.12+Math.sin(p*6+sp.userData.phase*9)*0.09,
+      1.34+p*0.8,2.55+Math.cos(p*5)*0.05));
     var sc=0.2+p*0.5;sp.scale.set(sc,sc,1);
     sp.material.opacity=steamAmt*Math.sin(p*Math.PI);
   });
@@ -324,7 +325,7 @@ ctx.frame=function frame(now){
   ctx.zzzSprites.forEach(function(zs){
     if(ctx.activity!=='sleep'||ctx.mode!=='idle'){zs.material.opacity=0;return;}
     var p=(t*0.2+zs.userData.phase)%1;
-    zs.position.set(-0.1+p*0.35,1.5+p*0.6,-3.15+p*0.2);
+    zs.position.copy(ctx.at('bed',-0.1+p*0.35,1.5+p*0.6,-3.15+p*0.2));
     var sc=0.2+p*0.3;zs.scale.set(sc,sc,1);
     zs.material.opacity=0.9*Math.sin(p*Math.PI);
   });
@@ -361,10 +362,11 @@ ctx.frame=function frame(now){
   /* the cook side-front view sits past the panorama azimuth limit
      and below its polar limit (near eye height); restore both
      limits once back at a panorama angle */
-  ctx.controls.minAzimuthAngle=(ctx.focusMode||ctx.camTween||
-    ctx.controls.getAzimuthalAngle()<0.24)?-1.45:0.24;
+  var az0=ctx.controls.getAzimuthalAngle();
+  ctx.controls.minAzimuthAngle=(ctx.focusMode||ctx.camTween||az0<0.24)?-1.45:0.24;
+  ctx.controls.maxAzimuthAngle=ctx.COOK_SIDE<0&&(ctx.focusMode||ctx.camTween||az0>1.33)?3.02:1.33;
   ctx.controls.maxPolarAngle=(ctx.camCookFocus||ctx.camTween||
-    (ctx.camUserHold&&ctx.controls.getAzimuthalAngle()<0.24))?1.42:1.24;
+    (ctx.camUserHold&&(az0<0.24||az0>1.33)))?1.42:1.24;
   if(!ctx.SOFTWARE_GL&&(ctx.frameCount%2===0||ctx.jumpStart>0||ctx.frameCount<8))ctx.renderer.shadowMap.needsUpdate=true;
   var zoomedPan=ctx.focusMode||ctx.camera.zoom>1.05;
   ctx.controls.touches.ONE=zoomedPan?ctx.THREE.TOUCH.PAN:ctx.THREE.TOUCH.ROTATE;
@@ -373,9 +375,9 @@ ctx.frame=function frame(now){
   /* pan clamp: wide enough to reach all four room corners
      (kitchen corner, bed corner...), tight enough that the view
      centre can never slide off into blank space */
-  var panDx=ctx.controls.target.x-Math.max(-5.6,Math.min(5.6,ctx.controls.target.x));
-  var panDy=ctx.controls.target.y-Math.max(0.1,Math.min(3.2,ctx.controls.target.y));
-  var panDz=ctx.controls.target.z-Math.max(-4.0,Math.min(4.1,ctx.controls.target.z));
+  var panDx=ctx.controls.target.x-Math.max(0.2-ctx.RW/2,Math.min(ctx.RW/2-0.2,ctx.controls.target.x));
+  var panDy=ctx.controls.target.y-Math.max(0.1,Math.min(ctx.WH-0.5,ctx.controls.target.y));
+  var panDz=ctx.controls.target.z-Math.max(0.1-ctx.RD/2,Math.min(ctx.RD/2,ctx.controls.target.z));
   if(panDx||panDy||panDz){
     ctx.controls.target.x-=panDx;ctx.controls.target.y-=panDy;ctx.controls.target.z-=panDz;
     ctx.camera.position.x-=panDx;ctx.camera.position.y-=panDy;ctx.camera.position.z-=panDz;
@@ -384,8 +386,10 @@ ctx.frame=function frame(now){
   /* left wall hidden only while the camera is on the kitchen side
      of it (cooking close-up and the glide in/out); the panorama
      and every other view keep the wall */
-  var azNow=ctx.controls.getAzimuthalAngle();
-  ctx.leftWallGroup.visible=!(azNow<0.02&&(ctx.focusMode||ctx.camTween||ctx.camUserHold));
+  var azNow=ctx.controls.getAzimuthalAngle(),near=ctx.focusMode||ctx.camTween||ctx.camUserHold;
+  ctx.leftWallGroup.visible=!(near&&azNow<0.02);
+  if(ctx.backWallGroup)ctx.backWallGroup.visible=!(near&&azNow>Math.PI/2-0.02);
+  ctx.kitchenWall.visible=ctx.COOK_SIDE<0?!(near&&azNow>Math.PI/2-0.02):ctx.leftWallGroup.visible;
   ctx.renderer.render(ctx.scene,ctx.camera);
 };
 ctx.room.traverse(function(o){
@@ -408,7 +412,8 @@ window.__room={
   actions:function(){return ctx.extraActs.map(function(n){return {name:n,label:ctx.ACT[n].label,pos:ctx.ACT[n].pos};});},
   activity:function(){return ctx.targetAct||ctx.activity;},
   mode:function(){return ctx.mode;},
-  pos:function(){return {x:ctx.mao.position.x,z:ctx.mao.position.z,heading:ctx.heading};},
+  pos:function(){return {x:ctx.mao.position.x,z:ctx.mao.position.z,y:ctx.groundY,heading:ctx.heading};},
+  plan:function(){return ctx.plan;},
   go:function(name){ctx.manualGo(name);},
   goInstant:function(name){ctx.autoMode=false;ctx.manualAct=name;ctx.goActivity(name,true);},
   manual:function(){return ctx.manualAct;},

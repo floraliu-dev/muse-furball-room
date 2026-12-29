@@ -227,7 +227,7 @@ ctx.buildBlanket=function buildBlanket(){
   sheet.castShadow=true;sheet.receiveShadow=true;sheet.frustumCulled=false;
   ctx.blanketGroup.add(sheet);
   ctx.blanketGroup.userData.sheet=sheet;
-  ctx.scene.add(ctx.blanketGroup);
+  ctx.zone('bed').add(ctx.blanketGroup); /* moves along with the bed */
 };
 /* bed surface height at (x,z): duvet / foot throw / mattress tops;
    outside the mattress the surface falls away down the bed side,
@@ -262,11 +262,12 @@ ctx.updateBlanket=function updateBlanket(dt){
      wide and long enough that the dome slopes down to the mattress
      at the sheet edges and covers her feet, belly top y~1.52. */
   ctx.mao.updateMatrixWorld(true);
-  var C=ctx.bones.body.localToWorld(new ctx.THREE.Vector3(0,-0.04,0));
+  var toBed=ctx.zone('bed').matrixWorld.clone().invert();
+  var C=ctx.bones.body.localToWorld(new ctx.THREE.Vector3(0,-0.04,0)).applyMatrix4(toBed);
   var me=ctx.bones.body.matrixWorld.elements;
   var axes=[],radii=[0.50*ctx.MAO_S,0.56*ctx.MAO_S,0.31*ctx.MAO_S];
   for(var ai=0;ai<3;ai++){
-    var ax=new ctx.THREE.Vector3(me[ai*4],me[ai*4+1],me[ai*4+2]).normalize();
+    var ax=new ctx.THREE.Vector3(me[ai*4],me[ai*4+1],me[ai*4+2]).transformDirection(toBed);
     axes.push(ax);
   }
   /* quadratic coefficients for ellipsoid top at a given (x,z) */

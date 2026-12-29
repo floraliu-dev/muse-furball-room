@@ -5,6 +5,7 @@
 // main.js calls them, which matches the original single-file page.
 
 import { applyColors } from './style.js';
+import { installZones } from './zones.js';
 
 // Canvas textures, materials and small geometry helpers shared by the room.
 export function installHelpers(ctx) {
@@ -30,6 +31,7 @@ ctx.std=function std(color,rough,extra){
   return m;
 };
 ctx.room=new ctx.THREE.Group();ctx.scene.add(ctx.room);
+installZones(ctx);
 ctx.add=function add(parent,mesh,x,y,z,ry){
   mesh.position.set(x||0,y||0,z||0);
   if(ry)mesh.rotation.y=ry;
@@ -100,11 +102,11 @@ ctx.blobTex=ctx.canvasTex(128,128,function(g){
   gr.addColorStop(1,'rgba(90,58,30,0)');
   g.fillStyle=gr;g.fillRect(0,0,128,128);
 });
-ctx.contactShadow=function contactShadow(x,z,sx,sz,opacity){
+ctx.contactShadow=function contactShadow(x,z,sx,sz,opacity,parent){
   var m=new ctx.THREE.Mesh(new ctx.THREE.PlaneGeometry(1,1),
     new ctx.THREE.MeshBasicMaterial({map:ctx.blobTex,transparent:true,opacity:opacity||0.32,depthWrite:false}));
   m.rotation.x=-Math.PI/2;m.scale.set(sx,sz,1);m.position.set(x,0.042,z);
-  m.renderOrder=1;ctx.room.add(m);return m;
+  m.renderOrder=1;(parent||ctx.room).add(m);return m;
 };
 
 ctx.M={

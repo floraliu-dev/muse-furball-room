@@ -53,6 +53,9 @@ ctx.ACT={
    the approach point, then hops/settles onto the seat or stance */
 ctx.ENTRY={home:[-1.55,1.55],tv:[0.72,2.22],read:[3.9,1.85],
   work:[-3.82,-0.7],cook:[-3.36,2.62],sleep:[-2.08,-1.8]};
+/* the furniture zone each activity belongs to (zones.js) */
+ctx.ZONE_OF={tv:'living',work:'desk',cook:'kitchen',sleep:'bed',read:'read'};
+ctx.groundY=0; /* height of the floor or step under her */
 ctx.activity='home',ctx.targetAct=null,ctx.pendingAct=null,ctx.mode='idle'; /* idle|settleOut|walk|settleIn */
 ctx.curNode='home',ctx.walkCurve=null,ctx.walkLen=0,ctx.walkS=0,ctx.walkSpeed=0,ctx.gaitPhase=0,ctx.lastStepIdx=0;
 ctx.walkFinalHeading=null,ctx.headDipStart=-1;
@@ -98,7 +101,7 @@ ctx.angLerp=function angLerp(a,b,k){
   return ctx.normAng(a+ctx.normAng(b-a)*k);
 };
 ctx.startSettle=function startSettle(toPos,toHeading,toPose,dur,next,lift){
-  ctx.settle={fromPos:ctx.mao.position.clone(),toPos:new ctx.THREE.Vector3(toPos[0],0,toPos[1]),
+  ctx.settle={fromPos:ctx.mao.position.clone(),toPos:new ctx.THREE.Vector3(toPos[0],0,toPos[1]),fromY:ctx.groundY,toY:toPos[2]||0,
     fromHeading:ctx.heading,toHeading:toHeading,
     fromPose:Object.assign({},ctx.poseCur),toPose:ctx.POSES[toPose],
     t:0,dur:dur,next:next,lift:lift||0};
@@ -130,7 +133,8 @@ ctx.goActivity=function goActivity(name,instant){
   if(instant){
     ctx.activity=name;ctx.targetAct=null;ctx.pendingAct=null;ctx.mode='idle';ctx.curNode=ctx.ACT[name].node;
     ctx.wanderDest=null;ctx.walkCurve=null;ctx.settle=null;
-    ctx.mao.position.set(ctx.ACT[name].pos[0],0,ctx.ACT[name].pos[1]);
+    ctx.groundY=ctx.ACT[name].pos[2]||0;
+    ctx.mao.position.set(ctx.ACT[name].pos[0],ctx.groundY,ctx.ACT[name].pos[1]);
     ctx.heading=ctx.ACT[name].heading;
     if(name==='sleep'){ctx.sleepStage=2;ctx.sleepK=1;ctx.blanketFlat=0;}
     ctx.poseCur=Object.assign({},ctx.POSES[ctx.ACT[name].pose]);
@@ -142,12 +146,17 @@ ctx.goActivity=function goActivity(name,instant){
       /* the user's pick preempts whatever autonomous movement was under
          way (wander/schedule): cancel it and reroute from here, so a
          first click can never be swallowed by a stroll in progress. */
-      preemptedTo=ctx.targetAct;
+      /* half way down from a seat she is still at that seat */
+      preemptedTo=ctx.mode==='settleOut'?ctx.activity:ctx.targetAct;
       ctx.wanderDest=null;ctx.walkCurve=null;ctx.settle=null;ctx.mode='idle';ctx.pendingAct=null;
       ctx.targetAct=null;
     }else{ctx.pendingAct=name;ctx.markButtons();return;}
   }
-  if(ctx.activity===name&&ctx.mode==='idle'){
+  /* already there? Not when she had set off and is called back on the way */
+  var spot=ctx.ACT[name].pos;
+  var there=!preemptedTo||(Math.hypot(ctx.mao.position.x-spot[0],ctx.mao.position.z-spot[1])<0.15&&
+    Math.abs(ctx.groundY-(spot[2]||0))<0.15);
+  if(ctx.activity===name&&ctx.mode==='idle'&&there){
     ctx.statusEl.textContent=ctx.ACT[name].label;ctx.markButtons();
     ctx.showBubble(ctx.ACT[name].bubble);return;
   }
@@ -160,10 +169,11 @@ ctx.goActivity=function goActivity(name,instant){
      from where she is -- never a straight-line slide through furniture */
   var seated=Math.abs(ctx.poseCur.rootY)>0.05||Math.abs(ctx.poseCur.bodyRX)>0.3;
   var leaving=(seated&&preemptedTo&&ctx.ENTRY[preemptedTo])?preemptedTo:ctx.activity;
+  var turn=ctx.turnOf('bed');
   var beginWalk=function(fromPt){
     ctx.curNode=ctx.ACT[leaving].node;
     var raw=ctx.findPath(fromPt,ctx.ENTRY[name]);
-    var pts=raw.map(function(p){return new ctx.THREE.Vector3(p[0],0,p[1]);});
+    var pts=raw.map(function(p){return new ctx.THREE.Vector3(p[0],p[2]||0,p[1]);});
     /* gentle corner rounding so turns arc instead of pivoting sideways */
     ctx.walkCurve=pts.length>2?new ctx.THREE.CatmullRomCurve3(pts,false,'centripetal')
       :new ctx.THREE.LineCurve3(pts[0],pts[pts.length-1]);
@@ -173,15 +183,15 @@ ctx.goActivity=function goActivity(name,instant){
     ctx.walkS=0;ctx.walkSpeed=0;ctx.mode='walk';
   };
   if(!seated){
-    beginWalk([ctx.mao.position.x,ctx.mao.position.z]);
+    beginWalk([ctx.mao.position.x,ctx.mao.position.z,ctx.groundY]);
   }else if(leaving==='sleep'){
     /* wake up in reverse: blanket down, sit up on the bed edge,
        hop down and stand before walking off */
     ctx.sleepStage=0;
     ctx.mode='settleOut';
-    ctx.startSettle([-0.4,-2.55],-0.6,'tv',0.8,function(){
-      ctx.startSettle(ctx.BED_EDGE,-Math.PI/2,'tv',0.8,function(){
-        ctx.startSettle(ctx.ENTRY.sleep,-Math.PI/2,'stand',0.7,
+    ctx.startSettle(ctx.spot('bed',[-0.4,-2.55]),turn-0.6,'tv',0.8,function(){
+      ctx.startSettle(ctx.spot('bed',ctx.BED_EDGE),turn-Math.PI/2,'tv',0.8,function(){
+        ctx.startSettle(ctx.ENTRY.sleep,turn-Math.PI/2,'stand',0.7,
           function(){beginWalk(ctx.ENTRY.sleep);},0.22);
       },0.08);
     },0.05);
@@ -199,15 +209,15 @@ ctx.finishWalk=function finishWalk(){
       function(){ctx.applyArrive('home',true);},0);
     return;
   }
-  var name=ctx.targetAct;
+  var name=ctx.targetAct,turn=ctx.turnOf('bed');
   ctx.mode='settleIn';
   if(name==='sleep'){
     /* climb up and sit on the bed edge, turn and lie down with her
        head on the pillow, then the blanket is pulled up over her */
     ctx.sleepStage=1;
-    ctx.startSettle(ctx.BED_EDGE,-Math.PI/2,'tv',0.8,function(){
+    ctx.startSettle(ctx.spot('bed',ctx.BED_EDGE),turn-Math.PI/2,'tv',0.8,function(){
       /* legs swing up onto the bed, turning to face the foot */
-      ctx.startSettle([-0.55,-2.5],0.5,'tv',0.7,function(){
+      ctx.startSettle(ctx.spot('bed',[-0.55,-2.5]),turn+0.5,'tv',0.7,function(){
         ctx.sleepStage=2;
         ctx.startSettle(ctx.ACT.sleep.pos,ctx.ACT.sleep.heading,'sleep',0.85,
           function(){ctx.applyArrive('sleep');},0.08);
@@ -229,8 +239,8 @@ ctx.walkToPoint=function walkToPoint(pt){
   ctx.routeStart={from:ctx.activity,to:'home',t0:performance.now(),pathLen:0,
     minClear:9,turn:0,frames:0,sim:0};
   ctx.statusEl.textContent='Strolling around the room';
-  var raw=ctx.findPath([ctx.mao.position.x,ctx.mao.position.z],pt);
-  var pts=raw.map(function(p){return new ctx.THREE.Vector3(p[0],0,p[1]);});
+  var raw=ctx.findPath([ctx.mao.position.x,ctx.mao.position.z,ctx.groundY],pt);
+  var pts=raw.map(function(p){return new ctx.THREE.Vector3(p[0],p[2]||0,p[1]);});
   ctx.walkCurve=pts.length>2?new ctx.THREE.CatmullRomCurve3(pts,false,'centripetal')
     :new ctx.THREE.LineCurve3(pts[0],pts[pts.length-1]);
   ctx.walkLen=Math.max(0.001,ctx.walkCurve.getLength());

@@ -102,7 +102,36 @@ ctx.PANO_AZ=0.785,ctx.PANO_POL=0.968; /* default panorama spherical angle */
 ctx.COOK_CAM_AZ=-0.85;
 ctx.COOK_CAM_POL=1.16;
 ctx.COOK_CAM_TARGET=new ctx.THREE.Vector3(-4.64,1.32,2.62);
+ctx.COOK_SIDE=1; /* -1: she cooks at the back wall and is seen from her other side */
+/* what has to fit in view: height of its middle, half width, half height */
+ctx.CAM_FIT={y:1.42,halfW:7.62,halfH:6.05};
 
+}
+
+// Runs when the floor plan is known: puts the camera and the lamps where the
+// room, the stove, the bed and the TV are.
+export function installView(ctx) {
+if(!ctx.plan)return;
+var t=ctx.turnOf('kitchen');
+ctx.COOK_CAM_TARGET.copy(ctx.at('kitchen',-4.64,1.32,2.62));
+if(Math.abs(t)>0.1){ctx.COOK_SIDE=-1;ctx.COOK_CAM_AZ=Math.PI/2+0.85;}
+/* everything that has to stay in the picture, seen from the panorama angle */
+var x=ctx.RW/2+0.3,z=ctx.RD/2+0.3,h=ctx.WH+0.05,sp=Math.sin(ctx.PANO_POL),cp=Math.cos(ctx.PANO_POL);
+var sa=Math.sin(ctx.PANO_AZ),ca=Math.cos(ctx.PANO_AZ),lo=[9,9],hi=[-9,-9],m=ctx.GROUND_MARGIN||0;
+[[-x,h,-z],[x,h,-z],[-x,h,z],[x+m,-0.4,z+m],[-x,-0.4,z+m],[x+m,-0.4,-z]].forEach(function(p){
+  var u=p[0]*ca-p[2]*sa,v=p[1]*sp-(p[0]*sa+p[2]*ca)*cp;
+  lo=[Math.min(lo[0],u),Math.min(lo[1],v)];hi=[Math.max(hi[0],u),Math.max(hi[1],v)];
+});
+ctx.CAM_FIT={y:(lo[1]+hi[1])/2/sp,halfW:Math.max(-lo[0],hi[0])+0.35,halfH:(hi[1]-lo[1])/2+0.75};
+ctx.CAM_TARGET.set(0,ctx.CAM_FIT.y,0);
+ctx.camera.position.set(ctx.CAM_TARGET.x+24*sp*sa,ctx.CAM_TARGET.y+24*cp,24*sp*ca);
+ctx.controls.target.copy(ctx.CAM_TARGET);
+ctx.controls.update();
+if(ctx.nightLampLight){
+  ctx.nightLampLight.position.copy(ctx.at('bed',0.75,1.35,-3.55));
+  ctx.tvLight.position.copy(ctx.at('living',1.55,1.3,3.3));
+  ctx.floorLampLight.position.copy(ctx.at('lamp',5.15,1.75,-1.2));
+}
 }
 
 // Responsive fit: the whole room stays in frame, never cropped.
@@ -112,8 +141,8 @@ ctx.fitZoom=1;
 ctx.resize=function resize(){
   var w=ctx.container.clientWidth,h=ctx.container.clientHeight;
   ctx.renderer.setSize(w,h);
-  var aspect=w/h,halfH=Math.max(6.05,7.62/aspect),halfW=halfH*aspect;
-  ctx.CAM_TARGET.y=1.42;
+  var aspect=w/h,halfH=Math.max(ctx.CAM_FIT.halfH,ctx.CAM_FIT.halfW/aspect),halfW=halfH*aspect;
+  ctx.CAM_TARGET.y=ctx.CAM_FIT.y;
   if(!ctx.focusMode&&!ctx.camTween)ctx.controls.target.copy(ctx.CAM_TARGET);
   ctx.camera.left=-halfW;ctx.camera.right=halfW;ctx.camera.top=halfH;ctx.camera.bottom=-halfH;
   ctx.fitZoom=1;

@@ -79,7 +79,14 @@ the viewer's own time unless another `timezone` is set. The weather is a fixed s
 | `index.html` | Page shell: canvas mount, clock chip, activity buttons, sound/volume/view controls, now-playing line. |
 | `src/main.js` | Entry point. Imports three.js from npm, builds the shared `ctx` object, runs every `install*` module in order. |
 | `src/style.js` | The look of the room, read from the `room-style` JSON in `index.html`: place, time zone, colours, window view, weather, props. Choices are listed in [`MUSE.md`](../MUSE.md#2-make-it-theirs). |
-| `src/props.js` | Small personal things for the free spots along the walls. |
+| `src/plan.js` | Draws the floor plan from the seed: room size, loft or raised floor, windows, and where every piece stands. Tries several and keeps the one with the best walks. |
+| `src/zones.js` | Furniture zones that can be moved, turned and put upstairs, and how to find a point in them. |
+| `src/shell.js` | Walls, windows, wallpaper, flooring, loft, stairs, railing and what the home stands on. |
+| `src/restyle.js` | Other versions of the bed, sofa, armchair, tables, TV, desk, kitchen, shelves and lamp, and which go together. |
+| `src/furnish.js` | Puts everything where the plan says, with plants, pictures and rugs. |
+| `src/pieces.js` | Bigger personal things (piano, fireplace, hammock…) and their sizes. |
+| `src/custom.js` | Furniture described in the style settings. |
+| `src/props.js` | Small personal things. |
 | `src/style.css` | All page and control styling. |
 | `src/renderer.js` | Renderer, orthographic camera, OrbitControls (rotate / pinch-zoom / pan, zoomed-drag panning), resize handling, quality scaling. |
 | `src/helpers.js` | Canvas textures, materials and small geometry helpers (`box`, `add`, …) shared by the room. |
@@ -90,13 +97,13 @@ the viewer's own time unless another `timezone` is set. The weather is a fixed s
 | `src/panel.js` | “Make it mine” for visitors without a personal style. |
 | `src/i18n.js` | Interface words in six languages. |
 | `src/looks.js` | Fills in what the style leaves out from a seed, so every room differs. |
-| `src/layout.js` | Different ways to arrange the furniture. |
+| `src/layout.js` | Small changes to the original room, for style blocks with a `layout`. |
 | `src/places.js` | City name and view to start from when no place is set, by time zone. |
 | `src/landmarks.js` | Landmark shapes for that view. |
 | `src/character.js` | The doll: GLB loading and texture handling, procedural skeleton and skin weights, props (book, spoon, blanket, steam). |
 | `src/fur.js` | Shell-textured long-fur layers that share the doll's skeleton. |
-| `src/collision.js` | Measures the furniture meshes and keeps a floor map of the distance to the nearest one. |
-| `src/navigation.js` | A* routes on that map: through the middle of gaps, pulled straight, corners rounded and checked again. Moves activities along with their seats. |
+| `src/collision.js` | Measures the furniture meshes and keeps a map of the distance to the nearest one, for each floor. |
+| `src/navigation.js` | A* routes on that map: through the middle of gaps, pulled straight, corners rounded and checked again, and up and down the stairs. Moves activities along with their seats. |
 | `src/actions.js` | Activity definitions, poses, walk/pose state machine, getting into and out of bed, activity locking. |
 | `src/ui.js` | Buttons, close-up/panorama camera moves, tap-to-go furniture picking. |
 | `src/audio.js` | WebAudio music and sound effects, matched to the current activity (see below). |
@@ -165,7 +172,9 @@ changes:
 2. **Activity** — add an entry to `ACT` in `src/actions.js`: node
    name, standing/sitting position, heading, pose, label.
 3. **Route** — add the open-floor spot she walks to in `ENTRY` in
-   `src/actions.js`. Furniture is detected by itself. Run
+   `src/actions.js`. Furniture is detected by itself. If it belongs
+   to a piece of furniture, write both spots as they are in the original
+   room and name the zone in `ZONE_OF`; they then follow it everywhere. Run
    `npm run check` to confirm she can get there.
 4. **Button** — add a button with `data-act="yourActivity"` in
    `index.html`.

@@ -48,6 +48,19 @@ export const ACTIONS = {
   cattree: ['Pet the cat', { at: 'cattree', arms: 'onehand', move: 'pet' }, 'M5 10V4l4 3h6l4-3v6a7 7 0 0 1-14 0zM9.500 11v.1M14.500 11v.1M10.500 14.500h3'],
   camera: ['Take photos', { at: 'camera', arms: 'forward', move: 'peer' }, 'M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'],
   records: ['Play records', { at: 'records', face: 'room', arms: 'rest', move: 'dance' }, 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 6a6 6 0 0 1 6 6'],
+  piano: ['Play the piano', { at: 'piano', arms: 'forward', move: 'knit' }, 'M4 5h16v14H4zM9 5v9M15 5v9M9 14v5M15 14v5'],
+  arcade: ['Play arcade games', { at: 'arcade', arms: 'forward', move: 'knit' }, 'M7 3h10v18H7zM9 6h6v5H9zM10 15v.1M14 15h1'],
+  fireplace: ['Warm up by the fire', { at: 'fireplace', arms: 'forward', move: 'sway' }, 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z'],
+  drums: ['Play the drums', { at: 'drums', arms: 'forward', move: 'lift' }, 'M4 10c0-2 16-2 16 0v7c0 2-16 2-16 0zM4 10c0 2 16 2 16 0M8 8L4 3M16 8l4-5'],
+  bicycle: ['Fix the bike', { at: 'bicycle', arms: 'forward', move: 'pet' }, 'M6 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM18 13a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM6 17l4-8h6l2 8M10 9l3 8M14 6h3'],
+  workbench: ['Build something', { at: 'workbench', arms: 'onehand', move: 'wave' }, 'M4 20L14 10M12 6l3-3 6 6-3 3zM4 20l-1-1 10-10'],
+  sewing: ['Sew', { at: 'sewing', arms: 'forward', move: 'knit' }, 'M4 19h16M6 19v-9h12v5M6 10V6h12v4M9 15v4'],
+  petbed: ['Pet the dog', { at: 'petbed', arms: 'onehand', move: 'pet' }, 'M5 9c-2 0-2 6 0 6M19 9c2 0 2 6 0 6M6 8c2-3 10-3 12 0v6c0 4-3 6-6 6s-6-2-6-6zM10 12v.1M14 12v.1M11 15h2'],
+  coffeebar: ['Make coffee', { at: 'coffeebar', arms: 'onehand', move: 'pour', hold: 'cup' }, 'M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M9 3v3M12 3v3'],
+  trainset: ['Play with trains', { at: 'trainset', arms: 'onehand', move: 'pet' }, 'M6 4h12v12H6zM6 10h12M9 13v.1M15 13v.1M8 20l2-4M16 20l-2-4'],
+  chess: ['Play chess', { at: 'chess', arms: 'onehand', move: 'pet' }, 'M9 20h6M10 17h4l-1-6h-2zM12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  terrarium: ['Tend the terrarium', { at: 'terrarium', arms: 'onehand', move: 'pour', hold: 'wateringcan' }, 'M5 20V9l7-5 7 5v11zM12 20v-7M12 14c0-2-1-3-3-3M12 13c0-2 1-3 3-3'],
+  yogamat: ['Do yoga', { at: 'yogamat', face: 'room', arms: 'up', move: 'stretch' }, 'M12 5v.1M5 4l7 6 7-6M12 10v6l-3 5M12 16l3 5'],
   dance: ['Dance', { at: 'center', arms: 'out', move: 'dance' }, 'M12 3v.1M12 7l-5 3M12 7l5-3M12 7v6l-4 8M12 13l5 7'],
   stretch: ['Stretch', { at: 'center', arms: 'up', move: 'stretch' }, 'M12 5v.1M5 4l7 6 7-6M12 10v6l-3 5M12 16l3 5'],
   meditate: ['Meditate', { at: 'center', arms: 'together', move: 'sway', sit: true }, 'M12 5v.1M12 9v5M12 10l-6 6M12 10l6 6M4 20c4-4 12-4 16 0'],
@@ -115,11 +128,12 @@ export function readActions(list, props, warnings) {
 export function installExtras(ctx) {
   ctx.extraActs = [];
   const things = {
-    center: { x: -2.5, z: 0.6, from: 0, to: 1.1 }, window: { x: -5.8, z: -0.1, turn: Math.PI / 2, from: 1.1, to: 2.2 },
+    center: { x: -2.5, z: 0.6, from: 0, to: 1.1 }, window: { x: -5.8, z: -0.1, turn: Math.PI / 2, from: 1.1, to: 2.2, look: [-5.8, -1.2] },
     plants: { x: 5.32, z: -2.62, turn: -Math.PI / 2, from: 0.8, to: 1.9 }, corner: { x: 5.4, z: 1.5, turn: -Math.PI / 2, from: 0.7, to: 1.8 },
     kitchen: { x: -5.45, z: 0.92, turn: Math.PI / 2, from: 1.1, to: 2.4 },
   };
-  for (const [n, p] of Object.entries(ctx.propSpots)) things[n] = { ...p, from: 0.8, to: 1.7 };
+  if (ctx.plan) Object.assign(things, ctx.plan.places(ctx));
+  for (const [n, p] of Object.entries(ctx.propSpots)) things[n] = p.deep ? { ...p, from: p.deep + 0.42, to: p.deep + 1.2 } : { ...p, from: 0.8, to: 1.7 };
   const seats = { sofa: 'tv', armchair: 'read', desk: 'work' };
 
   // the roomiest reachable spot in front of a thing, close to it
@@ -129,13 +143,13 @@ export function installExtras(ctx) {
       const a = i / 24 * Math.PI * 2, x = g.x + Math.sin(a) * r, z = g.z + Math.cos(a) * r;
       const off = g.turn === undefined ? 0 : Math.abs(ctx.normAng(a - g.turn));
       if (off > 1.35) continue;
-      const d = ctx.collision.distanceAt(x, z);
+      const d = ctx.floorAt(g.y).collision.distanceAt(x, z);
       if (d < 0.5) continue;
       const v = Math.min(d, 0.85) * 3 - off * 0.45 - (r - g.from) * 0.9;
       if (v <= score) continue;
-      ctx.findPath(ctx.ENTRY.home, [x, z]);
+      ctx.findPath(ctx.ENTRY.home, [x, z, g.y || 0]);
       if (ctx.routeBlocked || ctx.routeTight) continue;
-      score = v; best = [x, z];
+      score = v; best = [x, z, g.y || 0];
     }
     return best;
   }
@@ -156,7 +170,7 @@ export function installExtras(ctx) {
       if (!pos) { ctx.navWarnings.push(`No room to stand for "${d.label}", so it was left out.`); return; }
       const roomward = d.face ? d.face === 'room' : d.at === 'center';
       heading = roomward ? FACE_CAMERA : Math.atan2(g.x - pos[0], g.z - pos[1]);
-      if (d.at === 'window') heading = Math.atan2(-5.8 - pos[0], -1.2 - pos[1]);
+      if (d.at === 'window') heading = Math.atan2(g.look[0] - pos[0], g.look[1] - pos[1]);
       base = ctx.POSES.stand;
       if (d.sit) base = { ...ctx.POSES.tv, rootY: -0.1, bodyPY: 0 };
     }

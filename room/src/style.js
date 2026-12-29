@@ -12,7 +12,9 @@
 //     "window":   "sea",
 //     "landmark": "bridge",
 //     "weather":  "sunny",
-//     "layout":   "nook",
+//     "floors":   "loft",  "size": "medium",  "furniture": "nordic",
+//     "wallpaper": "boards", "flooring": "planks", "windowShape": "arch", "ground": "sea",
+//     "arrange":  {"bed":"upstairs","desk":"window"},
 //     "routine":  "late",
 //     "props":  ["guitar","telescope"],
 //     "actions": ["guitar", {"label":"Knit","at":"sofa","move":"knit","hold":"yarn"}],
@@ -23,26 +25,37 @@
 //
 // Everything is optional. Without a timezone the room uses the viewer's own,
 // and without a place or window it picks ones that go with it (places.js).
-// Colours, layout, routine and props that are missing come from the seed
-// (looks.js), so no two rooms look alike. "seed": "original" keeps the
-// original look. A value that is not understood is ignored and is listed in window.__room.style().warnings.
+// Everything about the home that is missing comes from the seed: colours and
+// routine (looks.js), the floor plan (plan.js), the furniture (restyle.js).
+// "seed": "original", or a "layout" (layout.js), keeps the original room. A value that is not understood is ignored and is listed in window.__room.style().warnings.
 
 import { LANDMARKS } from './landmarks.js';
 import { deviceZone, placeFor } from './places.js';
 import { LANGUAGES, pickLanguage } from './i18n.js';
-import { MAX_ACTIONS, readActions } from './extras.js';
-import { LAYOUTS, ROUTINES, lookFor, ownSeed } from './looks.js';
+import { ACTIONS, MAX_ACTIONS, readActions } from './extras.js';
+import { LAYOUTS, ROUTINES, lookFor, ownSeed, randomFrom } from './looks.js';
+import { CORE, FLOORS, SIZES as ROOM_SIZES, SPOTS, WINDOW_SHAPES } from './plan.js';
+import { FURNITURE } from './restyle.js';
+import { readPiece } from './custom.js';
+import { FLOORINGS, GROUNDS, WALLPAPERS } from './shell.js';
 
 export const COLOR_KEYS = ['wall', 'floor', 'wood', 'fabric', 'accent', 'rug', 'background'];
 export const WINDOWS = ['taipei', 'city', 'town', 'sea', 'forest', 'mountains', 'desert', 'fields'];
 export const WEATHER = ['sunny', 'cloudy', 'rain', 'snow'];
-const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weather', 'layout', 'routine', 'props', 'actions', 'labels', 'language', 'seed'];
+const KEYS = ['name', 'place', 'timezone', 'colors', 'window', 'landmark', 'weather', 'layout', 'routine', 'props', 'actions', 'labels', 'language', 'seed',
+  'floors', 'size', 'furniture', 'wallpaper', 'flooring', 'ground', 'windowShape', 'arrange'];
+// the home itself: what can be chosen, and what goes well with the view
+const HOME = { floors: FLOORS, size: ROOM_SIZES, furniture: Object.keys(FURNITURE), wallpaper: WALLPAPERS, flooring: FLOORINGS, ground: GROUNDS, windowShape: WINDOW_SHAPES };
+const GROUND_FOR = { sea: ['sea', 'sand', 'deck'], forest: ['garden', 'pond', 'deck'], mountains: ['snow', 'garden', 'clouds'], desert: ['sand', 'deck'], fields: ['garden', 'pond'], town: ['garden', 'deck', 'plain'], city: ['deck', 'plain', 'clouds', 'garden'], taipei: ['deck', 'garden', 'plain', 'clouds'] };
+// where a piece of furniture should stand; "tv" and "sofa" are one corner
+const PIECE_NAMES = { bed: 'bed', tv: 'living', sofa: 'living', living: 'living', kitchen: 'kitchen', desk: 'desk', armchair: 'read', read: 'read' };
 const LABELS = ['tv', 'work', 'cook', 'sleep', 'read', 'hello', 'auto', 'view'];
-export const MAX_PROPS = 3;
+export const MAX_PROPS = 6;
 
 export function readStyle(text, propNames) {
   const out = { name: '', place: '', timezone: deviceZone(), colors: {}, window: '',
-    landmark: '', weather: '', layout: '', routine: '', seed: '', props: [], actions: [], labels: {}, language: 'en', warnings: [] };
+    landmark: '', weather: '', layout: '', routine: '', seed: '', props: [], actions: [], labels: {}, language: 'en', warnings: [],
+    floors: '', size: '', furniture: '', wallpaper: '', flooring: '', ground: '', windowShape: '', arrange: {}, custom: {}, asked: { props: [] } };
   let raw = {};
   try {
     raw = JSON.parse(text || '{}');
@@ -84,7 +97,14 @@ export function readStyle(text, propNames) {
     if (WINDOWS.includes(raw.window)) out.window = raw.window;
     else out.warnings.push(`Unknown window "${raw.window}". Use: ${WINDOWS.join(', ')}.`);
   }
-  for (const p of Array.isArray(raw.props) ? raw.props : []) {
+  for (let p of Array.isArray(raw.props) ? raw.props : []) {
+    if (p && typeof p === 'object') { // a piece described part by part
+      const own = readPiece(p, [...propNames, ...Object.keys(out.custom)], out.warnings);
+      if (!own) continue;
+      if (out.props.length >= MAX_PROPS) { out.warnings.push(`Only ${MAX_PROPS} props fit; "${own.name}" was left out.`); continue; }
+      out.custom[own.name] = own; out.props.push(own.name);
+      continue;
+    }
     if (!propNames.includes(p)) out.warnings.push(`Unknown prop "${p}". Use: ${propNames.join(', ')}.`);
     else if (out.props.includes(p)) out.warnings.push(`Prop "${p}" is listed twice.`);
     else if (out.props.length >= MAX_PROPS) out.warnings.push(`Only ${MAX_PROPS} props fit; "${p}" was left out.`);
@@ -98,18 +118,31 @@ export function readStyle(text, propNames) {
     if (Object.hasOwn(ROUTINES, raw.routine)) out.routine = raw.routine;
     else out.warnings.push(`Unknown routine "${raw.routine}". Use: ${Object.keys(ROUTINES).join(', ')}.`);
   }
+  for (const [k, list] of Object.entries(HOME)) {
+    if (!raw[k] || raw[k] === 'auto') continue;
+    if (list.includes(raw[k])) out[k] = raw[k];
+    else out.warnings.push(`Unknown ${k} "${raw[k]}". Use: ${list.join(', ')}.`);
+  }
+  for (const [k, v] of Object.entries(raw.arrange || {})) {
+    if (!Object.hasOwn(PIECE_NAMES, k)) out.warnings.push(`arrange: unknown piece "${k}". Use: ${Object.keys(PIECE_NAMES).join(', ')}.`);
+    else if (!SPOTS.includes(v)) out.warnings.push(`arrange: unknown spot "${v}" for ${k}. Use: ${SPOTS.join(', ')}.`);
+    else if (v === 'upstairs' && (k === 'kitchen' || out.floors === 'one')) out.warnings.push(k === 'kitchen' ? 'arrange: the kitchen always stays downstairs.' : 'arrange: "upstairs" needs "floors": "loft" or "raised".');
+    else out.arrange[PIECE_NAMES[k]] = v;
+  }
   // fill in what was not set, from the seed
   out.seed = typeof raw.seed === 'string' && raw.seed.trim() ? raw.seed.trim() : ownSeed();
   const look = out.seed === 'original' ? { colors: {}, props: [], layout: 'classic', routine: 'usual' } : lookFor(out.seed, propNames);
+  out.asked.floor = !!out.colors.floor;
   if (!Object.keys(out.colors).length) out.colors = look.colors;
+  out.asked.props = out.props.slice();
   if (!Array.isArray(raw.props) || (raw.props.length && !out.props.length)) out.props = look.props;
-  out.layout = out.layout || look.layout;
+  out.layout = out.layout || look.layout || ''; // empty: a floor plan of its own (plan.js)
   out.routine = out.routine || look.routine;
   if (raw.language && raw.language !== 'auto' && !LANGUAGES.includes(raw.language)) out.warnings.push(`Unknown language "${raw.language}". Use: ${LANGUAGES.join(', ')}.`);
   out.language = pickLanguage(raw.language);
   // extra activities: the chosen ones, or those that go with the props
   if (Array.isArray(raw.actions)) out.actions = readActions(raw.actions, out.props, out.warnings);
-  else out.actions = readActions([...out.props, ...(look.action ? [look.action] : [])].slice(0, MAX_ACTIONS), out.props, out.warnings);
+  else out.actions = readActions([...out.props.filter((n) => Object.hasOwn(ACTIONS, n)).slice(0, MAX_ACTIONS - (look.action ? 1 : 0)), ...(look.action ? [look.action] : [])], out.props, out.warnings);
   for (const [k, v] of Object.entries(raw.labels || {})) {
     if (!LABELS.includes(k)) out.warnings.push(`Unknown label "${k}". Use: ${LABELS.join(', ')}.`);
     else if (typeof v === 'string' && v.trim()) out.labels[k] = v.trim().slice(0, 24);
@@ -121,6 +154,16 @@ export function readStyle(text, propNames) {
     out.window = guess.window === 'taipei' && (out.landmark || out.place !== guess.place) ? 'city' : guess.window;
     if (!out.landmark && out.place === guess.place) out.landmark = guess.landmark;
   }
+  if (out.layout) {
+    const extra = [...Object.keys(HOME), 'arrange'].filter((k) => raw[k] && raw[k] !== 'auto');
+    if (extra.length) out.warnings.push(`"layout" means the original room, so ${extra.join(', ')} ${extra.length > 1 ? 'have' : 'has'} no effect. Leave "layout" out.`);
+    return out;
+  }
+  const rnd = randomFrom('style:' + out.seed), pick = (list) => list[Math.floor(rnd() * list.length)];
+  const some = { furniture: pick(HOME.furniture), wallpaper: pick(WALLPAPERS), flooring: pick(FLOORINGS), ground: pick(GROUND_FOR[out.window]) };
+  if (some.furniture === 'japanese' && rnd() < 0.6) some.flooring = 'tatami';
+  if (some.furniture === 'industrial' && rnd() < 0.6) some.wallpaper = 'brick';
+  for (const k of Object.keys(some)) out[k] = out[k] || some[k];
   return out;
 }
 

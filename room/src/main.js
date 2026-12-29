@@ -47,7 +47,7 @@ import { installExtras } from './extras.js';
 import { translator, translatePage } from './i18n.js';
 import { personalStyle, installPanel } from './panel.js';
 
-import { installRenderer, installResize } from './renderer.js';
+import { installRenderer, installResize, installView } from './renderer.js';
 import { installHelpers } from './helpers.js';
 import { installLights, installSchedule } from './day-night.js';
 import { installRoomShell, installFurniture, installParticles } from './room.js';
@@ -100,6 +100,7 @@ installHelpers(ctx);
 installLights(ctx);
 installRoomShell(ctx);
 installFurniture(ctx);
+installView(ctx);
 installCharacterCore(ctx);
 installFur(ctx);
 installCharacterProps(ctx);

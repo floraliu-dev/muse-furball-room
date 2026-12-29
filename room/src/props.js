@@ -4,6 +4,8 @@
 // To add one: write a function that builds it at the origin, facing +z,
 // no wider than 0.7, and it can be used by name straight away.
 
+import { PIECES, PIECE_SIZES } from './pieces.js';
+
 const SPOTS = [ // x, z, turn
   [-5.25, 0.0, Math.PI / 2], [-1.95, -3.68, 0], [3.3, -3.12, 0],
 ];
@@ -106,16 +108,27 @@ export const PROPS = {
   },
 };
 
+Object.assign(PROPS, PIECES);
+
+// width, depth and options for the floor plan, see pieces.js
+export const SIZES = {
+  guitar: [0.7, 0.55, { wall: true }], easel: [0.85, 0.7], telescope: [0.85, 0.85], globe: [0.7, 0.7], aquarium: [0.76, 0.5],
+  cattree: [0.76, 0.76], camera: [0.8, 0.85], records: [0.76, 0.52, { wall: true }], ...PIECE_SIZES,
+};
+
 export function installProps(ctx) {
   ctx.propSpots = {};
   ctx.propMaker = (name, g) => PROPS[name](ctx, g);
   const nook = ['nook', 'airy'].includes(ctx.style.layout);
-  ctx.style.props.forEach((name, i) => {
+  // the original room has three spots, for small things only
+  const small = ctx.style.props.filter((n) => SIZES[n] && SIZES[n][0] <= 0.85 && SIZES[n][1] <= 0.85).slice(0, SPOTS.length);
+  ctx.style.props.filter((n) => !small.includes(n)).forEach((n) => ctx.style.warnings.push(`"${n}" does not fit in the original room. Leave out "layout" to get a floor plan with a place for it.`));
+  small.forEach((name, i) => {
     const [x, z, turn] = i === 2 && nook ? CORNER : SPOTS[i], g = new ctx.THREE.Group();
     PROPS[name](ctx, g);
     g.position.set(x, 0, z); g.rotation.y = turn;
     ctx.room.add(g);
-    ctx.propSpots[name] = { x, z, turn, group: g };
+    ctx.propSpots[name] = { x, z, y: 0, turn, group: g };
     ctx.contactShadow(x, z, 0.95, 0.95, 0.26);
   });
 }

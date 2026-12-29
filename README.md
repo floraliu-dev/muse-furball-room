@@ -27,12 +27,14 @@ Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個
 
 - **所在地**：時鐘、白天黑夜和作息都跟著當地時區走。
 - **窗外**：城市、小鎮、海、森林、雪山、沙漠或田野，再加上鐵塔、寶塔、橋、城堡等地標。每個城市的天際線都不同。
-- **獨一無二**：就算 Muse 還不了解你，每間房間的配色、格局、小物和作息也會自動不同。
+- **格局**：床、沙發電視、廚房、書桌、閱讀角的位置每間都不同，房間大小和走路的路線也跟著變。有的家有閣樓和樓梯，有的有架高的角落。
+- **家具和裝潢**：溫馨、北歐、日式、工業風、復古、浪漫、現代、鄉村八種家具，加上不同的牆面、地板、窗型，以及屋外的花園、海、雪地或雲。
+- **獨一無二**：就算 Muse 還不了解你，每間房間也會自動不同。
 - **風格**：牆面、地板、家具、背景的顏色，以及天氣。
 - **動作**：除了五個基本動作，還能彈吉他、畫畫、看星星、餵魚、摸貓、跳舞、澆花、織毛線等，也能請 Muse 組出你自己的動作。
 - **語言**：按鈕會跟著你的語言（繁中、簡中、英、日、韓、西）。
 - **剛開始用 Muse 也可以**：按房間下方的「打造成我的」，點幾下就有自己的房間。
-- **小物**：吉他、畫架、望遠鏡、地球儀、水族箱、貓跳台、相機、黑膠唱機。
+- **自己的東西**：鋼琴、壁爐、腳踏車、街機、浴缸、吊床、畫架、望遠鏡等三十多種。清單上沒有的，也可以請 Muse 描述給房間，讓它蓋出來。
 
 也可以用平常說話的方式請它改：
 
@@ -41,6 +43,10 @@ Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個
 - 「加一個澆花的動作。」
 
 如果 Muse 打不開連結，就下載 [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html)，再附加到聊天室給它。
+
+### 每個家都不一樣
+
+![九個不同的家：格局、樓層、家具和背景都不同](docs/homes.webp)
 
 ### 它會做什麼
 
@@ -128,12 +134,14 @@ Every room can be different:
 
 - **Place:** the clock, daylight and daily routine follow the local time zone.
 - **Window:** a city, town, sea, forest, mountains, desert or fields, with a landmark such as an iron tower, pagoda, bridge or castle. Every city gets its own skyline.
-- **One of a kind:** even when Muse does not know you yet, colours, layout, small things and daily rhythm differ from room to room.
+- **Floor plan:** bed, sofa and TV, kitchen, desk and reading chair stand somewhere else in every home. Room size and walking routes change with them, and some homes have a loft with stairs or a raised corner.
+- **Furniture and finish:** cosy, nordic, Japanese, industrial, retro, romantic, modern or rustic furniture, with different walls, floors and windows, and a garden, sea, snow or clouds outside.
+- **One of a kind:** even when Muse does not know you yet, every home comes out different.
 - **Style:** colours of the walls, floor, furniture and background, and the weather.
 - **Activities:** besides the five basic ones it can play guitar, paint, stargaze, feed fish, pet a cat, dance, water plants, knit and more, or do something Muse puts together just for you.
 - **Language:** buttons follow yours (English, Chinese, Japanese, Korean, Spanish).
 - **New to Muse?** Press **Make it mine** under the room and pick a few things you like.
-- **Small things:** guitar, easel, telescope, globe, aquarium, cat tree, camera, record player.
+- **Your own things:** piano, fireplace, bicycle, arcade machine, bathtub, hammock, easel, telescope and more than twenty others. For anything else, Muse can describe it and the room builds it.
 
  You can also ask in your own words:
 
@@ -142,6 +150,10 @@ Every room can be different:
 - "Add an action: watering the plants."
 
 If Muse cannot open the link, download [`muse/muse-furball-room.html`](https://github.com/floraliu-dev/muse-furball-room/releases/latest/download/muse-furball-room.html) and attach it to the chat.
+
+### No two homes are alike
+
+![Nine different homes, each with its own floor plan, floors, furniture and surroundings](docs/homes.webp)
 
 ### What it can do
 

@@ -33,15 +33,18 @@ function edt1d(f, n, d, v, z) {
   }
 }
 
-function isWalkable(o, root) {
-  for (let p = o; p && p !== root; p = p.parent) if (p.userData.walkable) return true;
+function isWalkable(o, root, skip) {
+  for (let p = o; p && p !== root; p = p.parent) if (p.userData.walkable || skip.has(p)) return true;
   return false;
 }
 
-export function buildCollision(ctx, extra = []) {
-  const cell = 0.05;
-  const x0 = -ctx.RW / 2, z0 = -ctx.RD / 2;
-  const nx = Math.round(ctx.RW / cell), nz = Math.round(ctx.RD / cell);
+// level: { y, rect } of the floor to measure; the ground floor when left out.
+// Heights in top[] are above that floor.
+export function buildCollision(ctx, extra = [], level = {}) {
+  const cell = 0.05, base = level.y || 0;
+  const rect = level.rect || [-ctx.RW / 2, -ctx.RD / 2, ctx.RW / 2, ctx.RD / 2];
+  const x0 = rect[0], z0 = rect[1];
+  const nx = Math.round((rect[2] - x0) / cell), nz = Math.round((rect[3] - z0) / cell);
   const top = new Float32Array(nx * nz);
   const stamp = (x, z, y) => {
     const ix = Math.floor((x - x0) / cell), iz = Math.floor((z - z0) / cell);
@@ -50,18 +53,18 @@ export function buildCollision(ctx, extra = []) {
     if (y > top[i]) top[i] = y;
   };
 
-  const skip = new Set([ctx.floor, ctx.floorTop, ctx.backWall]);
+  const skip = new Set([ctx.floor, ctx.floorTop, ctx.backWall, ...(ctx.skipCollision || [])]);
   const p = [new ctx.THREE.Vector3(), new ctx.THREE.Vector3(), new ctx.THREE.Vector3()];
   ctx.room.updateMatrixWorld(true);
   ctx.room.traverse((o) => {
-    if (!o.isMesh || skip.has(o) || isWalkable(o, ctx.room)) return;
+    if (!o.isMesh || isWalkable(o, ctx.room, skip)) return;
     const pos = o.geometry.attributes.position, index = o.geometry.index;
     const count = index ? index.count : pos.count;
     for (let t = 0; t < count; t += 3) {
       for (let k = 0; k < 3; k++) {
         p[k].fromBufferAttribute(pos, index ? index.getX(t + k) : t + k).applyMatrix4(o.matrixWorld);
       }
-      const hi = Math.max(p[0].y, p[1].y, p[2].y), lo = Math.min(p[0].y, p[1].y, p[2].y);
+      const hi = Math.max(p[0].y, p[1].y, p[2].y) - base, lo = Math.min(p[0].y, p[1].y, p[2].y) - base;
       if (hi < FLOOR_Y || lo > HEAD_Y) continue;
       const long = Math.max(
         Math.hypot(p[1].x - p[0].x, p[1].z - p[0].z),
