@@ -19,9 +19,9 @@
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse 會把房間做成一個新的 Space，並依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
+答應後，預設會用專案提供的 HTML 和原程式建立新的 Space，不再另外詢問要用原程式還是重新製作。Muse 會依先前的對話決定所在地和風格。做好後，它會說明為什麼這間房間適合你，再問你想改哪裡。如果它還不了解你，房間會跟著你裝置的時區走。打開後點一下畫面，音樂就會開始。
 
-Muse 也可能提醒你檔案來自網路，這是正常的安全確認。這個房間是一個在瀏覽器裡打開的網頁，不會讀你的檔案，也不會要你登入。GitHub 只會統計檔案的下載次數，不會顯示是誰下載的。
+Muse 仍可能要求平台的安全確認。這個房間是一個在瀏覽器裡打開的網頁，不會讀你的檔案，也不會要你登入。GitHub 只會統計檔案的下載次數，不會顯示是誰下載的。
 
 每個人的房間都可以不一樣：
 
@@ -126,9 +126,9 @@ Paste this link to your Muse, and say yes when it asks whether to make your room
 https://github.com/floraliu-dev/muse-furball-room
 ```
 
-Muse builds the room as a new Space, picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
+After you agree, Muse uses the project's HTML and original code to build a new Space by default, without a separate choice to recreate it. It picks a place and style from your earlier conversations, then explains why the room suits you and asks what you would like to change. If it does not know you yet, the room follows your device's time zone. Open it and tap once to start the music.
 
-Muse may also point out that the files come from the internet, which is a normal safety question. The room is a web page that opens in your browser. It does not read your files or ask you to sign in. GitHub counts downloads as a number and does not show who made them.
+Muse may still require a platform security confirmation. The room is a web page that opens in your browser. It does not read your files or ask you to sign in. GitHub counts downloads as a number and does not show who made them.
 
 Every room can be different:
 
